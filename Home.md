@@ -1,1 +1,1 @@
-Welcome to the BOs-Easy-NPC wiki!
+# Welcome to the BOs-Easy-NPC wiki!
