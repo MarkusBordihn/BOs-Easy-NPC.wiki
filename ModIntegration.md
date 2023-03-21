@@ -11,7 +11,7 @@ You can use the [Daily Rewards](https://www.curseforge.com/minecraft/mc-mods/dai
 
 Create a NPC and set the action to `/DailyRewards claim` and make sure to select the `Execute as player` option.
 
-![Daily Rewards](./examples/mod_integration/daily_rewards.png)
+![Daily Rewards](examples/mod_integration/daily_rewards.png)
 
 If you want to use the `on Interact` action, make sure that you set the dialog to `None`.
 
@@ -22,7 +22,7 @@ The quests could be triggered over the action configuration screen of the Easy N
 
 Create a NPC and set the action to `/simplequests show` or `/simplequests accept easy_mob_farm:kill_example` and make sure to select the `Execute as player` option.
 
-![Daily Rewards](./examples/mod_integration/simple_quests.png)
+![Daily Rewards](examples/mod_integration/simple_quests.png)
 
 If you want to use the `on Interact` action, make sure that you set the dialog to `None`.
 

@@ -2,7 +2,7 @@
 
 ## Easy NPC Wand
 
-![Easy NPC Wand](../examples/items/easy_npc_wand.png)
+![Easy NPC Wand](examples/items/easy_npc_wand.png)
 
 With this tool, players can adjust the settings for EasyNPCs and select the desired NPCs without having to directly target them.
 

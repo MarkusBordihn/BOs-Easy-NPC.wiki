@@ -2,7 +2,7 @@
 
 The rotation screen allows to change the rotation of the NPC, this is useful if you want to rotate the NPC to a different direction.
 
-![Rotation](../examples/misc/rotation.png)
+![Rotation](examples/misc/rotation.png)
 
 By using the `Lock` checkbox you can lock the rotation of the NPC to the current rotation.
 
