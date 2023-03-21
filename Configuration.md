@@ -1,5 +1,7 @@
 # 🗣 Easy NPC - Configuration
 
+Welcome to the Easy NPCs Configuration Wiki page, where you will find everything you need to know to configure your custom NPCs to your liking. This page covers a wide range of topics including configuration items, dialogs, actions, skins, equipment, scaling, pose, position, and NPC types.
+
 ## Configuration Items
 
 ### Easy NPC Wand
