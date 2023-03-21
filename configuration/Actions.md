@@ -15,7 +15,7 @@ Which mean that a standard user will not be able to use /give /tp and other rela
 
 The action options screen allows to define the following options for the action:
 
-![Action Options screen](../examples/actions/action_options.png)
+![Action Options screen](images/actions/action_options.png)
 
 With the `Execute as player` checkbox you can execute a command as the player who interacted with the NPC.
 This is helpful for commands from other mods which require the player to be the executor.
@@ -38,7 +38,7 @@ The basic action screen allows to define basic actions like:
 
 - Player interacts with the NPC (without/with dialog)
 
-![Basic Action Setup screen](../examples/actions/basic_actions.png)
+![Basic Action Setup screen](images/actions/basic_actions.png)
 
 ## Dialog Actions
 
@@ -49,4 +49,4 @@ The dialog action screen allows to define actions for each dialog entry like:
 - Player select "Yes" from the "yes/no" dialog screen
 - Player select "No" from the "yes/no" dialog screen
 
-![Dialog Action Setup screen](../examples/actions/dialog_actions.png)
+![Dialog Action Setup screen](images/actions/dialog_actions.png)
