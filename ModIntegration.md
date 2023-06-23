@@ -20,7 +20,7 @@ If you want to use the `on Interact` action, make sure that you set the dialog t
 You can use the [Simple Quests Forge](https://www.curseforge.com/minecraft/mc-mods/simple-quests-forge) mod to create quests for the Easy NPCs.
 The quests could be triggered over the action configuration screen of the Easy NPC.
 
-Create a NPC and set the action to `/simplequests show` or `/simplequests accept easy_mob_farm:kill_example` and make sure to select the `Execute as player` option.
+Create a NPC and set the action to `/simplequests show` or `/simplequests accept easy_npc:kill_example` and make sure to select the `Execute as player` option.
 
 ![Daily Rewards](examples/mod_integration/simple_quests.png)
 
