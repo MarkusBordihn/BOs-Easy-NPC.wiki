@@ -50,3 +50,17 @@ The dialog action screen allows to define actions for each dialog entry like:
 - Player select "No" from the "yes/no" dialog screen
 
 ![Dialog Action Setup screen](examples/actions/dialog_actions.png)
+
+## Distance Actions
+
+The distance actions screen allows to define actions based of the distance of a player like:
+
+- Player is near distance <= 16 Blocks
+- Player is close distance <= 8 Blocks
+- Player is very close distance <= 4 Blocks
+- Player is in touch distance <= 1 Block
+
+Every distance action will only be executed once as long the player is in range.
+As soon the player is leaving the range the corresponding distance action could be re-triggered.
+
+![Distance Action Setup screen](examples/actions/distancs_actions.png)
