@@ -9,7 +9,7 @@ There are two different export options available:
 
 ## Commands
 
-You could also use the command `/npc preset export <uuid>` to export the NPC to a local file.
+You could also use the command `/easy_npc preset export <uuid>` to export the NPC to a local file.
 
 ## Custom Export
 
