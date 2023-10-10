@@ -16,4 +16,4 @@ The advanced trading allows to define a list of items which are available for tr
 The custom trading allows to define custom trading over the NBT data of the NPC.
 It's using the same syntax and structure like the Villager trading or the Wandering Trader trading.
 
-![NBT Data](examples/trading/nbt_data.png)
+![NBT Data](examples/trading/custom_trading_nbt.png)
