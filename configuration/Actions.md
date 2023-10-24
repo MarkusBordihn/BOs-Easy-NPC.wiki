@@ -27,10 +27,19 @@ This will produce a corresponding feedback in the log like script errors and oth
 
 The action text supports additional placeholders to allow more personalization for the action.
 
-| Placeholder | Description                         |
-| ----------- | ----------------------------------- |
-| @npc        | Name of the NPC                     |
-| @initiator  | Name of the initiator of the dialog |
+| Placeholder     | Description                         |
+| --------------- | ----------------------------------- |
+| @npc            | Name of the NPC                     |
+| @npc-uuid       | UUID of the NPC                     |
+| @initiator      | Name of the initiator of the dialog |
+| @initiator-uuid | UUID of the initiator of the dialog |
+
+## NPC specific commands
+
+It's possible to call commands which are only available for the NPC to allow more complex actions.
+For example to open the trading screen over a dialog action use the following command and set the action to `Execute as player`:
+
+`/easy_npc trading open @npc-uuid`
 
 ## Basic Actions
 
