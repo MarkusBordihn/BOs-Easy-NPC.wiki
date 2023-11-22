@@ -28,7 +28,7 @@ This will produce a corresponding feedback in the log like script errors and oth
 The action text supports additional placeholders to allow more personalization for the action.
 
 | Placeholder     | Description                         |
-| --------------- | ----------------------------------- |
+|-----------------|-------------------------------------|
 | @npc            | Name of the NPC                     |
 | @npc-uuid       | UUID of the NPC                     |
 | @initiator      | Name of the initiator of the dialog |

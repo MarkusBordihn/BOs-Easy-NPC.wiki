@@ -5,7 +5,7 @@
 The dialog text supports additional placeholders to allow more personalization for the text.
 
 | Placeholder | Description                         |
-| ----------- | ----------------------------------- |
+|-------------|-------------------------------------|
 | @npc        | Name of the NPC                     |
 | @initiator  | Name of the initiator of the dialog |
 
