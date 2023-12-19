@@ -19,7 +19,8 @@ The basic dialog allows to display a simple text with max. 255 characters.
 
 ## Yes/No Dialog
 
-The yes / no dialog allows to display a simple text with max. 255 characters, but additional with two buttons to provide an additional text depending on the answer.
+The yes / no dialog allows to display a simple text with max. 255 characters, but additional with
+two buttons to provide an additional text depending on the answer.
 
 ![Yes/No Dialog Setup screen](examples/dialogs/yes_no_dialog_setup.png)
 

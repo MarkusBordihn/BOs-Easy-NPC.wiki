@@ -24,6 +24,7 @@ Skeleton NPCs using a custom model and support the basic three kinds of skeleton
 
 ## Villager NPC
 
-Villager NPCs are the most common one and you can select from about 118 different villagers combinations.
+Villager NPCs are the most common one and you can select from about 118 different villagers
+combinations.
 
 ![Villager NPC](examples/npcs/villager_npc.png)
