@@ -42,8 +42,8 @@ block list instead.
 
 ```toml
 [blacklist]
-  ...
-  #Entities that cannot be picked up
-  forbiddenEntities = [..., "easy_npc:*"]
-  ...
+
+#Entities that cannot be picked up
+forbiddenEntities = ["...", "easy_npc:*"]
+
 ```
