@@ -1,49 +1,101 @@
-# 🗣 Easy NPC - Mod integration
+# 🗣 Easy NPC - Mod Integration
 
-Welcome to the Easy NPC - Mod Integration Wiki page, where you will learn how to integrate Easy NPCs
-with other mods to enhance your Minecraft experience.
-In this page, we will cover the integration of Easy NPCs with other Minecraft mods.
-With these integrations, you can create even more interactive and engaging experiences in your
-Minecraft world.
-So, let's dive in and see how to set up these integrations!
+Welcome to the Easy NPC - Mod Integration Wiki page! 🌐 Here, you'll discover how to seamlessly
+integrate Easy NPCs with other mods, enhancing your Minecraft adventure. Let's explore the exciting
+possibilities of combining Easy NPCs with various Minecraft mods to create interactive and engaging
+experiences in your world.
 
-## Daily Rewards
+## Armourer's Workshop 🎭
 
-You can use the [Daily Rewards](https://www.curseforge.com/minecraft/mc-mods/daily-rewards) mod to
-create an NPC to open the daily reward screen for the player when interacting with the NPC.
+Utilize the [Armourer's Workshop][armourers_workshop] mod to apply custom skins to your NPCs.
+The `Wand of Style` becomes your tool of choice for adjusting NPC appearances.
 
-Create a NPC and set the action to `/DailyRewards claim` and make sure to select
-the `Execute as player` option.
+![Armourer's Workshop](images/mod_integration/armourers_workshop_wand_of_style.png)
 
-![Daily Rewards](examples/mod_integration/daily_rewards.png)
+Most configuration options, including the `Pose` configuration, are supported and compatible with
+Armourer's Workshop. This integration works best with the `Humanoid` model and `Humanoid (Slim)` NPC
+model, although other models are also supported.
 
-If you want to use the `on Interact` action, make sure that you set the dialog to `None`.
+## Cobblemon ⚔️
 
-## Simple Quests
+Harness the power of the [Cobblemon][cobblemon] mod to create NPCs capable of performing Cobblemon
+actions upon interaction.
 
-You can use
-the [Simple Quests Forge](https://www.curseforge.com/minecraft/mc-mods/simple-quests-forge) mod to
-create quests for the Easy NPCs.
-The quests could be triggered over the action configuration screen of the Easy NPC.
+### Open Starter Screen 🚀
 
-Create a NPC and set the action to `/simplequests show`
-or `/simplequests accept easy_npc:kill_example` and make sure to select the `Execute as player`
-option.
+Create an NPC and set the action to `/openstarterscreen @initiator`, either as an `on interact`
+action or part of a dialog button action.
 
-![Daily Rewards](examples/mod_integration/simple_quests.png)
+![Cobblemon](images/mod_integration/cobblemon_yes_no_dialog_setup.png)
 
-If you want to use the `on Interact` action, make sure that you set the dialog to `None`.
+![Cobblemon](images/mod_integration/cobblemon_yes_no_dialog.png)
 
-## CarryOn
+### Heal Cobblemon 💊
 
-I added a basic block list for the CarryOn mod to exclude the NPC from being picked up.
-If this is not working, please use the CarryOn config `carryon-server.toml` to add the NPCs to the
-block list instead.
+Create an NPC and set the action to `/healpokemon @initiator`, whether as an `on interact` action or
+part of a dialog button action.
+
+### Open PC 💻
+
+Create an NPC and set the action to `/openpc` with the `Execute as player` option enabled. This
+could be an `on interact` action or part of a dialog button action.
+
+![Cobblemon](images/mod_integration/cobblemon_open_pc_setup.png)
+
+![Cobblemon](images/mod_integration/cobblemon_open_pc.png)
+
+## Epic Fight 🏹
+
+Unlock a realm of interaction by combining the Easy NPCs mod with Epic Fight.
+Install [Easy NPC - Epic Fight][easy_npc_epic_fight] and [Epic Fight][epic_fight] mods for an
+immersive combat experience.
+
+![Easy NPC - Epic Fight](images/mod_integration/easy_npc_epic_fight.png)
+
+## Daily Rewards 🎁
+
+Incorporate the [Daily Rewards][daily_rewards] mod by creating an NPC to open the daily reward
+screen upon interaction.
+
+Create an NPC and set the action to `/DailyRewards claim`, ensuring the `Execute as player` option
+is selected.
+
+![Daily Rewards](images/mod_integration/daily_rewards.png)
+
+If using the `on Interact` action, set the dialog to `None`.
+
+## Simple Quests ⚔️
+
+Utilize the [Simple Quests Forge][simple_quest] mod to create quests for Easy NPCs. Trigger quests
+through the action configuration screen of Easy NPCs.
+
+Create an NPC and set the action to `/simplequests show`
+or `/simplequests accept easy_npc:kill_example`. Ensure the `Execute as player` option is selected.
+
+![Daily Rewards](images/mod_integration/simple_quests.png)
+
+If using the `on Interact` action, set the dialog to `None`.
+
+## CarryOn 🚫
+
+For exclusion from being picked up by the CarryOn mod, a basic block list has been added. If issues
+persist, update the CarryOn config `carryon-server.toml` to include NPCs in the block list.
 
 ```toml
 [blacklist]
 
 #Entities that cannot be picked up
 forbiddenEntities = ["...", "easy_npc:*"]
-
 ```
+
+[armourers_workshop]: https://www.curseforge.com/minecraft/mc-mods/armourers-workshop
+
+[cobblemon]: https://www.curseforge.com/minecraft/mc-mods/cobblemon
+
+[daily_rewards]: https://www.curseforge.com/minecraft/mc-mods/daily-rewards
+
+[epic_fight]: https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod
+
+[easy_npc_epic_fight]: https://www.curseforge.com/minecraft/mc-mods/easy-npc-epic-fight
+
+[simple_quest]: https://www.curseforge.com/minecraft/mc-mods/simple-quests-forge

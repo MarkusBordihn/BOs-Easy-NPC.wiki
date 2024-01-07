@@ -1,30 +1,64 @@
-# NPC Types
+# 🤖 EasyNPCs
 
-## Humanoid NPC
+Explore various EasyNPC types, each offering the same configuration options for customization.
 
-Humanoid NPCs are the most common one and used for characters like Steve.
+## EasyNPCs Spawn Eggs 🥚
 
-![Humanoid NPC](examples/npcs/humanoid_npc.png)
+Effortlessly spawn an NPC using their dedicated spawn eggs.
 
-## Humanoid Slim NPC
+![Spawn Eggs](images/npc/spawn_eggs.png)
 
-Humanoid slim NPCs are the most common one and used for slim characters like Alex.
+## Using the Summon Command ⚡
 
-![Humanoid Slim NPC](examples/npcs/humanoid_slim_npc.png)
+Use the `/summon` command to spawn an NPC directly, either without a spawn egg or through a command
+block.
 
-## Fairy NPC
+```/summon easy_npc:husk```
 
-Fairy NPCs using a custom model and support three kinds of fairy's to far.
+## Types of Easy NPCs 🌐
 
-![Fairy NPC](examples/npcs/fairy_npc.png)
+Discover different types of Easy NPCs, some sharing models and differing only in texture variants.
 
-## Skeleton NPC
+### Allay 👫
 
-Skeleton NPCs using a custom model and support the basic three kinds of skeletons.
+Allay NPCs are small, amiable characters.
 
-## Villager NPC
+### Cat 🐱
 
-Villager NPCs are the most common one and you can select from about 118 different villagers
-combinations.
+The cat NPC supports all cat variants and textures from the vanilla game.
 
-![Villager NPC](examples/npcs/villager_npc.png)
+### Chicken 🐔
+
+The chicken NPC supports all chicken variants and textures from the vanilla game.
+
+### Fairy 🧚
+
+Fairy NPCs utilize a custom model and offer three enchanting fairy variants.
+
+### Humanoid 👤
+
+Humanoid NPCs are the most common, suitable for characters like Steve.
+
+### Humanoid Slim 👤🍃
+
+Humanoid slim NPCs are common, tailored for slim characters like Alex.
+
+### Iron Golem 🤖💪
+
+Iron Golem NPCs are robust and imposing, ideal for guards and powerful characters.
+
+### Skeleton 💀
+
+Skeleton NPCs use a custom model and support three fundamental skeleton variants.
+
+### Villager 👨‍🌾
+
+Villager NPCs are widespread, offering a choice from around 118 different villager combinations.
+
+### Zombie 💀🧟
+
+Zombie NPCs use a custom model and support the three fundamental zombie variants.
+
+### Zombie Villager 💀👨‍🌾
+
+Zombie Villager NPCs utilize a custom model for distinctive undead villagers.
