@@ -15,6 +15,61 @@ additional placeholders, allowing for personalized and dynamic text.
 
 This opens the door to text like `Hello @initiator, my name is @npc!` 🌟
 
+## Dialog Text Formatting 📝
+
+The dialog text supports a variety of formatting options to enhance the conversation.
+The following formatting placeholders are available.
+
+![Dialog Text Formatting](images/dialog/dialog_colors_and_styles.png)
+
+### Color Codes Table
+
+The following color code placeholders could be used to add color to the dialog text.
+The the closing tag is only required when the color should be changed back to the default color.
+
+| Placeholder      | Formatting Code | Color Name   | Example                             |
+|------------------|-----------------|--------------|-------------------------------------|
+| `<black>`        | `§0`            | Black        | `<black>Text</black>`               |
+| `<dark_blue>`    | `§1`            | Dark Blue    | `<dark_blue>Text</dark_blue>`       |
+| `<dark_green>`   | `§2`            | Dark Green   | `<dark_green>Text</dark_green>`     |
+| `<dark_aqua>`    | `§3`            | Dark Aqua    | `<dark_aqua>Text</dark_aqua>`       |
+| `<dark_red>`     | `§4`            | Dark Red     | `<dark_red>Text</dark_red>`         |
+| `<dark_purple>`  | `§5`            | Dark Purple  | `<dark_purple>Text</dark_purple>`   |
+| `<gold>`         | `§6`            | Gold         | `<gold>Text</gold>`                 |
+| `<gray>`         | `§7`            | Gray         | `<gray>Text</gray>`                 |
+| `<dark_gray>`    | `§8`            | Dark Gray    | `<dark_gray>Text</dark_gray>`       |
+| `<blue>`         | `§9`            | Blue         | `<blue>Text</blue>`                 |
+| `<green>`        | `§a`            | Green        | `<green>Text</green>`               |
+| `<aqua>`         | `§b`            | Aqua         | `<aqua>Text</aqua>`                 |
+| `<red>`          | `§c`            | Red          | `<red>Text</red>`                   |
+| `<light_purple>` | `§d`            | Light Purple | `<light_purple>Text</light_purple>` |
+| `<yellow>`       | `§e`            | Yellow       | `<yellow>Text</yellow>`             |
+| `<white>`        | `§f`            | White        | `<white>Text</white>`               |
+
+### Formatting Codes Table
+
+The following formatting code placeholders could be used to add formatting to the dialog text.
+
+| Placeholder       | Formatting Code | Example                               |
+|-------------------|-----------------|---------------------------------------|
+| `<obfuscated>`    | `§k`            | `<obfuscated>Text</obfuscated>`       |
+| `<bold>`          | `§l`            | `<bold>Text</bold>`                   |
+| `<strikethrough>` | `§m`            | `<strikethrough>Text</strikethrough>` |
+| `<underline>`     | `§n`            | `<underline>Text</underline>`         |
+| `<italic>`        | `§o`            | `<italic>Text</italic>`               |
+| `<reset>`         | `§r`            | `<reset>Text</reset>`                 |
+
+### Short Codes Table
+
+The following short code placeholders could be used to add formatting to the dialog text.
+
+| Short Code | Equivalent Formatting Code | Example       |
+|------------|----------------------------|---------------|
+| `<b>`      | `<bold>`                   | `<b>Text</b>` |
+| `<i>`      | `<obfuscated>`             | `<i>Text</i>` |
+| `<u>`      | `<underline>`              | `<u>Text</u>` |
+| `<s>`      | `<strikethrough>`          | `<s>Text</s>` |
+
 ## Basic Dialog 📜
 
 The basic dialog presents a simple text with a maximum of 255 characters.

@@ -34,3 +34,14 @@ NPC attribute variations may include:
 These attributes adhere to the vanilla Minecraft attribute system and are subject to their minimum
 and maximum values.
 If a mod alters these values, adjustments within the NPC's NBT data are necessary for compatibility.
+
+## Display Attributes 📊
+
+Customize the appearance of your NPC by adjusting their display attributes, such as light level,
+visibility and more.
+
+![Display Attributes](images/attributes/display_attributes.png)
+
+Display attribute variations may include:
+
+- **Light Level:** The light level of the NPC. A value of 0 will use the surrounding light level.

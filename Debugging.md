@@ -1,7 +1,7 @@
 # Debugging 🐛
 
 Welcome to the EasyNPC Debugging Guide! Debugging can be a crucial step in resolving issues and
-improving the overall performance of the EasyNPC mod. 
+improving the overall performance of the EasyNPC mod.
 Here, we'll walk you through the typical debugging steps and explain why providing a debug.log file
 is essential for effective issue resolution.
 
