@@ -175,5 +175,14 @@ or `main`.
 If none of these labels are present, the first dialog entry is automatically selected. For
 simplicity, it's recommended to use one of the specified labels for the default dialog.
 
+## Dialog Commands 🎬
 
+The dialog system includes a variety of commands to manage and interact with dialogs.
 
+### Open Dialog Command 🚪
+
+Open a dialog for the player using the command `/easy_npc dialog open <NPC-UUID> <Player>`
+or `/easy_npc dialog open <NPC-UUID> <Player> <DialogLabel>`.
+The dialog label is optional and will open the default dialog if not specified.
+
+This command could be also triggered by a command block or a function, to allow scripted dialogs.

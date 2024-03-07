@@ -12,6 +12,7 @@ Define fundamental objectives for your NPC's actions and movements.
 This includes objectives such as:
 
 - **Random Stroll**: Aimless wandering for the NPC.
+- **Move back to Home**: Returning to the NPC's home point (spawn point).
 - **Water-Avoiding Random Stroll**: Wandering while steering clear of water.
 - **Move through Village**: Navigating through the village.
 - **Move back to Village**: Returning or staying close to the village.

@@ -13,9 +13,12 @@ modifying NPCs.
 ## Commands 🛠️
 
 For a swift process, execute the command `/easy_npc preset import <ResourceLocation>` to import an
-NPC world file. Keep in mind that only presets exported to the world file can be imported through
-this command. The command imports the NPC to the defined location and avoids duplication if the NPC
+NPC world file. The command imports the NPC to the defined location and avoids duplication if the
+NPC
 already exists.
+
+Note: Keep in mind that only presets exported to the world file or loaded as data packs can be
+imported through this command.
 
 ## Default Import 🌍
 
@@ -51,6 +54,36 @@ purpose.
 For importing NPCs with specific UUIDs, use the
 command `/easy_npc preset import_new <ResourceLocation> <x> <y> <z> <UUID>`.
 This ensures precise identification when referencing NPCs in scripts or command blocks.
+
+### Import with a Command Block 🧱
+
+Use a command block to import NPCs with the
+command `/easy_npc preset import <ResourceLocation> <x> <y> <z>`
+or `/easy_npc preset import_new <ResourceLocation> <x> <y> <z>`.
+
+For example:
+
+```
+execute run easy_npc preset import easy_npc:preset/humanoid/professor_quiz.npc.nbt ~ ~ ~
+```
+
+![Command Block Import](images/import/command_block_import.png)
+
+### Import with a .mcfunction file 📜
+
+To import NPCs with a .mcfunction file, use the
+command `execute run easy_npc preset import <ResourceLocation> <x> <y> <z>`
+or `execute run easy_npc preset import_new <ResourceLocation> <x> <y> <z>`.
+
+For example:
+
+```mcfunction
+execute run easy_npc preset import easy_npc:preset/humanoid/professor_quiz.npc.nbt ~ ~ ~
+```
+
+There is a test function avaible in the mod to test the import of a NPC with a .mcfunction file.
+The function is located at `easy_npc:tests/import_npc.mcfunction`, this function could be executed
+by using the command `/function easy_npc:tests/import_npc`.
 
 ## Custom Import 📤
 
