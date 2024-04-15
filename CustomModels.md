@@ -65,6 +65,15 @@ There are some mods that provide custom models that are compatible with Easy NPC
 
 - [Hostile Mobs and Girls][hostile_mobs_and_girls]
 
+## Incompatibility 🚫
+
+There are some mods which modify the rendering system in a way that is incompatible with Easy NPC
+custom models.
+These mods may cause issues with custom models or prevent them from rendering / animated correctly.
+
+- [Epic Fight Mod][epic_fight_mod]: This mod modifies the rendering system so that animations /
+  movements are not rendered correctly.
+
 ## Reporting Issues 🐞
 
 With custom models enabled, Easy NPC is no longer responsible for rendering the model.
@@ -74,4 +83,9 @@ the custom model.
 We not able to provide support for custom models, as they are not part of the Easy NPC mod or its
 code base.
 
+Please also check the incompatibility list above to ensure that the custom model is compatible with
+Easy NPC.
+
 [hostile_mobs_and_girls]: https://www.curseforge.com/minecraft/mc-mods/hostile-mobs-and-girls
+
+[epic_fight_mod]: https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod
