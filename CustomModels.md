@@ -63,7 +63,10 @@ To disable a custom model and revert to the default model, use the following com
 
 There are some mods that provide custom models that are compatible with Easy NPC like:
 
+- [Alex's Mobs][alexs_mobs]
 - [Hostile Mobs and Girls][hostile_mobs_and_girls]
+- [Player Companions][player_companions]
+- [Instrumental Mobs][instrumental_mobs]
 
 ## Incompatibility 🚫
 
@@ -77,15 +80,21 @@ These mods may cause issues with custom models or prevent them from rendering / 
 ## Reporting Issues 🐞
 
 With custom models enabled, Easy NPC is no longer responsible for rendering the model.
-If you encounter issues with a custom model, please report them to the mod author responsible for
-the custom model.
+If you encounter issues with a custom model, please check them first with the mod author responsible
+for the custom model.
 
-We not able to provide support for custom models, as they are not part of the Easy NPC mod or its
-code base.
+We are not able to provide support for custom models, as they are not part of the Easy NPC mod or
+its code base.
 
 Please also check the incompatibility list above to ensure that the custom model is compatible with
 Easy NPC.
 
+[alexs_mobs]: https://www.curseforge.com/minecraft/mc-mods/alexs-mobs
+
 [hostile_mobs_and_girls]: https://www.curseforge.com/minecraft/mc-mods/hostile-mobs-and-girls
+
+[player_companions]: https://www.curseforge.com/minecraft/mc-mods/player-companions
+
+[instrumental_mobs]: https://www.curseforge.com/minecraft/mc-mods/instrumental-mobs
 
 [epic_fight_mod]: https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod
