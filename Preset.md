@@ -175,7 +175,8 @@ Examples:
 - `/easy_npc preset export local 32580b26-db75-41b0-8d97-f91bff69e4b8 local_export_file`
 - `/easy_npc preset export world 32580b26-db75-41b0-8d97-f91bff69e4b8 world_export_file`
 
-If you target a specific NPC with your cross-hair, the corresponding UUID will be auto-suggested in the command.
+If you target a specific NPC with your cross-hair, the corresponding UUID will be auto-suggested in
+the command.
 You can also use target selector, but only the first found entity will be used.
 
 ![Auto Suggest Export](images/preset/preset_export_command.png)
