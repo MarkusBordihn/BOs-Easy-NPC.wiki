@@ -13,14 +13,37 @@ like `/give` or `/tp`. Actions can trigger in response to specific events such a
 interaction, NPC damage, NPC demise, player-NPC proximity, or even the opening and closing of
 dialogs.
 
-## Action Options 🛠️
+## Action List 📜
 
-The Action Options screen empowers you with the following customization:
+You can define multiple actions for an event or the button of a dialog.
+The actions are executed in the order they are defined.
+However, you can change the order of the actions by using the up and down buttons.
+
+![Action List screen](images/actions/action_list.png)
+
+## Action Entry 🛠️
+
+Each action comes with a set of options to fine-tune its behavior.
+
+### Action Type
+
+The action type defines the behavior of the action. For instance, the command action allows you to
+define the command to be executed and the target of the command.
+
+#### Command
+
+Execute a command with the specified target.
 
 ![Action Options screen](images/actions/action_options.png)
 
 - Check `Execute as player` to run commands with the interacting player's permission level.
 - Activate `Debug` for debug mode, providing insights into script errors and more.
+
+#### Close Dialog
+
+Close the dialog screen after the action is executed.
+
+#### Interact Block
 
 ## Action Placeholders 🧩
 

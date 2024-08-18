@@ -78,6 +78,11 @@ For importing NPCs with specific UUIDs, provide the UUID as an additional parame
 This ensures precise identification when referencing NPCs in scripts or command blocks.
 Make sure to use a valid UUID format, otherwise the import will fail.
 
+### Import as New NPC with an predefined Owner 🧍
+
+To import a NPC with a predefined owner in a single command, you can use the command
+`/easy_npc preset import_with_owner <type> <ResourceLocation> <x> <y> <z> <Owner>`.
+
 #### Import with a Command Block 🧱
 
 Use a command block to import NPCs with the
