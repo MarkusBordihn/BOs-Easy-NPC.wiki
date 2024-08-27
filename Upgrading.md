@@ -4,6 +4,10 @@ This page provides guidance on updating / upgrading the Easy NPCs mod to a new v
 It's important to understand that the upgrade process may vary depending on the version you are
 upgrading from and to.
 
+Make sure that you only upgrade from one major version to the next major version (e.g., from 4.x to
+5.x) when you need one of the new features or bug fixes.
+Otherwise, it could introduce new issues or incompatibilities to your setup.
+
 ## General Recommendations
 
 To ensure a smooth upgrade process, please follow these general recommendations for any update /
@@ -21,6 +25,29 @@ upgrade:
   expected.
 
 ## Version specific notes
+
+### Upgrading from 4.x to 5.x
+
+The version 5.x of Easy NPCs introduces several new features and improvements.
+It is also a major update that includes breaking changes and may require some manual steps to
+upgrade.
+This section outlines the changes and provides guidance on upgrading from version 4.x to 5.x.
+
+#### Breaking changes
+
+- **Data Cleanup**: The stored and used data has been cleaned up and reduced.
+  Most of the data are now using records and enums to reduce the size and improve performance.
+  This means that some data may be lost or not transferred correctly when upgrading.
+- **Config File**: The config files has been removed and will be replaced with a new system in the
+  future.
+- **Skin System**: The skin system has been reworked to be more flexible and allow for more
+  customization. Furthermore, is shows error messages directly to the user if something is wrong.
+- **Action System**: The action system has been reworked to be more flexible and allow to execute
+  multiple actions at once in a specific order.
+- **Smart Animation**: The smart animation has been reworked to be more flexible to support more
+  use-cases and 3rd party mods.
+- **Custom Models**: This versions directly supports custom models and animations for NPCs, please
+  check the documentation for more information and the limitations.
 
 ### Upgrading from 3.x to 4.x
 
