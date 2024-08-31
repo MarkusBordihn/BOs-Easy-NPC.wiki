@@ -1,64 +1,40 @@
 # 🤖 EasyNPCs
 
-Explore various EasyNPC types, each offering the same configuration options for customization.
+Discover the world of EasyNPCs, where each type offers the same flexible customization options,
+making it simple to tailor NPCs to your needs.
 
 ## EasyNPCs Spawn Eggs 🥚
 
-Effortlessly spawn an NPC using their dedicated spawn eggs.
+Bring NPCs into your world with spawn eggs! These eggs are available in the creative inventory and
+can also be used in command blocks.
 
 ![Spawn Eggs](images/npc/spawn_eggs.png)
 
 ## Using the Summon Command ⚡
 
-Use the `/summon` command to spawn an NPC directly, either without a spawn egg or through a command
-block.
+You can also use the `/summon` command to instantly spawn an NPC, with or without a spawn egg, or
+through a command block.
 
 ```/summon easy_npc:husk```
 
-## Types of Easy NPCs 🌐
+Keep in mind that NPCs spawned this way don’t have an owner by default. To assign one, use the
+command:
 
-Discover different types of Easy NPCs, some sharing models and differing only in texture variants.
+```/easy_npc owner set <NPC UUID> <player>```
 
-### Allay 👫
+## Raw NPCs (For Modders) 🛠️
 
-Allay NPCs are small, amiable characters.
+For those who love to tinker, the mod offers raw NPCs—basic entities that can be used as a
+foundation for other mods extending vanilla entities.
+These NPCs have some limitations but can be quite handy in specific scenarios.
 
-### Cat 🐱
+Raw NPCs are summoned using the `/summon` command and don’t come with spawn eggs.
 
-The cat NPC supports all cat variants and textures from the vanilla game.
+```/summon easy_npc:zombie_raw```
 
-### Chicken 🐔
+Keep in mind that raw NPCs behave just like their vanilla counterparts, so a zombie will still burn
+in daylight and attack players.
 
-The chicken NPC supports all chicken variants and textures from the vanilla game.
-
-### Fairy 🧚
-
-Fairy NPCs utilize a custom model and offer three enchanting fairy variants.
-
-### Humanoid 👤
-
-Humanoid NPCs are the most common, suitable for characters like Steve.
-
-### Humanoid Slim 👤🍃
-
-Humanoid slim NPCs are common, tailored for slim characters like Alex.
-
-### Iron Golem 🤖💪
-
-Iron Golem NPCs are robust and imposing, ideal for guards and powerful characters.
-
-### Skeleton 💀
-
-Skeleton NPCs use a custom model and support three fundamental skeleton variants.
-
-### Villager 👨‍🌾
-
-Villager NPCs are widespread, offering a choice from around 118 different villager combinations.
-
-### Zombie 💀🧟
-
-Zombie NPCs use a custom model and support the three fundamental zombie variants.
-
-### Zombie Villager 💀👨‍🌾
-
-Zombie Villager NPCs utilize a custom model for distinctive undead villagers.
+These NPCs aren’t meant for survival mode or typical gameplay.
+Instead, they’re designed for modders and developers who want to build on vanilla entities with
+custom models and features.

@@ -10,6 +10,17 @@ From floating and door opening to using a Nether portal, the possibilities are d
 
 ![Abilities](images/attributes/abilities.png)
 
+- **Float:** Will float in water
+- **Can be leashed:** Can be leashed
+- **Open door:** Can open doors
+- **Close door:** Can close doors
+- **Pass door:** Can pass through doors
+- **Attackable:** Can be attacked
+- **Pushable:** Can be pushed
+- **Push Entities:** Can push other entities
+- **Use Nether Portal:** Can use Nether portals
+- **Silent:** Will not make any sounds
+
 Note: Some abilities, such as `Attackable` and `Pushable`, may require the NPC to respawn for full
 functionality after changes.
 
@@ -45,3 +56,13 @@ visibility and more.
 Display attribute variations may include:
 
 - **Light Level:** The light level of the NPC. A value of 0 will use the surrounding light level.
+- **Visible:** Is visible at all
+- **Visible in Standard Mode:** Is visible for users in the standard mode.
+- **Visible in Creative Mode:** Is visible for users in the creative mode.
+- **Visible in Spectator Mode:** Is visible for users in the spectator mode.
+- **Visible to Team Members:** Is visible to team members, if the NPC is part of a team and the team
+  allows to see friendly entities.
+- **Visible at Night:** Is visible at night
+- **Visible at Day:** Is visible at day
+- **Visible to Owner:** Is visible to the owner of the NPC. If this is checked the NPC will be
+  always visible to the owner of the NPC even if the NPC should be invisible to others.

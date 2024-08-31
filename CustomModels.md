@@ -40,24 +40,61 @@ model on the client-side.
 Hitboxes and other features will use the default model and not the custom model, which may lead to
 inaccurate hitboxes and other issues.
 
+## Configuration File 📄
+
+There is a predefined configuration file for custom models that can be found in the
+`config/easy_npc/render_entity_type_support.cfg` file.
+This file includes a list of entity types that are supported by the custom model renderer.
+
+If you want to exclude a entity type from the custom model renderer, you can add it to the list with
+a `false` value.
+
+This makes sure that the mod is not trying to automatically detecting if the entity type is
+supported by the custom model renderer.
+
 ## Using Custom Models 🛠️
 
-### Enable Custom Models
+### Change Model 🔄
+
+The main configuration screen includes a "Change Model" button that allows you to switch between the
+default model and a custom model easily.
+
+![Change Model](images/custom_models/change_model.png)
+
+This screen includes a search bar to filter the available models, the models will be automatically
+detected and added to the list as long as they meet the requirements and this screen is opened.
+
+If an model produces any errors, it will be automatically removed until the client is restarted.
+
+### Commands 📜
+
+There are two commands available to enable and disable custom models.
+This allows you to switch between the default model and a custom model and define the entity type
+for the custom model.
+
+#### Enable Custom Models
 
 To use a custom model, use the following command:
 
-```/easy_npc render set entity <NPC UUID> <EntityType>```
+```bash
+/easy_npc render set entity <NPC UUID> <EntityType>
+```
 
 Example:
-```/easy_npc render set entity ed3cec26-a657-4064-8436-8564fb722d6f "minecraft:spider"```
+
+```bash
+/easy_npc render set entity ed3cec26-a657-4064-8436-8564fb722d6f "minecraft:spider"
+```
 
 This command will try to render the NPC using the `minecraft:spider` entity type.
 
-### Disable Custom Models 🚫
+#### Disable Custom Models 🚫
 
 To disable a custom model and revert to the default model, use the following command:
 
-```/easy_npc render set type <NPC UUID> DEFAULT```
+```bash
+/easy_npc render set type <NPC UUID> DEFAULT
+```
 
 ## Compatibility 🔄
 
@@ -83,7 +120,7 @@ With custom models enabled, Easy NPC is no longer responsible for rendering the 
 If you encounter issues with a custom model, please check them first with the mod author responsible
 for the custom model.
 
-We are not able to provide support for custom models, as they are not part of the Easy NPC mod or
+I'm not able to provide support for custom models, as they are not part of the Easy NPC mod or
 its code base.
 
 Please also check the incompatibility list above to ensure that the custom model is compatible with

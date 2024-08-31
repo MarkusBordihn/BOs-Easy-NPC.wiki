@@ -1,20 +1,36 @@
 # Delete an NPC ❌
 
-Bid a fond farewell to an NPC with these simple steps. Navigate to the corresponding configuration
-screen and spot the `Delete` button.
+Saying goodbye to an NPC is easy. Just follow these steps:
+
+1. Go to the NPC's configuration screen.
+2. Find and click the `Delete` button.
 
 ![Delete NPC](images/delete/delete_npc.png)
 
-Now, take a crucial step: affirm the removal by clicking the `Delete` button.
-This action not only bids adieu to the NPC but also wipes all associated data.
+When you're sure you want to remove the NPC, confirm by clicking `Delete`.
+This will permanently remove the NPC and all its data.
 
-If uncertainty lingers, and you're unsure about parting ways with the NPC, opt for the `Cancel`
-button instead.
+If you're not sure, click `Cancel` to keep the NPC.
 
 ![Delete NPC Confirmation](images/delete/delete_npc_confirm.png)
 
-With a decisive click on `Delete`, witness the NPC vanish, and the configuration screen gracefully
-closes.
+Once you click `Delete`, the NPC will disappear, and the screen will close.
 
-Bear in mind, the NPC's removal is immediate and irreversible. To safeguard your NPC for potential
-future use, contemplate exporting it before embracing the delete button. 📥
+Remember, deleting an NPC is permanent and can't be undone.
+If you might want to use the NPC later, consider exporting it before deleting. 📥
+
+## Delete NPC Command 📜
+
+For a quick way to delete an NPC, target it and type:
+
+```bash
+/easy_npc delete <NPC UUID>
+```
+
+The NPC's UUID should automatically appear as you type.
+
+If you want to delete an NPC through an action, like clicking a button, use this command:
+
+```bash
+/easy_npc delete @npc-uuid
+```

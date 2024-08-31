@@ -5,20 +5,38 @@ improving the overall performance of the EasyNPC mod.
 Here, we'll walk you through the typical debugging steps and explain why providing a debug.log file
 is essential for effective issue resolution.
 
-## Enabling Debug Mode
+## Enabling Debug Log Mode 🛠️
 
-EasyNPC provides a helpful command to enable debug mode:
-
-```bash
-/easy_npc debug true
-```
-
-This command activates debug mode, allowing the mod to log additional information into the debug.log
-file. To disable debug mode, use:
+EasyNPC provides a helpful command to enable the debug log mode:
 
 ```bash
-/easy_npc debug false
+/easy_npc debug log true
 ```
+
+This command activates the debug log mode, allowing the mod to log additional information into the
+`debug.log` file. To disable debug mode, use:
+
+```bash
+/easy_npc debug log false
+```
+
+## Capturing NPC Debug Information 📝
+
+When debugging an issue related to an NPC, you can capture detailed information by looking at the
+NPC and pressing the `F3 + i` key.
+This will copy the NPC's information to the clipboard, which you can then paste into a text file or
+as [GitHub Gist][github_gist] when reporting an issue.
+
+Example NPC Information:
+
+```
+/summon easy_npc:villager -44.50 68.00 -763.50 {Brain: {memories: {}}, ModelData: {Position: {}, ...
+```
+
+Note: This information can be only captured by server operators or players with the necessary
+permissions.
+
+Alternatively you can export the NPC and share the corresponding file in the bug report.
 
 ## Why Debugging is Essential 🕵️‍♂️
 
@@ -75,3 +93,5 @@ developers to understand, reproduce, and resolve the issue efficiently.
 
 By following these steps, you contribute to the improvement of EasyNPC and help create a better
 gaming experience for everyone! 🌟
+
+[github_gist]: https://gist.github.com/

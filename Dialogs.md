@@ -1,54 +1,54 @@
 # Dialogs 🗣️
 
-Dive into the world of dialog systems, where creating engaging conversations for NPCs becomes a
-breeze. Explore various dialog types tailored for complex dialogues and diverse use cases.
+Step into the world of dialog systems, where creating engaging conversations for NPCs is easy.
+Learn about different dialog types designed for complex interactions and various scenarios.
 
 ## Dialog Placeholders 🧩
 
-Let's kick things off with placeholders available for all dialog types. The dialog text supports
-additional placeholders, allowing for personalized and dynamic text.
+Let's start with placeholders available for all dialog types.
+These placeholders let you create personalized and dynamic text in your dialogs.
 
-| Placeholder | Description                         |
-|-------------|-------------------------------------|
-| @npc        | Name of the NPC                     |
-| @initiator  | Name of the initiator of the dialog |
+| Placeholder | Description                            |
+|-------------|----------------------------------------|
+| @npc        | Name of the NPC                        |
+| @initiator  | Name of the person starting the dialog |
 
-This opens the door to text like `Hello @initiator, my name is @npc!` 🌟
+For example, you can write `Hello @initiator, my name is @npc!` 🌟
 
 ## Dialog Text Formatting 📝
 
-The dialog text supports a variety of formatting options to enhance the conversation.
-The following formatting placeholders are available.
+You can use various formatting options to make your dialog text stand out.
+Here are the available placeholders for text formatting:
 
 ![Dialog Text Formatting](images/dialog/dialog_colors_and_styles.png)
 
 ### Color Codes Table
 
-The following color code placeholders could be used to add color to the dialog text.
-The the closing tag is only required when the color should be changed back to the default color.
+Use these placeholders to add color to your dialog text.
+You only need the closing tag if you want to change the color back to the default.
 
-| Placeholder      | Formatting Code | Color Name   | Example                             |
-|------------------|-----------------|--------------|-------------------------------------|
-| `<black>`        | `§0`            | Black        | `<black>Text</black>`               |
-| `<dark_blue>`    | `§1`            | Dark Blue    | `<dark_blue>Text</dark_blue>`       |
-| `<dark_green>`   | `§2`            | Dark Green   | `<dark_green>Text</dark_green>`     |
-| `<dark_aqua>`    | `§3`            | Dark Aqua    | `<dark_aqua>Text</dark_aqua>`       |
-| `<dark_red>`     | `§4`            | Dark Red     | `<dark_red>Text</dark_red>`         |
-| `<dark_purple>`  | `§5`            | Dark Purple  | `<dark_purple>Text</dark_purple>`   |
-| `<gold>`         | `§6`            | Gold         | `<gold>Text</gold>`                 |
-| `<gray>`         | `§7`            | Gray         | `<gray>Text</gray>`                 |
-| `<dark_gray>`    | `§8`            | Dark Gray    | `<dark_gray>Text</dark_gray>`       |
-| `<blue>`         | `§9`            | Blue         | `<blue>Text</blue>`                 |
-| `<green>`        | `§a`            | Green        | `<green>Text</green>`               |
-| `<aqua>`         | `§b`            | Aqua         | `<aqua>Text</aqua>`                 |
-| `<red>`          | `§c`            | Red          | `<red>Text</red>`                   |
-| `<light_purple>` | `§d`            | Light Purple | `<light_purple>Text</light_purple>` |
-| `<yellow>`       | `§e`            | Yellow       | `<yellow>Text</yellow>`             |
-| `<white>`        | `§f`            | White        | `<white>Text</white>`               |
+| Placeholder      | Formatting Code | Color Name   | Example                            |
+|------------------|-----------------|--------------|------------------------------------|
+| `<black>`        | `§0`            | Black        | `<black>Text</black>`              |
+| `<dark_blue>`    | `§1`            | Dark Blue    | `<dark_blue>Text</dark_blue>`      |
+| `<dark_green>`   | `§2`            | Dark Green   | `<dark_green>Text</dark_green>`    |
+| `<dark_aqua>`    | `§3`            | Dark Aqua    | `<dark_aqua>Text</dark_aqua>`      |
+| `<dark_red>`     | `§4`            | Dark Red     | `<dark_red>Text</dark_red>`        |
+| `<dark_purple>`  | `§5`            | Dark Purple  | `<dark_purple>Text</dark_purple>`  |
+| `<gold>`         | `§6`            | Gold         | `<gold>Text</gold>`                |
+| `<gray>`         | `§7`            | Gray         | `<gray>Text</gray>`                |
+| `<dark_gray>`    | `§8`            | Dark Gray    | `<dark_gray>Text/dark_gray>`       |
+| `<blue>`         | `§9`            | Blue         | `<blue>Text</blue>`                |
+| `<green>`        | `§a`            | Green        | `<green>Text</green>`              |
+| `<aqua>`         | `§b`            | Aqua         | `<aqua>Text</aqua>`                |
+| `<red>`          | `§c`            | Red          | `<red>Text</red>`                  |
+| `<light_purple>` | `§d`            | Light Purple | `<light_purple>Text/light_purple>` |
+| `<yellow>`       | `§e`            | Yellow       | `<yellow>Text</yellow>`            |
+| `<white>`        | `§f`            | White        | `<white>Text</white>`              |
 
 ### Formatting Codes Table
 
-The following formatting code placeholders could be used to add formatting to the dialog text.
+Use these placeholders to add different styles to your dialog text.
 
 | Placeholder       | Formatting Code | Example                               |
 |-------------------|-----------------|---------------------------------------|
@@ -61,7 +61,7 @@ The following formatting code placeholders could be used to add formatting to th
 
 ### Short Codes Table
 
-The following short code placeholders could be used to add formatting to the dialog text.
+You can also use these short codes for quick formatting.
 
 | Short Code | Equivalent Formatting Code | Example       |
 |------------|----------------------------|---------------|
@@ -72,7 +72,7 @@ The following short code placeholders could be used to add formatting to the dia
 
 ## Basic Dialog 📜
 
-The basic dialog presents a simple text with a maximum of 255 characters.
+The basic dialog displays simple text with a maximum of 255 characters.
 
 ![Basic Dialog Setup screen](images/dialog/basic_dialog_setup.png)
 
@@ -80,8 +80,8 @@ The basic dialog presents a simple text with a maximum of 255 characters.
 
 ## Yes/No Dialog 🤔
 
-The yes/no dialog offers a concise text with a maximum of 255 characters. It includes two buttons
-for additional actions based on the answer.
+The Yes/No dialog provides short text (up to 255 characters) and includes two buttons for actions
+based on the player's response.
 
 ![Yes/No Dialog Setup screen](images/dialog/yes_no_dialog_setup.png)
 
@@ -89,35 +89,38 @@ for additional actions based on the answer.
 
 ### Yes/No Dialog Button Actions 🚀
 
-In the action screen, define actions for each dialog button.
+In the action screen, you can define what happens when each button is clicked.
 
 #### Yes Button Actions ✅
 
-For the `yes` button, grant the player some stone and open the `yes_answer` dialog using the
+For the `Yes` button, you can give the player some stone and open the `yes_answer` dialog using the
 command `/give @initiator stone`.
 
-![Yes Dialog Button Actions](images/dialog/yes_no_dialog_yes_button_setup.png)
+![Yes Dialog Button Setup](images/dialog/yes_no_dialog_yes_button_setup.png)
+
+![Yes Dialog Button Actions](images/dialog/yes_no_dialog_yes_button_actions.png)
 
 #### No Button Actions ❌
 
-For the `no` button, offer the player dirt and open the `no_answer` dialog using the
-command `/give @initiator dirt`.
+For the `No` button, you can give the player dirt and open the `no_answer` dialog using the command
+`/give @initiator dirt`.
 
-![No Dialog Button Actions](images/dialog/yes_no_dialog_no_button_setup.png)
+![No Dialog Button Setup](images/dialog/yes_no_dialog_no_button_setup.png)
+
+![No Dialog Button Actions](images/dialog/yes_no_dialog_no_button_actions.png)
 
 ### Example Preset 🎮
 
-A preset is available for the above yes/no dialog example.
-Spawn a `Humanoid (slim)` NPC and import the preset `easy_npc:give_dirt_or_stone_to_player`.
+A preset for the Yes/No dialog example is available.
+You can spawn a `Humanoid (slim)` NPC and import the preset `easy_npc:give_dirt_or_stone_to_player`.
 
 ![Yes/No Dialog Preset](images/dialog/yes_no_dialog_preset.png)
 
 ## Advanced Dialog 🌐
 
-The advanced dialog allows for intricate conversations with multiple entries and actions for each
-entry.
-While it's the most complex dialog type, modifying a simple or yes/no dialog will automatically
-convert it to an advanced dialog.
+The advanced dialog allows for more complex conversations with multiple entries and actions for each
+one.
+If you modify a basic or Yes/No dialog, it will automatically become an advanced dialog.
 
 ![Advanced Dialog Setup screen](images/dialog/advanced_dialog_setup.png)
 
@@ -125,64 +128,108 @@ convert it to an advanced dialog.
 
 ### Dialog Editor 🎙️
 
-The dialog editor empowers you to create and modify dialog entries.
+The dialog editor helps you create and modify dialog entries.
 
 ![Advanced Dialog Editor](images/dialog/advanced_dialog_editor.png)
 
-Options in the dialog editor include:
+Options include:
 
 - The name of the dialog entry
-- The label/id of the dialog, used when opening the dialog via a button action.
+- The label/id of the dialog, used when opening the dialog via a button action
+- Whether the dialog entry is the default dialog
 - The dialog text
 - The dialog buttons
 
+Note: Only one dialog entry can be set as the default dialog.
+
 #### Dialog Text 📝
 
-The dialog text supports up to 6 text variations, randomly selected for dynamic and engaging
-conversations.
+The dialog text supports up to 6 text variations, which are chosen randomly to make the conversation
+more dynamic.
 
 ![Advanced Dialog Text](images/dialog/advanced_dialog_text_editor.png)
 
 ### Button Editor 🛠️
 
-The button editor allows creation and modification of dialog buttons.
+The button editor lets you create and modify dialog buttons.
 
 ![Advanced Dialog Button Editor](images/dialog/advanced_dialog_button_editor.png)
 
-With the `Open Dialog` field, define which dialog should open when the button is clicked.
-In this case, open the `question_on_correct` dialog for the correct answer.
+You can define the button text and what actions should happen when the button is clicked.
 
-Within the `Actions`, summon a `firework_rocket` to celebrate the correct answer.
+![Advanced Dialog Button Editor Setup](images/dialog/advanced_dialog_button_editor_actions.png)
+
+You can trigger several actions in a specific order.
+
+![Advanced Dialog Button Editor Open Dialog](images/dialog/advanced_dialog_button_editor_action_open_dialog.png)
+
+For example, with the `Open Named Dialog` action, you can specify which dialog should open when the
+button is clicked.
+Here, you could open the `question_on_correct` dialog for the right answer.
+
+![Advanced Dialog Button Editor Command](images/dialog/advanced_dialog_button_editor_action_command.png)
+
+With the `Command` action, you could summon a `firework_rocket` to celebrate the correct answer.
 
 #### Close Dialog 🚪
 
-If a button has no `Open Dialog` and no `Actions` defined, the dialog will close when the button is
-clicked.
+If no actions are defined for a button, the dialog will close when the button is clicked.
 
 ![Advanced Dialog Close Button](images/dialog/advanced_dialog_button_editor_close_dialog.png)
 
+You can also close the dialog using the `Close Dialog` action.
+
+![Advanced Dialog Close Dialog Action](images/dialog/advanced_dialog_button_editor_close_dialog_action.png)
+
 ### Example Preset 🎓
 
-A preset is available for the above quiz dialog example.
-Spawn a `Humanoid` NPC and import the preset `easy_npc:professor_quiz`.
+A preset is available for a quiz dialog example. You can spawn a `Humanoid` NPC and import the
+preset `easy_npc:professor_quiz`.
 
 ![Advanced Dialog Preset](images/dialog/advanced_dialog_preset.png)
 
 ## Default Dialog 🏠
 
-A default dialog is automatically selected if there is an entry with the label `default`, `start`,
+A default dialog is selected automatically if there is an entry with the label `default`, `start`,
 or `main`.
-If none of these labels are present, the first dialog entry is automatically selected. For
-simplicity, it's recommended to use one of the specified labels for the default dialog.
+If none of these labels exist, the first dialog entry will be selected.
+To keep it simple, it’s best to use one of these labels for the default dialog.
+
+You can also use the "Default" button in the dialog editor to mark an entry as the default dialog.
+
+![advanced_dialog_editor_make_default.png](images/dialog/advanced_dialog_editor_make_default.png)
+
+Alternatively, you can use the following command to set the default dialog:
+
+```bash
+/easy_npc dialog set default <NPC-UUID> <Dialog Label>
+```
 
 ## Dialog Commands 🎬
 
-The dialog system includes a variety of commands to manage and interact with dialogs.
+The dialog system includes several commands to manage and interact with dialogs.
 
 ### Open Dialog Command 🚪
 
-Open a dialog for the player using the command `/easy_npc dialog open <NPC-UUID> <Player>`
-or `/easy_npc dialog open <NPC-UUID> <Player> <DialogLabel>`.
-The dialog label is optional and will open the default dialog if not specified.
+You can open a dialog for the player using this command:
 
-This command could be also triggered by a command block or a function, to allow scripted dialogs.
+```bash
+/easy_npc dialog open <NPC-UUID> <Player>
+```
+
+To open a specific dialog entry, use this command:
+
+```bash
+/easy_npc dialog open <NPC-UUID> <Player> <DialogLabel>
+```
+
+This command can also
+
+be triggered by a command block, function, or other mods for scripted dialogs.
+
+## Translations 🌍
+
+The dialog system supports translations for dialog texts, making it easy to internationalize your
+content.
+For more details on setting up translations, please refer to the [Translations](Translations.md)
+page.
