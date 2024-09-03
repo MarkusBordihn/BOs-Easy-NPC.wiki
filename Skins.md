@@ -35,7 +35,7 @@ hit.
 
 ![Remote URL Skin](images/skins/remote_url_skin.png)
 
-**Note:** Be cautious with short-lived URLs, like those from Discord. 
+**Note:** Be cautious with short-lived URLs, like those from Discord.
 These links can expire, causing the skin to disappear for new players or after some time.
 
 ### Custom Skins 📂
