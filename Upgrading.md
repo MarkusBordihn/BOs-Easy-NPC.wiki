@@ -47,7 +47,7 @@ This section outlines the changes and provides guidance on upgrading from versio
 - **Smart Animation**: The smart animation has been reworked to be more flexible to support more
   use-cases and 3rd party mods.
 - **Custom Models**: This versions directly supports custom models and animations for NPCs, please
-  check the documentation for more information and the limitations. [Custom Models](CustomModels.md)
+  check the documentation for more information and the limitations. [Custom Models](CustomModels)
 
 ### Upgrading from 3.x to 4.x
 
