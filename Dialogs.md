@@ -231,5 +231,5 @@ be triggered by a command block, function, or other mods for scripted dialogs.
 
 The dialog system supports translations for dialog texts, making it easy to internationalize your
 content.
-For more details on setting up translations, please refer to the [Translations](Translations.md)
+For more details on setting up translations, please refer to the [Translations](Translations)
 page.

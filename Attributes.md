@@ -20,6 +20,7 @@ From floating and door opening to using a Nether portal, the possibilities are d
 - **Push Entities:** Can push other entities
 - **Use Nether Portal:** Can use Nether portals
 - **Silent:** Will not make any sounds
+- **Health Regeneration:** Will regenerate health
 
 Note: Some abilities, such as `Attackable` and `Pushable`, may require the NPC to respawn for full
 functionality after changes.
