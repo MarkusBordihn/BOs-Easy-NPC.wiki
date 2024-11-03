@@ -72,6 +72,11 @@ To master this feature, see [Actions](Actions).
 Fine-tune your NPC’s attributes like health, speed, and damage to match your needs.
 Detailed information can be found in [Attributes](Attributes).
 
+### Commands 📜
+
+Use commands to execute specific actions or behaviors in your NPCs.
+For more information, visit [Commands](Commands).
+
 ### Dialog 🗨️
 
 Create engaging dialogues that allow your NPC to interact meaningfully with players.
