@@ -13,7 +13,7 @@ guide will help you get started.
 
 ## Getting Started
 
-To begin testing, follow the guide here:  📥 [Setting Up a Test Modpack](Test-Modpack-Setup.md)
+To begin testing, follow the guide here:  📥 [Setting Up a Test Modpack](Test-Modpack-Setup)
 
 ### Test Guide
 
@@ -21,7 +21,7 @@ The following test guide will help you understand the testing process for the Ea
 It's designed to help identify bugs, test features, and provide useful feedback after major updates
 or changes.
 
-📘 [Easy NPC Test Guide](Test-Guide.md)
+📘 [Easy NPC Test Guide](Test-Guide)
 
 ## Known Issues
 
