@@ -7,7 +7,7 @@ beginner-friendly way — whether you're a seasoned developer or testing for the
 
 ![Spawn NPC](images/npc/spawn_eggs.png)
 
-1. Launch your test world. Not sure how? Follow the [Test-Modpack-Setup](Test-Modpack-Setup.md).
+1. Launch your test world. Not sure how? Follow the [Test-Modpack-Setup](Test-Modpack-Setup).
 2. Switch to **Creative Mode**:
     - Press and hold `F3`, then tap `F4` to cycle through game modes.
     - Stop when `Creative` is selected and release both keys.
