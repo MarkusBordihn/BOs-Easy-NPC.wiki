@@ -1,7 +1,7 @@
 # 🧪 Setting Up a Test Modpack / Environment
 
-To test the Easy NPC mod efficiently, you should create a dedicated test environment using the *
-*CurseForge Launcher**. This ensures a clean setup and minimizes compatibility issues.
+To test the Easy NPC mod efficiently, you should create a dedicated test environment using the **
+**CurseForge Launcher**. This ensures a clean setup and minimizes compatibility issues.
 
 ## 🛠️ Prerequisites
 
@@ -96,7 +96,7 @@ If the mod is in Alpha and not visible in the CurseForge interface, you need to 
 
 ![Mods folder](images/curseforge/mods_folder.png)
 
-📌 **Note**: Alpha files and manually installed mods may not be visible in the CurseForge interface.
+📌 Note: Alpha files and manually installed mods may not be visible in the CurseForge interface.
 
 💡 If you see multiple versions of the same mod in the folder, delete the older versions to avoid
 conflicts.
@@ -113,10 +113,10 @@ This time, the modpack should start with the Easy NPC mod installed and ready to
 
 For easier testing, you may want to install additional helpful mods:
 
-- 🧾 **Just Enough Items (JEI)** – Easily browse all items and recipes.
-- 🔍 **Jade** – Display item/block information in-game.
-- 🗺️ **Xaero’s Minimap** – Navigate worlds easily with a minimap.
-- 📊 **Spark** – Analyze and monitor performance issues.
+- 🧾 **Just Enough Items (JEI)** - Easily browse all items and recipes.
+- 🔍 **Jade** - Display item/block information in-game.
+- 🗺️ **Xaero’s Minimap** - Navigate worlds easily with a minimap.
+- 📊 **Spark** - Analyze and monitor performance issues.
 
 These mods are not required but can greatly assist during testing.
 

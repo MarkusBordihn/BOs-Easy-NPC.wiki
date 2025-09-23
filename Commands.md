@@ -6,7 +6,8 @@ allowing for more complex interactions and task automation. This also makes it p
 with other mods or plugins that can execute commands.
 
 🔹 **Note**: Most commands require the NPC's UUID as the first argument.
-Luckily, there's an autocomplete feature, so you don't need to memorize UUIDs—just target the NPC to
+Luckily, there's an autocomplete feature, so you don't need to memorize UUIDs - just target the NPC
+to
 get an autocomplete suggestion! 🤖💡
 
 ## Configuration Command ⚙️
@@ -28,7 +29,7 @@ The delete command allows you to remove an NPC from the game:
 /easy_npc delete <NPC>
 ```
 
-💥 Use this carefully—it permanently deletes the NPC!
+💥 Use this carefully - it permanently deletes the NPC!
 
 ## Dialog Command 💬
 
@@ -206,7 +207,7 @@ Revert to the default model:
 
 ➡️ Visit [Custom Models](CustomModels.md) for more info.
 
-## Respawn Command 🌀
+## Respawn Command ♻️
 
 Respawn an NPC with:
 
@@ -245,7 +246,5 @@ Open the trading screen:
 ```
 
 ➡️ For more on trading, see [Trading](Trading.md).
-
----
 
 These commands help you take full control of your NPCs and create a richer gameplay experience! 🚀

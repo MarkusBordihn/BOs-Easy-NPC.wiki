@@ -1,7 +1,7 @@
 # 🧪 Easy NPC Test Guide
 
 This guide helps you test the core features of the **Easy NPC mod** in a structured,
-beginner-friendly way — whether you're a seasoned developer or testing for the first time.
+beginner-friendly way, whether you're a seasoned developer or testing for the first time.
 
 ## 🧍 Step 1: Spawn a Test NPC
 
@@ -29,7 +29,7 @@ behaviors like following, walking, pathfinding, and positioning.
 
 ![Configuration screen](images/configuration/main_configuration.png)
 
-## 🔍 Step 3: Perform UI Tests
+## 🔎 Step 3: Perform UI Tests
 
 Work through each section of the configuration UI and verify that settings apply correctly.
 
@@ -73,7 +73,7 @@ Use the **Import** feature to test preconfigured NPCs.
 
 📌 Presets are great for quickly testing full features like dialogs, trading, and logic conditions.
 
-## 🎯 Step 5: Create Simple Testing Scenarios
+## 🧪 Step 5: Create Simple Testing Scenarios
 
 While testing features individually is helpful, it's also important to verify how they work
 together.
@@ -122,15 +122,15 @@ Some advanced features and configurations can also be tested using commands inst
 
 ## 🧪 General QA Tips
 
-- 🧭 **Explore edge cases**: What happens if you set extreme values (e.g., very high speed)?
-- 📉 **Watch for visual glitches**: Scaling, equipment display, name clipping, etc.
+- 🧪 **Explore edge cases**: What happens if you set extreme values (for example, very high speed)?
+- 📉 **Watch for visual glitches**: Scaling, equipment display, name clipping, and so on.
 - 💾 **Persistence check**: Are changes saved after leaving and rejoining the world?
 - 🔄 **Cross-feature consistency**: Does equipment still show correctly after changing the model?
 - 🧱 **Terrain interaction**: Try pathing, following, or objectives on different terrain (hills,
   caves).
-- 🧍 **Interaction feedback**: Dialog responses, trade clicks — do they behave as expected?
+- 🧍 **Interaction feedback**: Dialog responses, trade clicks - do they behave as expected?
 
 🔎 For detailed behavior descriptions, check out the
 full [BOs-Easy-NPC Wiki](https://github.com/MarkusBordihn/BOs-Easy-NPC/wiki).
 
-🎉 Happy testing — and thank you for helping improve the mod!
+🎉 Happy testing, and thank you for helping improve the mod!

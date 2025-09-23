@@ -1,12 +1,12 @@
 # Welcome to the BOs-Easy-NPC Wiki Page 🌐
 
-Greetings, adventurer! Embark on a journey into the world of Easy NPCs—a Minecraft mod designed to
+Greetings, adventurer! Embark on a journey into the world of Easy NPCs - a Minecraft mod designed to
 make crafting custom NPCs with rich dialogues a breeze.
 Whether you're a map maker, a mod enthusiast, or a player, this tool is here to bring your Minecraft
 world to life with characters that offer quests, sell items, and share wisdom with players.
 
 Building NPCs in Minecraft can often feel like a daunting and time-consuming task.
-But fear not—Easy NPCs simplifies the process, allowing you to create and configure NPCs
+But fear not - Easy NPCs simplifies the process, allowing you to create and configure NPCs
 effortlessly using an intuitive configuration file.
 The best part? It integrates seamlessly with other mods, opening up endless possibilities for
 customization.

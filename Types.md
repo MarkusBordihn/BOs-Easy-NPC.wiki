@@ -24,7 +24,7 @@ command:
 
 ## Raw NPCs (For Modders) 🛠️
 
-For those who love to tinker, the mod offers raw NPCs—basic entities that can be used as a
+For those who love to tinker, the mod offers raw NPCs - basic entities that can be used as a
 foundation for other mods extending vanilla entities.
 These NPCs have some limitations but can be quite handy in specific scenarios.
 

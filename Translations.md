@@ -1,7 +1,7 @@
 # Translations 🌍
 
 Easy NPC makes it simple to translate names, dialog texts, and buttons, helping you create NPCs that
-speak the player’s language—literally!
+speak the player’s language - literally!
 This feature allows for seamless internationalization of your dialogs and NPC interactions.
 
 ## Translation Files 📁
