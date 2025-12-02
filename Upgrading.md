@@ -26,6 +26,27 @@ upgrade:
 
 ## Version specific notes
 
+### Upgrading to 6.x
+
+The version 6.x of Easy NPCs is a complete rewrite of the mod and separates the mod into multiple
+modules.
+It's also extends the original vanilla entites instead of using custom entities to support more
+features and customization.
+For this reason former versions are not compatible with 6.x and a direct upgrade is not possible.
+
+#### Breaking changes
+
+- **Modularization**: The mod has been split into multiple modules, each with its own functionality.
+  This means that you need to install the required modules for your use-case.
+- **Entity Extension**: The mod now extends the original vanilla entities to support more features
+  and customization.
+- **Data Format**: The data format has been changed to support the new modular system.
+  This means that you need to re-create your NPCs and dialogs in the new format.
+- **Data Optimization**: The stored and used data has been optimized and reduced.
+  Most of the data are now using records and enums to reduce the size and improve performance.
+  This means that some data may be lost or not transferred correctly when upgrading.
+- **Model Part Scaling**: It is now possible to scale individual model parts for more customization.
+
 ### Upgrading from 4.x to 5.x
 
 The version 5.x of Easy NPCs introduces several new features and improvements.
