@@ -23,7 +23,7 @@ mod.
 ### Commands 🛠️
 
 You can use the
-command `/easy_npc preset import default <PresetResourceLocation> <x> <y> <z> <UUID>` to import a
+command `/easy_npc preset import default <PresetIdentifier> <x> <y> <z> <UUID>` to import a
 default preset into your world.
 By using the optional `<UUID>` parameter you can specify the UUID of the NPC to replace an existing
 NPC with the same UUID.
@@ -35,7 +35,7 @@ Importing presets is a breeze with Easy NPC, offering a variety of options to su
 ### Commands 🛠️
 
 For a swift process, execute the
-command `/easy_npc preset import <type> <ResourceLocation> <x> <y> <z> <UUID>` to import a
+command `/easy_npc preset import <type> <PresetIdentifier> <x> <y> <z> <UUID>` to import a
 NPC with a preset to your world.
 The command imports the NPC to the defined location (if any) and avoids duplication if the NPC
 already exists.
@@ -81,13 +81,13 @@ Make sure to use a valid UUID format, otherwise the import will fail.
 ### Import as New NPC with an predefined Owner 🧍
 
 To import a NPC with a predefined owner in a single command, you can use the command
-`/easy_npc preset import_with_owner <type> <ResourceLocation> <x> <y> <z> <Owner>`.
+`/easy_npc preset import_with_owner <type> <PresetIdentifier> <x> <y> <z> <Owner>`.
 
 #### Import with a Command Block 🧱
 
 Use a command block to import NPCs with the
-command `/easy_npc preset import <type> <ResourceLocation> <x> <y> <z> <UUID>`
-or `/easy_npc preset import_new <type> <ResourceLocation> <x> <y> <z> <UUID>`.
+command `/easy_npc preset import <type> <PresetIdentifier> <x> <y> <z> <UUID>`
+or `/easy_npc preset import_new <type> <PresetIdentifier> <x> <y> <z> <UUID>`.
 
 For example:
 
@@ -100,8 +100,8 @@ execute run easy_npc preset import default easy_npc:default_preset/humanoid/prof
 #### Import with a .mcfunction file 📜
 
 To import NPCs with a .mcfunction file, use the
-command `execute run easy_npc preset import <type> <ResourceLocation> <x> <y> <z> <UUID>`
-or `execute run easy_npc preset import_new <type> <ResourceLocation> <x> <y> <z> <UUID>`.
+command `execute run easy_npc preset import <type> <PresetIdentifier> <x> <y> <z> <UUID>`
+or `execute run easy_npc preset import_new <type> <PresetIdentifier> <x> <y> <z> <UUID>`.
 
 For example:
 

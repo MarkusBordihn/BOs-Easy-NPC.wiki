@@ -219,7 +219,7 @@ Respawn an NPC with:
 Set a default sound for an NPC:
 
 ```bash
-/easy_npc sound set <NPC> <Sound Type> <ResourceLocation>
+/easy_npc sound set <NPC> <Sound Type> <Identifier>
 ```
 
 Example: Set a hurt sound:
