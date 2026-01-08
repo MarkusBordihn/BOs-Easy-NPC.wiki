@@ -15,6 +15,22 @@ Whether you’re an experienced creator looking to enrich your world or someone 
 quests and stories, Easy NPCs is your ultimate tool.
 Dive in and watch as vibrant characters populate your Minecraft universe!
 
+## 📦 Modular Structure (Version 6.x)
+
+✨ **Since Version 6.x**
+
+Easy NPC is now split into separate modules:
+
+- **Easy NPC Bundle** - All-in-one package (Core + Config UI)
+- **Easy NPC Core** - Lightweight runtime (commands only)
+- **Easy NPC Config UI** - Graphical interface (requires Core)
+
+See [Installation & Modules](Installation) for detailed information on which modules you need.
+
+**Important:** Version 6.x contains breaking changes from 5.x. All major version updates (4.x →
+5.x → 6.x) include breaking changes that may require migration. Check
+the [Upgrading Guide](Upgrading) before updating!
+
 ## Configuration 🛠️
 
 The Easy NPCs mod offers a rich array of configuration options, giving you full control over your

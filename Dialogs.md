@@ -15,6 +15,36 @@ These placeholders let you create personalized and dynamic text in your dialogs.
 
 For example, you can write `Hello @initiator, my name is @npc!` 🌟
 
+### Scoreboard Macros 🔢
+
+✨ **Since Version 6.2.0**
+
+You can display scoreboard values directly in your dialog text using the `@score()` macro:
+
+| Macro                     | Description                       | Example                        |
+|---------------------------|-----------------------------------|--------------------------------|
+| `@score(scoreboard_name)` | Display player's scoreboard value | `You have @score(coins) coins` |
+
+**Usage Examples:**
+
+```
+"Hello @initiator! You have @score(quest_points) quest points."
+"Your current level is @score(player_level)."
+"You need @score(items_collected) items to complete this quest."
+"Your balance: @score(currency) gold coins."
+```
+
+The macro will automatically replace `@score(scoreboard_name)` with the actual value from the
+player's scoreboard.
+This is perfect for:
+
+- Currency systems 💰
+- Quest progress tracking 📋
+- Player statistics 📊
+- Achievement counters 🏆
+
+**Note:** If the scoreboard doesn't exist or the player has no value, it will display `0`.
+
 ## Dialog Text Formatting 📝
 
 You can use various formatting options to make your dialog text stand out.
@@ -204,6 +234,99 @@ Alternatively, you can use the following command to set the default dialog:
 ```bash
 /easy_npc dialog set default <NPC-UUID> <Dialog Label>
 ```
+
+## Dialog Priority System 🎯
+
+✨ **Since Version 6.3.0**
+
+Dialogs now support a priority system to control which dialogs are shown first!
+This is especially useful when you have multiple dialogs with conditions.
+
+### Priority Levels
+
+| Priority        | Value | Description                                                 |
+|-----------------|-------|-------------------------------------------------------------|
+| **Critical**    | 100   | Highest priority - always shown first if conditions are met |
+| **High**        | 10    | Important dialogs like greetings, main quests               |
+| **Normal**      | 5     | Regular dialogs, standard interactions                      |
+| **Low**         | 1     | Less important dialogs, farewells, idle chatter             |
+| **Fallback**    | 0     | Default priority - shown when nothing else matches          |
+| **Manual Only** | -1    | Never automatically shown, must be opened explicitly        |
+
+### Automatic Priority Assignment
+
+The mod automatically assigns priorities based on dialog labels:
+
+**High Priority (10):**
+
+- `default`, `start`, `welcome`, `greeting`, `intro`, `introduction`
+
+**Normal Priority (5):**
+
+- `main`, `question`, `help`, `info`, `information`, `talk`, `conversation`
+
+**Low Priority (1):**
+
+- `bye`, `goodbye`, `farewell`, `exit`, `leave`, `thanks`, `thankyou`, `idle`, `random`
+
+**Fallback (0):**
+
+- Any other label
+
+### Using Dialog Priority
+
+Dialog priority works together with conditions:
+
+1. **Highest priority dialogs** with matching conditions are shown first
+2. If multiple dialogs have the **same priority**, the first one is used
+3. **Manual Only** dialogs are never shown automatically - they must be opened via commands or
+   actions
+
+**Example Use Case:**
+
+```
+Dialog 1: "greeting" (Priority: High) - Condition: first_visit == 1
+Dialog 2: "welcome_back" (Priority: Normal) - Condition: visit_count > 1
+Dialog 3: "main" (Priority: Normal) - No conditions
+Dialog 4: "secret_quest" (Priority: Critical) - Condition: found_secret == 1
+```
+
+If the player has `found_secret == 1`, they'll see the "secret_quest" dialog first (Critical
+priority).
+Otherwise, if it's their first visit, they'll see "greeting" (High priority).
+
+### Setting Custom Priority
+
+You can set custom priority values in the dialog editor for fine-tuned control over dialog ordering.
+
+## Dialog Conditions 🎯
+
+✨ **Since Version 6.3.0**
+
+Add conditions to dialogs to show them only when specific requirements are met!
+
+### Scoreboard Conditions
+
+Show dialogs based on player scoreboard values:
+
+**Example:**
+
+- Show "wealthy_merchant" dialog only if `coins >= 1000`
+- Show "quest_complete" dialog only if `quest_progress == 100`
+- Show "beginner_tips" dialog only if `player_level < 5`
+
+### Execution Limit
+
+Limit how many times a dialog can be shown:
+
+**Example:**
+
+- Tutorial dialog that shows only once
+- Daily quest dialog that appears 7 times max
+- Special event dialog with limited showings
+
+Conditions work with the priority system - the highest priority dialog with matching conditions will
+be shown!
 
 ## Dialog Commands 🎬
 

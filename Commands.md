@@ -115,6 +115,54 @@ Set an NPC's current position:
 /easy_npc navigation set pos <NPC> <Block Pos>
 ```
 
+## Name Command 🏷️
+
+✨ **Since Version 6.x**
+
+Manage NPC names, colors, and visibility settings.
+
+Set NPC name:
+
+```bash
+/easy_npc name set <NPC> <Name>
+```
+
+Set name with color:
+
+```bash
+/easy_npc name set <NPC> <Name> <Color>
+```
+
+Set name with color and visibility:
+
+```bash
+/easy_npc name set <NPC> <Name> <Color> <Visibility>
+```
+
+Change name color only:
+
+```bash
+/easy_npc name color <NPC> <Color>
+```
+
+Change name visibility:
+
+```bash
+/easy_npc name visibility <NPC> <VisibilityType>
+```
+
+**Available colors:** `white`, `black`, `red`, `green`, `blue`, `yellow`, `gold`, `aqua`,
+`dark_red`, etc.
+
+**Visibility types:** `ALWAYS`, `NEVER`, `HOVER` (show only when looking at NPC)
+
+**Examples:**
+
+```bash
+/easy_npc name set @e[type=easy_npc:humanoid,limit=1] "Merchant Bob" gold ALWAYS
+/easy_npc name visibility @e[type=easy_npc:humanoid,limit=1] HOVER
+```
+
 ## Objective Command 🎯
 
 Manage NPC objectives with this command.
@@ -183,6 +231,22 @@ Import or export NPC presets easily.
 
 ➡️ More info on [Presets](Presets.md).
 
+## Reload Command 🔄
+
+✨ **Since Version 6.x**
+
+Reload an NPC to refresh its configuration and data:
+
+```bash
+/easy_npc reload <NPC>
+```
+
+This command forces the NPC to reload its data, which can be useful for:
+
+- Applying configuration changes
+- Fixing rendering issues
+- Refreshing NPC state
+
 ## Renderer Command 🎨
 
 Set custom models for NPCs.
@@ -215,7 +279,53 @@ Respawn an NPC with:
 /easy_npc respawn <NPC>
 ```
 
+## Scale Command 📏
+
+✨ **Since Version 6.x**
+
+Scale the entire NPC or individual body parts.
+
+**Scale uniformly (all axes):**
+
+```bash
+/easy_npc scale <NPC> <ModelPart> <Scale>
+```
+
+**Scale with individual axis values:**
+
+```bash
+/easy_npc scale <NPC> <ModelPart> <X> <Y> <Z>
+```
+
+**Examples:**
+
+Scale the entire NPC to 2x size:
+
+```bash
+/easy_npc scale @e[type=easy_npc:humanoid,limit=1] root 2.0
+```
+
+Make the head larger:
+
+```bash
+/easy_npc scale @e[type=easy_npc:humanoid,limit=1] head 1.5
+```
+
+Make arms longer (Y-axis):
+
+```bash
+/easy_npc scale @e[type=easy_npc:humanoid,limit=1] left_arm 1.0 1.5 1.0
+/easy_npc scale @e[type=easy_npc:humanoid,limit=1] right_arm 1.0 1.5 1.0
+```
+
+**Available model parts:** `root`, `head`, `body`, `left_arm`, `right_arm`, `left_leg`, `right_leg`,
+and more depending on the NPC model.
+
+➡️ More info on [Scaling](Scaling.md).
+
 ## Sound Command 🔊
+
+✨ **Since Version 6.x**
 
 Set a default sound for an NPC:
 
@@ -223,11 +333,49 @@ Set a default sound for an NPC:
 /easy_npc sound set <NPC> <Sound Type> <ResourceLocation>
 ```
 
+**Available sound types:** `HURT`, `DEATH`, `AMBIENT`, `STEP`
+
 Example: Set a hurt sound:
 
 ```bash
 /easy_npc sound set <NPC> HURT minecraft:entity.zombie.hurt
 ```
+
+Example: Set ambient sound:
+
+```bash
+/easy_npc sound set <NPC> AMBIENT minecraft:entity.villager.ambient
+```
+
+## Spawner Command 🌟
+
+✨ **Since Version 6.x**
+
+Configure spawner block parameters:
+
+```bash
+/easy_npc spawner set <BlockPos> <Parameter> <Value>
+```
+
+**Available parameters:**
+
+- `Delay` - Time between spawn attempts (ticks)
+- `MinSpawnDelay` - Minimum delay before next spawn
+- `MaxSpawnDelay` - Maximum delay before next spawn
+- `SpawnCount` - Number of NPCs per activation
+- `MaxNearbyEntities` - Maximum nearby entities allowed
+- `RequiredPlayerRange` - Player detection range
+- `SpawnRange` - Area around spawner for spawning
+
+**Examples:**
+
+```bash
+/easy_npc spawner set ~0 ~-1 ~0 Delay 1200
+/easy_npc spawner set ~0 ~-1 ~0 SpawnCount 2
+/easy_npc spawner set ~0 ~-1 ~0 RequiredPlayerRange 32
+```
+
+➡️ More info on [Spawner](Spawner.md).
 
 ## Trading Command 💰
 

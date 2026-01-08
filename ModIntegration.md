@@ -46,11 +46,23 @@ could be an `on interact` action or part of a dialog button action.
 
 ## Epic Fight 🏹
 
-Unlock a realm of interaction by combining the Easy NPCs mod with Epic Fight.
-Install [Easy NPC - Epic Fight][easy_npc_epic_fight] and [Epic Fight][epic_fight] mods for an
-immersive combat experience.
+✨ **Since Version 6.4.x** - Built-in support!
 
-![Easy NPC - Epic Fight](images/mod_integration/easy_npc_epic_fight.png)
+Easy NPC now has **built-in support for Epic Fight** - no additional integration mod required!
+
+Simply install [Epic Fight][epic_fight] alongside Easy NPC and your NPCs will automatically work
+with Epic Fight's combat system.
+
+**What works:**
+
+- NPCs can use Epic Fight animations
+- NPCs can engage in Epic Fight combat
+- Full compatibility with Epic Fight's combat mechanics
+
+**Note:** In earlier versions (before 6.4.x), a separate integration mod was required. This is no
+longer necessary!
+
+![Easy NPC with Epic Fight](images/mod_integration/easy_npc_epic_fight.png)
 
 ## Daily Rewards 🎁
 
@@ -96,6 +108,5 @@ forbiddenEntities = ["...", "easy_npc:*"]
 
 [epic_fight]: https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod
 
-[easy_npc_epic_fight]: https://www.curseforge.com/minecraft/mc-mods/easy-npc-epic-fight
 
 [simple_quest]: https://www.curseforge.com/minecraft/mc-mods/simple-quests-forge

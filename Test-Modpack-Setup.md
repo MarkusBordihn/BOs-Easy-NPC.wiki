@@ -1,4 +1,4 @@
-# 🧪 Setting Up a Test Modpack / Environment
+﻿# 🧪 Setting Up a Test Modpack / Environment
 
 To test the Easy NPC mod efficiently, you should create a dedicated test environment using the **
 **CurseForge Launcher**. This ensures a clean setup and minimizes compatibility issues.

@@ -1,4 +1,4 @@
-# Updating / Upgrading
+﻿# Updating / Upgrading
 
 This page provides guidance on updating / upgrading the Easy NPCs mod to a new version.
 It's important to understand that the upgrade process may vary depending on the version you are
@@ -7,6 +7,10 @@ upgrading from and to.
 Make sure that you only upgrade from one major version to the next major version (e.g., from 4.x to
 5.x) when you need one of the new features or bug fixes.
 Otherwise, it could introduce new issues or incompatibilities to your setup.
+
+⚠️ **Important:** All major version updates (4.x → 5.x → 6.x) contain **breaking changes** and are
+not backwards compatible. Always backup your world and NPC data before upgrading between major
+versions!
 
 ## General Recommendations
 
@@ -28,24 +32,61 @@ upgrade:
 
 ### Upgrading to 6.x
 
+✨ **Major Release - Breaking Changes**
+
 The version 6.x of Easy NPCs is a complete rewrite of the mod and separates the mod into multiple
 modules.
-It's also extends the original vanilla entites instead of using custom entities to support more
+It also extends the original vanilla entities instead of using custom entities to support more
 features and customization.
 For this reason former versions are not compatible with 6.x and a direct upgrade is not possible.
 
 #### Breaking changes
 
-- **Modularization**: The mod has been split into multiple modules, each with its own functionality.
+- **Modularization**: The mod has been split into multiple modules (Bundle, Core, Config UI), each
+  with its own functionality.
   This means that you need to install the required modules for your use-case.
+  See [Installation](Installation) for details.
 - **Entity Extension**: The mod now extends the original vanilla entities to support more features
-  and customization.
-- **Data Format**: The data format has been changed to support the new modular system.
-  This means that you need to re-create your NPCs and dialogs in the new format.
+  and customization instead of using completely custom entities.
+- **Data Format**: The data format has been changed to support the new modular system and entity
+  extension.
+  This means that you need to re-create your NPCs and dialogs in the new format. **NPCs from 5.x
+  will not load in 6.x**.
 - **Data Optimization**: The stored and used data has been optimized and reduced.
   Most of the data are now using records and enums to reduce the size and improve performance.
   This means that some data may be lost or not transferred correctly when upgrading.
-- **Model Part Scaling**: It is now possible to scale individual model parts for more customization.
+- **Model Part Scaling**: It is now possible to scale individual model parts (head, arms, legs,
+  etc.) for more customization.
+- **Jar-in-Jar Removed**: The old jar-in-jar bundle approach has been replaced with proper module
+  dependencies for better compatibility.
+
+#### New Features in 6.x
+
+- **Spawner Types** (6.x): Four different spawner types (Boss, Group, Single, Default) with
+  predefined configurations
+- **Model Part Scaling** (6.x): Scale individual body parts independently
+- **Dialog Priority System** (6.3.0): Control which dialogs are shown first with priority levels
+- **Dialog Conditions** (6.3.0): Show dialogs only when conditions are met (scoreboard, execution
+  limits)
+- **Scoreboard Actions** (6.2.0): Increase, decrease, or set scoreboard values
+- **@score() Macro** (6.2.0): Display scoreboard values in dialog text
+- **ON_KILL Event** (6.5.1): Trigger actions when NPC kills an entity
+- **Pose Animation Control** (6.5.0): Smart/Default/None animation modes
+- **New Commands**: `scale`, `sound`, `spawner`, `reload`, `name` commands
+- **Epic Fight Built-in** (6.4.x): No separate integration mod needed
+
+#### Migration Strategy
+
+Since NPCs from 5.x won't load in 6.x, you'll need to:
+
+1. **Export Presets**: Before upgrading, export your NPCs as presets if possible
+2. **Document Configurations**: Take screenshots or notes of important NPC configurations
+3. **Clean Installation**: Remove old Easy NPC files and install the appropriate 6.x modules
+4. **Recreate NPCs**: Manually recreate your NPCs using the new system
+5. **Test Thoroughly**: Test all NPC functionality before deploying to production
+
+**Recommended:** Set up a test world to familiarize yourself with the new 6.x features before
+migrating your main world.
 
 ### Upgrading from 4.x to 5.x
 
