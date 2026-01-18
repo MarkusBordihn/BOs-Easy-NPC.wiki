@@ -6,11 +6,16 @@ or sharing them with other players.
 
 ## Format 🧾
 
-The presets files are stored in the NBT format, enabling you to seamlessly import and export NPCs.
+The preset files support multiple formats for maximum flexibility:
+
+- **NBT Format** (`.npc.nbt`) - Binary format, compressed and efficient (default)
+- **SNBT Format** (`.npc.snbt`) - Text-based format, human-readable and editable
+
 You can utilize external NBT tools to create or modify NPCs, making the process more flexible and
 efficient.
+The SNBT format is particularly useful for version control and manual editing.
 
-The files additionally contains the data from third party mods that are used with the NPC.
+The files additionally contain the data from third party mods that are used with the NPC.
 
 ## Default Presets 🌍
 
