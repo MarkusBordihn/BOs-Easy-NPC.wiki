@@ -1,14 +1,19 @@
 # Developer Documentation 🛠️
 
-Welcome, developer! This section provides insight into the technical side of the Easy NPC mod.
+This section collects the public developer-facing documentation for Easy NPC.
 
-## Topics to Cover
+## API Documentation 📚
 
-- Configuration file formats
-- Mod compatibility and hooks
-- Custom models and skins
-- Extending actions and attributes
-- Integration with other mods
-- Using the API (planned)
+- [API](API)
+- [API-Variant-System](API-Variant-System)
+- [API-Custom-Models](API-Custom-Models)
 
-More sections will be added as the development progresses.
+## Topics
+
+- public renderer and variant APIs
+- mod integration points
+- preset and configuration behavior
+- custom rendering and skins
+
+Use the source code as the final reference for package names, signatures, and supported renderer
+types.

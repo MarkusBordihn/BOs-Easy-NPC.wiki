@@ -1,398 +1,187 @@
-# Commands 📜✨
+# Commands 📜
 
-Although most settings can be configured through the user interface, several commands are available
-for controlling NPCs. 🛠️ These commands can be used in dialogues, command blocks, or scripts,
-allowing for more complex interactions and task automation. This also makes it possible to use NPCs
-with other mods or plugins that can execute commands.
+Most NPC settings can be changed through the UI, but Easy NPC also exposes server commands under
+`/easy_npc`.
 
-🔹 **Note**: Most commands require the NPC's UUID as the first argument.
-Luckily, there's an autocomplete feature, so you don't need to memorize UUIDs - just target the NPC
-to
-get an autocomplete suggestion! 🤖💡
+Commands that target an NPC use the Easy NPC argument type. In practice this means you can use a
+supported target selector and usually get suggestions for nearby or targeted NPCs.
 
-## Configuration Command ⚙️
+## Config UI Commands 🛠️
 
-Use `/easy_npc configure <NPC>` to open the configuration screen for a specific NPC.
-This is a great way to fine-tune your NPC settings quickly! 📝
+These commands are available when the Config UI module is installed:
 
-## Debug Command 🐛
+```mcfunction
+/easy_npc configure <NPC>
+/easy_npc debug config <true|false>
+/easy_npc preset_browser
+```
 
-The debug command toggles debug mode for NPCs, helping with troubleshooting. 🔧
+`configure` opens the main configuration screen for the selected NPC.
 
-➡️ See the [Debugging](Debugging.md) page for more details.
+## Core Debug and Maintenance 🧰
 
-## Delete Command ❌
-
-The delete command allows you to remove an NPC from the game:
-
-```bash
+```mcfunction
+/easy_npc debug core <true|false>
 /easy_npc delete <NPC>
-```
-
-💥 Use this carefully - it permanently deletes the NPC!
-
-## Dialog Command 💬
-
-Open a dialogue for a player with:
-
-```bash
-/easy_npc dialog open <NPC> <Player>
-```
-
-Open a specific dialogue entry:
-
-```bash
-/easy_npc dialog open <NPC> <Player> <DialogLabel>
-```
-
-Set a default dialogue with:
-
-```bash
-/easy_npc dialog set default <NPC> <DialogLabel>
-```
-
-➡️ Check out the [Dialogs](Dialogs.md) page for more details on creating engaging conversations.
-
-## Equipment Command 🛡️
-
-Equip your NPC with items using:
-
-```bash
-/easy_npc equipment set <NPC> <Slot> <Item>
-```
-
-Example: Equip a dragon head! 🐲
-
-```bash
-/easy_npc equipment set <NPC> armor.head minecraft:dragon_head
-```
-
-Or why not equip a bucket? 🪣
-
-```bash
-/easy_npc equipment set <NPC> armor.head minecraft:bucket
-```
-
-Remove an item from a slot:
-
-```bash
-/easy_npc equipment remove <NPC> <Slot>
-```
-
-Example: Remove the item from the head slot:
-
-```bash
-/easy_npc equipment remove <NPC_UUID> armor.head
-```
-
-➡️ For more details, visit the [Equipment](Equipment.md) page.
-
-## Interact Command 🤝
-
-Make an NPC interact with a block using:
-
-```bash
-/easy_npc interact <NPC> <Block Pos>
-```
-
-## Navigation Command 🧭
-
-Reset NPC navigation:
-
-```bash
-/easy_npc navigation reset <NPC>
-```
-
-Set an NPC's home position:
-
-```bash
-/easy_npc navigation set home <NPC> <Block Pos>
-```
-
-Set an NPC's current position:
-
-```bash
-/easy_npc navigation set pos <NPC> <Block Pos>
-```
-
-## Name Command 🏷️
-
-✨ **Since Version 6.x**
-
-Manage NPC names, colors, and visibility settings.
-
-Set NPC name:
-
-```bash
-/easy_npc name set <NPC> <Name>
-```
-
-Set name with color:
-
-```bash
-/easy_npc name set <NPC> <Name> <Color>
-```
-
-Set name with color and visibility:
-
-```bash
-/easy_npc name set <NPC> <Name> <Color> <Visibility>
-```
-
-Change name color only:
-
-```bash
-/easy_npc name color <NPC> <Color>
-```
-
-Change name visibility:
-
-```bash
-/easy_npc name visibility <NPC> <VisibilityType>
-```
-
-**Available colors:** `white`, `black`, `red`, `green`, `blue`, `yellow`, `gold`, `aqua`,
-`dark_red`, etc.
-
-**Visibility types:** `ALWAYS`, `NEVER`, `HOVER` (show only when looking at NPC)
-
-**Examples:**
-
-```bash
-/easy_npc name set @e[type=easy_npc:humanoid,limit=1] "Merchant Bob" gold ALWAYS
-/easy_npc name visibility @e[type=easy_npc:humanoid,limit=1] HOVER
-```
-
-## Objective Command 🎯
-
-Manage NPC objectives with this command.
-
-### Follow Objective 🐾
-
-Make an NPC follow an entity:
-
-```bash
-/easy_npc objective <NPC> set follow entity <Entity>
-```
-
-Make an NPC follow its owner:
-
-```bash
-/easy_npc objective <NPC> set follow owner
-```
-
-Make an NPC follow a player:
-
-```bash
-/easy_npc objective <NPC> set follow player <Player>
-```
-
-Stop following:
-
-```bash
-/easy_npc objective <NPC> remove follow entity
-/easy_npc objective <NPC> remove follow owner
-/easy_npc objective <NPC> remove follow player
-```
-
-List current follow objectives:
-
-```bash
-/easy_npc objective <NPC> list follow
-```
-
-➡️ More info on [Objectives](Objectives.md).
-
-## Owner Command 🏠
-
-Manage the owner of an NPC.
-
-Set an owner:
-
-```bash
-/easy_npc owner set <NPC> <Player>
-```
-
-Remove an owner:
-
-```bash
-/easy_npc owner remove <NPC>
-```
-
-List the owner:
-
-```bash
-/easy_npc owner get <NPC>
-```
-
-## Preset Command 🗂️
-
-Import or export NPC presets easily.
-
-➡️ More info on [Presets](Presets.md).
-
-## Reload Command 🔄
-
-✨ **Since Version 6.x**
-
-Reload an NPC to refresh its configuration and data:
-
-```bash
+/easy_npc despawn <NPC>
+/easy_npc respawn <NPC>
 /easy_npc reload <NPC>
 ```
 
-This command forces the NPC to reload its data, which can be useful for:
+`delete` removes the NPC permanently. `despawn` removes it from the world but keeps its saved data.
+`respawn` restores a saved NPC. `reload` refreshes the selected NPC from its current data.
 
-- Applying configuration changes
-- Fixing rendering issues
-- Refreshing NPC state
+## Information Commands ℹ️
 
-## Renderer Command 🎨
-
-Set custom models for NPCs.
-
-Use this to set a custom model:
-
-```bash
-/easy_npc render set entity <NPC> <EntityType>
+```mcfunction
+/easy_npc info <NPC>
+/easy_npc list
+/easy_npc list owner [player]
+/easy_npc list type <entity_type>
+/easy_npc list dimension <dimension>
+/easy_npc list identifier <custom_identifier>
+/easy_npc list namespace <namespace>
+/easy_npc stats
 ```
 
-Example: Render an NPC as a spider 🕷️:
+`info` shows saved metadata for one NPC. `list` and `stats` work on the stored NPC index and are
+useful for administration.
 
-```bash
-/easy_npc render set entity <NPC> "minecraft:spider"
+## Dialog Commands 💬
+
+```mcfunction
+/easy_npc dialog open <NPC> <player>
+/easy_npc dialog open <NPC> <player> <dialog_uuid_or_label>
+/easy_npc dialog set priority <NPC> <dialog_uuid_or_label> <priority>
+/easy_npc dialog close <player>
 ```
 
-Revert to the default model:
+More details are documented on [Dialogs](Dialogs).
 
-```bash
-/easy_npc render set type <NPC> DEFAULT
+## Equipment, Name and Owner 🛡️
+
+```mcfunction
+/easy_npc equipment set <NPC> <slot> <item>
+/easy_npc equipment remove <NPC> <slot>
+/easy_npc name set <NPC> <name> [color] [visibility]
+/easy_npc name color <NPC> <color>
+/easy_npc name visibility <NPC> <visibility>
+/easy_npc name clear <NPC>
+/easy_npc owner set <NPC> <player>
+/easy_npc owner get <NPC>
+/easy_npc owner remove <NPC>
 ```
 
-➡️ Visit [Custom Models](CustomModels.md) for more info.
+`visibility` uses the supported name visibility values from the command suggestions.
 
-## Respawn Command ♻️
+## Navigation, Pose and Model Editing 🎭
 
-Respawn an NPC with:
-
-```bash
-/easy_npc respawn <NPC>
+```mcfunction
+/easy_npc navigation set home <NPC> <position>
+/easy_npc navigation set pos <NPC> <position>
+/easy_npc navigation reset <NPC>
+/easy_npc pose reset <NPC>
+/easy_npc pose set <pose_id> <NPC> [position]
+/easy_npc rotate <NPC> <yaw>
+/easy_npc rotate <NPC> <model_part> <x> <y> <z>
+/easy_npc position <NPC> <model_part> <x> <y> <z>
+/easy_npc scale <NPC> <model_part> <scale>
+/easy_npc scale <NPC> <model_part> <x> <y> <z>
 ```
 
-## Scale Command 📏
+`rotate`, `position`, and `scale` work on model parts supported by the selected NPC model.
 
-✨ **Since Version 6.x**
+## Objectives and Interaction 🎯
 
-Scale the entire NPC or individual body parts.
-
-**Scale uniformly (all axes):**
-
-```bash
-/easy_npc scale <NPC> <ModelPart> <Scale>
+```mcfunction
+/easy_npc objective list <NPC> ...
+/easy_npc objective set <NPC> ...
+/easy_npc objective remove <NPC> ...
+/easy_npc interact block <NPC> <block_pos>
 ```
 
-**Scale with individual axis values:**
+The exact subcommands for objectives depend on the objective type. See [Objectives](Objectives).
 
-```bash
-/easy_npc scale <NPC> <ModelPart> <X> <Y> <Z>
+## Presets 🗂️
+
+```mcfunction
+/easy_npc preset export local <NPC> [name]
+/easy_npc preset export custom <NPC> [name]
+/easy_npc preset export world <NPC> [name]
+/easy_npc preset import custom <preset> [position] [uuid]
+/easy_npc preset import data <preset> [position] [uuid]
+/easy_npc preset import default <preset> [position] [uuid]
+/easy_npc preset import world <preset> [position] [uuid]
+/easy_npc preset import_new custom <preset> [position]
+/easy_npc preset import_new data <preset> [position]
+/easy_npc preset import_new default <preset> [position]
+/easy_npc preset import_new world <preset> [position]
+/easy_npc preset import_with_owner custom <preset> <player> <position>
+/easy_npc preset import_with_owner data <preset> <player> <position>
+/easy_npc preset import_with_owner default <preset> <player> <position>
+/easy_npc preset import_with_owner world <preset> <player> <position>
 ```
 
-**Examples:**
+`/easy_npc preset import local` is not supported on the server side. Local presets are handled
+through the client UI instead.
 
-Scale the entire NPC to 2x size:
+More details are documented on [Preset](Preset).
 
-```bash
-/easy_npc scale @e[type=easy_npc:humanoid,limit=1] root 2.0
+## Rendering and Skins 🎨
+
+```mcfunction
+/easy_npc render set type <NPC> <render_type>
+/easy_npc render set model <NPC> <entity_type>
+/easy_npc skin set variant <NPC> <variant>
+/easy_npc skin layer <NPC>
+/easy_npc skin layer <NPC> enable
+/easy_npc skin layer <NPC> disable
 ```
 
-Make the head larger:
+`render set model` changes the rendered entity model and is only supported for Doppler NPCs.
 
-```bash
-/easy_npc scale @e[type=easy_npc:humanoid,limit=1] head 1.5
-```
+More details are documented on [CustomModels](CustomModels) and [Skins](Skins).
 
-Make arms longer (Y-axis):
+## Progression, Sound and Trading 📈
 
-```bash
-/easy_npc scale @e[type=easy_npc:humanoid,limit=1] left_arm 1.0 1.5 1.0
-/easy_npc scale @e[type=easy_npc:humanoid,limit=1] right_arm 1.0 1.5 1.0
-```
-
-**Available model parts:** `root`, `head`, `body`, `left_arm`, `right_arm`, `left_leg`, `right_leg`,
-and more depending on the NPC model.
-
-➡️ More info on [Scaling](Scaling.md).
-
-## Sound Command 🔊
-
-✨ **Since Version 6.x**
-
-Set a default sound for an NPC:
-
-```bash
-/easy_npc sound set <NPC> <Sound Type> <ResourceLocation>
-```
-
-**Available sound types:** `HURT`, `DEATH`, `AMBIENT`, `STEP`
-
-Example: Set a hurt sound:
-
-```bash
-/easy_npc sound set <NPC> HURT minecraft:entity.zombie.hurt
-```
-
-Example: Set ambient sound:
-
-```bash
-/easy_npc sound set <NPC> AMBIENT minecraft:entity.villager.ambient
-```
-
-## Spawner Command 🌟
-
-✨ **Since Version 6.x**
-
-Configure spawner block parameters:
-
-```bash
-/easy_npc spawner set <BlockPos> <Parameter> <Value>
-```
-
-**Available parameters:**
-
-- `Delay` - Time between spawn attempts (ticks)
-- `MinSpawnDelay` - Minimum delay before next spawn
-- `MaxSpawnDelay` - Maximum delay before next spawn
-- `SpawnCount` - Number of NPCs per activation
-- `MaxNearbyEntities` - Maximum nearby entities allowed
-- `RequiredPlayerRange` - Player detection range
-- `SpawnRange` - Area around spawner for spawning
-
-**Examples:**
-
-```bash
-/easy_npc spawner set ~0 ~-1 ~0 Delay 1200
-/easy_npc spawner set ~0 ~-1 ~0 SpawnCount 2
-/easy_npc spawner set ~0 ~-1 ~0 RequiredPlayerRange 32
-```
-
-➡️ More info on [Spawner](Spawner.md).
-
-## Trading Command 💰
-
-Manage NPC trading.
-
-Reset trading offers:
-
-```bash
+```mcfunction
+/easy_npc progression get <NPC>
+/easy_npc progression set <NPC> level <level>
+/easy_npc progression set <NPC> xp <xp>
+/easy_npc progression add <NPC> xp <xp>
+/easy_npc progression scaling <NPC> <true|false>
+/easy_npc sound set <NPC> <sound_type> <resource_location>
+/easy_npc trading open <NPC> [player]
 /easy_npc trading reset <NPC>
 ```
 
-Open the trading screen:
+More details are documented on [Progression](Progression), [Trading](Trading),
+and [Dialogs](Dialogs).
 
-```bash
-/easy_npc trading open <NPC> <Player>
+## Spawning and Spawners 🌟
+
+```mcfunction
+/easy_npc spawn <uuid>
+/easy_npc spawn <uuid> <position>
+/easy_npc spawner set <block_pos> <parameter> <value>
 ```
 
-➡️ For more on trading, see [Trading](Trading.md).
+Supported spawner parameters are:
 
-These commands help you take full control of your NPCs and create a richer gameplay experience! 🚀
+- `Delay`
+- `MinSpawnDelay`
+- `MaxSpawnDelay`
+- `SpawnCount`
+- `MaxNearbyEntities`
+- `RequiredPlayerRange`
+- `SpawnRange`
+
+## Test Command 🧪
+
+```mcfunction
+/easy_npc test spawn raw_npc ...
+/easy_npc test spawn standard_npc ...
+/easy_npc test spawn custom_npc ...
+```
+
+This command is intended for development and testing.
