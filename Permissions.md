@@ -74,6 +74,12 @@ Important command-level settings:
 - `maxAdminImportedCommandLevel`
 - `serverTrustedCommandLevel`
 - `blockUnsafeNpcCommands`
+- `unsafeNpcCommands`
+- `executeAsUserCommandAllowList.ALL`
+- `executeAsUserCommandAllowList.MODERATORS`
+- `executeAsUserCommandAllowList.GAMEMASTERS`
+- `executeAsUserCommandAllowList.ADMINS`
+- `executeAsUserCommandAllowList.OWNERS`
 
 Important spawn-related settings:
 
@@ -96,6 +102,12 @@ creativePlayerCommandLevel=MODERATORS
 maxAdminImportedCommandLevel=ADMINS
 serverTrustedCommandLevel=ADMINS
 blockUnsafeNpcCommands=true
+unsafeNpcCommands=ban,ban-ip,banlist,debug,deop,difficulty,forceload,function,gamerule,kick,op,pardon,reload,save-all,save-off,save-on,schedule,setidletimeout,setworldspawn,spawnpoint,spreadplayers,stop,whitelist
+executeAsUserCommandAllowList.ALL=
+executeAsUserCommandAllowList.MODERATORS=
+executeAsUserCommandAllowList.GAMEMASTERS=
+executeAsUserCommandAllowList.ADMINS=
+executeAsUserCommandAllowList.OWNERS=
 npcSpawnRateLimitCreative=5
 npcSpawnRateLimitAdmin=20
 feature.DIALOG=NORMAL_PLAYER
@@ -169,8 +181,7 @@ This uses the same security rules as actual preset import.
 ## Unsafe Commands
 
 If `blockUnsafeNpcCommands=true` is enabled, Easy NPC blocks critical server-management commands
-from
-NPC execution.
+from NPC command execution.
 
 This is intended to protect commands such as:
 
@@ -178,8 +189,48 @@ This is intended to protect commands such as:
 - whitelist or ban changes
 - direct stop commands
 
+The blocked command roots are configured with `unsafeNpcCommands`. Entries are command roots without
+arguments; `/op Steve` and `op` are both normalized to `op`.
+
+The unsafe list is checked before any allowlist. If a server really wants to allow a command such as
+`op`, it must remove `op` from `unsafeNpcCommands` and also add it to the matching
+`executeAsUserCommandAllowList.<LEVEL>` entry.
+
 For maintenance workflows, prefer a safer trigger such as a scoreboard value, a tag, or an external
 admin-only automation step.
+
+## Execute as NPC vs Execute as Player
+
+Command actions normally execute as the NPC. This is the compatible path for NPC messages, effects,
+rewards, and commands such as:
+
+- `/say Welcome!`
+- `/give @initiator stone`
+- `/playsound minecraft:entity.villager.ambient master @a ~ ~ ~ 1 1`
+
+These commands are capped by the NPC command level and blocked only if their root command is in
+`unsafeNpcCommands`.
+
+`Execute as player` is stricter. It uses the interacting player as the command source, so it can
+look like the player performed the action. Because of that, every user-executed command must be
+explicitly allowlisted:
+
+```properties
+executeAsUserCommandAllowList.GAMEMASTERS=shop
+```
+
+The command still cannot exceed the lower of:
+
+- the action entry command level
+- the NPC's stored command level
+
+Example:
+
+- A normal-player NPC with command level `ALL` cannot elevate `/shop` to `GAMEMASTERS`, even if
+  `shop` is allowlisted at `GAMEMASTERS`.
+- An admin-created NPC with command level `GAMEMASTERS` can run an allowlisted `/shop` command at
+  `GAMEMASTERS`.
+- `/say` as player is blocked by default unless the server explicitly allowlists `say`.
 
 ## Recommended Defaults
 
@@ -188,6 +239,3 @@ admin-only automation step.
 - world-control NPCs: `GAMEMASTERS`
 - admin-only NPCs: `ADMINS`
 - owner-only or dev-only automation: `OWNERS`
-
-For action setup, see [Actions](Actions).
-For preset usage, see [Preset](Preset).

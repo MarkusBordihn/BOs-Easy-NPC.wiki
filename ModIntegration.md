@@ -21,6 +21,22 @@ model, although other models are also supported.
 Harness the power of the [Cobblemon][cobblemon] mod to create NPCs capable of performing Cobblemon
 actions upon interaction.
 
+### Cobblemon NPC 🐾
+
+✨ **Since Version 6.14.x** - Built-in support!
+
+You can set any NPC to visually appear as a specific Cobblemon species by using the
+**Cobblemon NPC** and choosing a species in the NPC configuration from the list.
+
+![Cobblemon](images/mod_integration/cobblemon_npc_setup.png)
+
+> **Note:** Due to Cobblemon's custom render engine, minor visual artifacts may occur depending
+> on the selected species.
+> Large species or with animated parts (e.g. wings, tails) can exhibit small micro-jitters
+> when standing still in the world.
+> This is a known limitation of rendering Cobblemon entities outside their native renderer and
+> cannot be fully resolved without deeper integration.
+
 ### Open Starter Screen 🚀
 
 Create an NPC and set the action to `/openstarterscreen @initiator`, either as an `on interact`

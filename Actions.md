@@ -36,8 +36,19 @@ Run a command with a specified target.
 
 ![Action Options screen](images/actions/action_command.png)
 
-- Check `Execute as player` to run commands using the player's permission level.
+- Leave `Execute as player` unchecked to run the command as the NPC. This is the best default for
+  NPC messages, effects, rewards, and commands such as `/say`, `/give @initiator ...`, or
+  `/playsound`.
+- Check `Execute as player` only for commands that must run in the interacting player's context.
+  Server admins must allow these commands in `config/easy_npc/security.cfg` with
+  `executeAsUserCommandAllowList.<LEVEL>`.
 - Turn on `Debug` to get insights into errors and more while testing.
+
+`Execute as player` is intentionally stricter than normal NPC commands. 
+Commands are executed with the interacting player as the source, so commands like `/say` could make
+the player appear to say something they did not type. 
+For this reason, user-executed commands are blocked unless their root command is explicitly
+allowlisted by the server.
 
 #### Close Dialog
 
