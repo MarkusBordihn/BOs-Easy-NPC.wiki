@@ -44,9 +44,9 @@ Run a command with a specified target.
   `executeAsUserCommandAllowList.<LEVEL>`.
 - Turn on `Debug` to get insights into errors and more while testing.
 
-`Execute as player` is intentionally stricter than normal NPC commands. 
+`Execute as player` is intentionally stricter than normal NPC commands.
 Commands are executed with the interacting player as the source, so commands like `/say` could make
-the player appear to say something they did not type. 
+the player appear to say something they did not type.
 For this reason, user-executed commands are blocked unless their root command is explicitly
 allowlisted by the server.
 
