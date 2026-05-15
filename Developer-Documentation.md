@@ -2,7 +2,7 @@
 
 This section collects the public developer-facing documentation for Easy NPC.
 
-## API Documentation 📚
+## Main Pages
 
 - [API](API)
 - [API-Variant-System](API-Variant-System)
@@ -10,10 +10,12 @@ This section collects the public developer-facing documentation for Easy NPC.
 
 ## Topics
 
-- public renderer and variant APIs
-- mod integration points
-- preset and configuration behavior
-- custom rendering and skins
+These pages cover the public parts that are most relevant for integration work:
 
-Use the source code as the final reference for package names, signatures, and supported renderer
-types.
+- variant handling
+- renderer and model-layer APIs
+- custom model support
+- preset and configuration behavior
+
+For exact package names, signatures, and currently supported helpers, always prefer the source code
+over older examples.

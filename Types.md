@@ -1,40 +1,75 @@
-# 🤖 EasyNPCs
+# NPC Types 🤖
 
-Discover the world of EasyNPCs, where each type offers the same flexible customization options,
-making it simple to tailor NPCs to your needs.
+Easy NPC supports different kinds of NPC entities depending on what you want to build.
 
-## EasyNPCs Spawn Eggs 🥚
+## Standard NPCs 🥚
 
-Bring NPCs into your world with spawn eggs! These eggs are available in the creative inventory and
-can also be used in command blocks.
+Standard NPCs are the normal Easy NPC entities used by most players.
+They are available as spawn eggs and support the regular feature set such as:
+
+- dialogs
+- trading
+- actions
+- equipment
+- poses
+- objectives
 
 ![Spawn Eggs](images/npc/spawn_eggs.png)
 
-## Using the Summon Command ⚡
+Examples include humanoid, villager, zombie, piglin, skeleton, wolf, slime, and many more.
 
-You can also use the `/summon` command to instantly spawn an NPC, with or without a spawn egg, or
-through a command block.
+## Humanoid and Similar Types 👤
 
-```/summon easy_npc:husk```
+Humanoid-style NPCs are usually the best choice when you want:
 
-Keep in mind that NPCs spawned this way don’t have an owner by default. To assign one, use the
-command:
+- player or remote skins
+- armor and held items
+- custom poses
+- player heads and decorative equipment
 
-```/easy_npc owner set <NPC UUID> <player>```
+## Raw NPCs 🧪
 
-## Raw NPCs (For Modders) 🛠️
+Raw NPCs are mainly intended for modders and special technical setups.
+They behave more like their underlying vanilla mob and are not the normal choice for gameplay maps.
 
-For those who love to tinker, the mod offers raw NPCs - basic entities that can be used as a
-foundation for other mods extending vanilla entities.
-These NPCs have some limitations but can be quite handy in specific scenarios.
+You can summon them directly, for example:
 
-Raw NPCs are summoned using the `/summon` command and don’t come with spawn eggs.
+```mcfunction
+/summon easy_npc:zombie_raw
+```
 
-```/summon easy_npc:zombie_raw```
+Raw NPCs do not use the same friendly spawn-egg workflow as the standard NPC lineup.
 
-Keep in mind that raw NPCs behave just like their vanilla counterparts, so a zombie will still burn
-in daylight and attack players.
+## Integration NPCs 🔌
 
-These NPCs aren’t meant for survival mode or typical gameplay.
-Instead, they’re designed for modders and developers who want to build on vanilla entities with
-custom models and features.
+Some NPC types are only available when a supported integration mod is present.
+
+### Cobblemon NPC 🐾
+
+When Cobblemon is installed, Easy NPC adds a Cobblemon NPC type.
+This NPC can use Cobblemon species visuals while still using the normal Easy NPC configuration flow.
+
+Use it when you want:
+
+- Cobblemon-themed quest NPCs
+- starter or healer NPCs
+- Pokemon-style shop or dialog characters
+
+See [ModIntegration](ModIntegration) for setup examples and current limitations.
+
+## Summoning and Ownership 📜
+
+You can also create NPCs with `/summon`, but NPCs spawned that way do not automatically get an
+owner.
+
+```mcfunction
+/summon easy_npc:husk
+/easy_npc owner set <NPC> <player>
+```
+
+## Choosing the Right Type 🎯
+
+- Pick a standard NPC for most gameplay use cases
+- Pick a humanoid NPC if skins, armor, or player heads matter
+- Pick a raw NPC only for advanced or technical scenarios
+- Pick an integration NPC when a supported mod adds a better-fitting specialized type

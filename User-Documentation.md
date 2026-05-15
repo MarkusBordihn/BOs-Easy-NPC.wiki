@@ -1,22 +1,15 @@
-# Welcome to the BOs-Easy-NPC Wiki Page 🌐
+# User Documentation 🌍
 
-Easy NPC lets you create and configure NPCs directly in game for maps, servers, quests, and mod
-setups.
+Easy NPC lets you build configurable NPCs directly in game for maps, quests, servers, and modpacks.
+This page is the best starting point if you want to know what the mod can do and where each feature
+is documented.
 
-## 📦 Modular Structure
+## Getting Started
 
-Version 6.x uses separate modules:
+For most setups you will want the full Bundle, or Core + Config UI.
+See [Installation](Installation) if you still need to set up the mod.
 
-- Easy NPC Bundle
-- Easy NPC Core
-- Easy NPC Config UI
-
-See [Installation](Installation) for details.
-
-## Configuration 🛠️
-
-You can open the main configuration screen with the Easy NPC wand, by sneak-right-clicking an NPC,
-or with:
+Open the main NPC screen with the Easy NPC wand, by right-clicking an NPC while sneaking, or with:
 
 ```mcfunction
 /easy_npc configure <NPC>
@@ -24,96 +17,55 @@ or with:
 
 ![Configuration screen](images/configuration/main_configuration.png)
 
-## Main Topics
+The main screen shows the NPC UUID, type, owner, home position, health, and the available editor
+sections.
 
-### Display Information 📋
+## Appearance 🎨
 
-The main screen shows the NPC UUID, type, owner, home position, and current state.
+Use these pages when you want to change how an NPC looks:
 
-### NPC Name 🏷️
+- [Types](Types) - Standard NPCs, raw NPCs, and Cobblemon NPCs
+- [Skins](Skins) - Default, player, remote, and custom skins
+- [CustomModels](CustomModels) - Custom rendering and model replacement
+- [Equipment](Equipment) - Armor, held items, and player heads
+- [Pose](Pose) - Built-in and custom poses
+- [Position](Position) - Model part offsets
+- [Rotation](Rotation) - Body and model-part rotation
+- [Scaling](Scaling) - Full-model and per-part scaling
 
-Configure the display name, color, and visibility.
+## Interactions 💬
 
-### Skin 🎨
+Use these pages when the NPC should do something:
 
-Configure player skins, variant skins, remote skins, and custom skins.
+- [Dialogs](Dialogs) - Basic, yes/no, and advanced dialogs with priorities and conditions
+- [Trading](Trading) - None, basic, advanced, and custom trading setups
+- [Actions](Actions) - Commands, dialog actions, distance actions, scoreboard actions, and trade
+  actions
+- [Objectives](Objectives) - Follow, attack, look, and related behavior
+- [Attributes](Attributes) - Base and combat-related stats
+- [Progression](Progression) - XP and level-based progression
 
-See [Skins](Skins).
+## Presets, Commands, and Server Setup 🧰
 
-### Models 🤖
+- [Preset](Preset) - Import, export, and preset formats
+- [Commands](Commands) - Server commands and maintenance commands
+- [Permissions](Permissions) - Feature access, command levels, and security rules
+- [Spawner](Spawner) - Spawner block behavior and settings
+- [Delete](Delete) - Safe removal notes and links
+- [Backup](Backup) - Automatic backup behavior
 
-Configure custom rendering and model replacement options.
+## Integrations and Special Cases 🔌
 
-See [CustomModels](CustomModels).
+- [ModIntegration](ModIntegration) - Built-in mod support and examples
+- [Translations](Translations) - Translate names, buttons, and dialog text
+- [Debugging](Debugging) - Logs, debug commands, and issue reports
+- [Upgrading](Upgrading) - Important notes for major version changes
 
-### Import and Export 📤📥
+## Resource Pack Notes 🖼️
 
-Import and export presets through the UI or commands.
+Some UI textures can be replaced with a normal resource pack.
 
-See [Preset](Preset).
-
-### Actions 🎬
-
-Actions let NPCs run commands, open dialogs, interact with blocks, or trigger scoreboard updates.
-
-See [Actions](Actions).
-
-### Attributes 📊
-
-Configure base and combat-related attributes.
-
-See [Attributes](Attributes).
-
-### Commands 📜
-
-Easy NPC provides server commands for management, presets, progression, rendering, and debugging.
-
-See [Commands](Commands).
-
-### Dialog 🗨️
-
-Create and edit dialogs, buttons, priorities, and conditions.
-
-See [Dialogs](Dialogs).
-
-### Equipment 🛡️
-
-Configure held items and armor slots.
-
-See [Equipment](Equipment).
-
-### Objectives 🚶‍♂️➡️🚶
-
-Configure follow, attack, look, and other supported objectives.
-
-See [Objectives](Objectives).
-
-### Pose 🕺
-
-Configure built-in or custom poses.
-
-See [Pose](Pose).
-
-### Position 📍
-
-Adjust model part offsets.
-
-See [Position](Position).
-
-### Rotation 🔄
-
-Adjust body rotation or model part rotation.
-
-See [Rotation](Rotation).
-
-### Scaling 📏
-
-Scale the full model or individual model parts.
-
-See [Scaling](Scaling).
-
-### Trading 🛒
-
-Configure trading types and offers.
-
-See [Trading](Trading).
+- Dialog textures are documented on [Dialogs](Dialogs)
+- Config screen backgrounds can be overridden from:
+    - `assets/easy_npc_config_ui/textures/gui/config_screen/background.png`
+    - `assets/easy_npc_config_ui/textures/gui/config_screen/background_small.png`

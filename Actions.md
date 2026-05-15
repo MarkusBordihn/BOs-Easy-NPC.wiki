@@ -1,262 +1,200 @@
 # Actions 🎮
 
-Make your NPC more interactive with powerful actions. Here are some basic examples:
+Actions make NPCs interactive. They can run commands, open dialogs, open trading, interact with
+blocks, or update scoreboards.
 
-- `/say Hello, ...` 👋
-- `/give @initiator stone` 🎁
-- `/scoreboard players add @initiator close 5` 📊
-- `/tp @initiator -28 63 399` 🚀
+Typical examples:
 
-Default permissions limit certain actions, so regular players can't use commands like `/give` or
-`/tp`.
-Actions can be triggered by specific events such as interacting with a player, NPC getting hurt, NPC
-dying, player getting close to the NPC, or even opening and closing dialogs.
+- `/say Hello, @initiator`
+- `/give @initiator stone`
+- `/scoreboard players add @initiator coins 1`
+- `/easy_npc dialog open @npc @initiator default`
 
-## Action List 📜
+Default permissions limit what an NPC may do. If you use command actions on servers, also read
+[Permissions](Permissions).
 
-You can set up multiple actions for an event or a dialog button.
-Actions are performed in the order you list them.
+## Action Lists 📋
+
+Each action list can contain multiple entries.
+Actions run from top to bottom in the listed order.
 
 ![Action List screen](images/actions/action_list.png)
 
-You can change the order by using the up and down buttons.
+## Action Types ⚙️
 
-## Action Entry 🛠️
+The current action types are:
 
-Each action has options to customize how it works.
+- `Command`
+- `Close Dialog`
+- `Interact Block`
+- `Open Trading`
+- `Open Default Dialog`
+- `Open Dialog`
+- `Scoreboard`
 
-### Action Type
+### Command
 
-The action type decides what the action will do. For example, the command action lets you define the
-command and who it targets.
-
-#### Command
-
-Run a command with a specified target.
+Command actions are the most flexible option.
+Use them for rewards, messages, scripted events, or integration with other mods.
 
 ![Action Options screen](images/actions/action_command.png)
 
-- Leave `Execute as player` unchecked to run the command as the NPC. This is the best default for
-  NPC messages, effects, rewards, and commands such as `/say`, `/give @initiator ...`, or
-  `/playsound`.
-- Check `Execute as player` only for commands that must run in the interacting player's context.
-  Server admins must allow these commands in `config/easy_npc/security.cfg` with
-  `executeAsUserCommandAllowList.<LEVEL>`.
-- Turn on `Debug` to get insights into errors and more while testing.
+- Leave `Execute as player` disabled if the command should run as the NPC
+- Enable it only when the command must run in the interacting player's context
+- Commands executed as player must be explicitly allowlisted by the server
+- The effective command authority is still capped by the NPC's stored command level
 
-`Execute as player` is intentionally stricter than normal NPC commands.
-Commands are executed with the interacting player as the source, so commands like `/say` could make
-the player appear to say something they did not type.
-For this reason, user-executed commands are blocked unless their root command is explicitly
-allowlisted by the server.
+### Close Dialog
 
-#### Close Dialog
+Closes the currently open dialog screen.
 
 ![Close Dialog screen](images/actions/action_close_dialog.png)
 
-Close the dialog screen after the action is completed.
+### Interact Block
 
-#### Interact Block
-
-Trigger an interaction with a block from the NPC.
+Makes the NPC trigger a block interaction at a target position.
 
 ![Interact Block screen](images/actions/action_interact_block.png)
 
-#### Open Trading Screen
+### Open Trading
 
-Open the trading screen for the NPC.
+Opens the NPC trading screen.
 
 ![Open Trading Screen screen](images/actions/action_open_trading_screen.png)
 
-#### Open Default Dialog
+### Open Default Dialog
 
-Open the default dialog for the NPC.
+Opens the default dialog for the NPC.
 
 ![Open Default Dialog screen](images/actions/action_open_default_dialog.png)
 
-#### Open Named Dialog
+### Open Dialog
 
-Open a specific dialog for the NPC, the dialog name will be validated.
+Opens a named dialog entry by label.
 
 ![Open Named Dialog screen](images/actions/action_open_named_dialog.png)
 
-#### Scoreboard
+### Scoreboard
 
-✨ **Since Version 6.2.0**
+Scoreboard actions change a value for the interacting player.
+This is useful for quests, shop progress, currencies, unlock flags, or counters.
 
-Modify scoreboard values for the interacting player. This action allows you to increase, decrease,
-or set scoreboard values.
+Supported operations:
 
-![Scoreboard Action screen](images/actions/action_scoreboard.png)
+- increase
+- decrease
+- set
 
-**Operations:**
+Format:
 
-- **Increase** - Add value to scoreboard
-- **Decrease** - Subtract value from scoreboard
-- **Set** - Set scoreboard to specific value
-
-**Format:** `operation:scoreboardName:value`
-
-**Examples:**
-
-- `increase:player_score:10` - Adds 10 to player_score
-- `decrease:health_points:5` - Subtracts 5 from health_points
-- `set:quest_progress:100` - Sets quest_progress to 100
-
-You can use this with dialogs to track quest progress, player stats, currency systems, and more!
-
-➡️ See [Dialog Macros](#dialog-macros) for displaying scoreboard values in dialogs using
-`@score(...)`.
-
-## Action Placeholders 🧩
-
-You can use placeholders in actions for a personal touch:
-
-| Placeholder     | Description                               |
-|-----------------|-------------------------------------------|
-| @npc            | Name of the NPC                           |
-| @npc-uuid       | UUID of the NPC                           |
-| @initiator      | Name of the player who started the dialog |
-| @initiator-uuid | UUID of the player who started the dialog |
-
-## Dialog Macros 🔮
-
-✨ **Since Version 6.2.0**
-
-Special macros for use in dialogs:
-
-| Macro                     | Description              | Example                        |
-|---------------------------|--------------------------|--------------------------------|
-| `@score(scoreboard_name)` | Display scoreboard value | `You have @score(coins) coins` |
-
-The `@score()` macro allows you to display scoreboard values directly in dialog text, making it easy
-to show players their progress, currency, stats, etc.
-
-**Example Usage:**
-
-```
-Dialog text: "Hello @initiator! You have collected @score(quest_items) items and have @score(player_coins) coins."
-```
-
-This will display the actual scoreboard values for that player in the dialog.
-
-## NPC-Specific Commands 🤖
-
-Use NPC-specific commands for more advanced actions.
-For example, you can open a trading screen during a dialog, open a specific dialog, or interact with
-a block.
+`operation:scoreboard_name:value`
 
 Examples:
 
-- `/easy_npc trading open @npc`
-- `/easy_npc dialog open @npc @initiator <dialog-name>`
-- `/easy_npc interact block @npc-uuid ~1 ~1 ~`
+- `increase:coins:5`
+- `decrease:reputation:1`
+- `set:quest_stage:3`
 
-## Action Types 🚀
+## Action Events 🧭
 
-Explore the different types of actions you can set up for your NPC:
+Actions can be attached to different events.
 
-### Basic Actions 🔄
+### Basic Events
 
-Set up basic actions like player interaction, NPC getting hurt, or NPC dying.
+- `On Interaction`
+- `On Hurt`
+- `On Death`
+- `On Kill`
+- `On Trade`
+
+`On Trade` runs after a successful purchase.
+Use it when every completed trade should trigger the same logic.
 
 ![Basic Action Setup screen](images/actions/basic_actions_screen.png)
 
-**Available events:**
+### Dialog Events
 
-- **On Interaction** - When a player interacts with the NPC
-- **On Hurt** - When the NPC takes damage
-- **On Death** - When the NPC dies
-- **On Kill** ✨ **(Since Version 6.5.1)** - When the NPC kills another entity
-
-The **On Kill** event triggers when the NPC successfully kills another entity, allowing you to
-create rewards, achievements, or consequences for NPC combat actions.
-
-### Dialog Actions 💬
-
-Define actions for dialog entries, like opening or closing the dialog screen, or clicking on a
-dialog button.
+- `On Open Dialog`
+- `On Close Dialog`
+- `On Button Click`
 
 ![Dialog Action Setup screen](images/actions/dialog_actions_screen.png)
 
-**Available events:**
+### Distance Events
 
-- **On Open Dialog** - When a dialog is opened
-- **On Close Dialog** - When a dialog is closed
-- **On Button Click** - When a dialog button is clicked
+- Near
+- Close
+- Very Close
+- In Touch
 
-### Distance Actions 📏
-
-Trigger actions based on how close the player is:
-
-- Near (within 16 Blocks)
-- Close (within 8 Blocks)
-- Very Close (within 4 Blocks)
-- In Touch (within 1 Block)
-
-Actions trigger once when in range, but can reset and trigger again if the player leaves and
-re-enters.
+These actions trigger once when a player enters the matching range, and can trigger again after the
+player leaves and returns.
 
 ![Distance Action Setup screen](images/actions/distance_actions_screen.png)
 
-## Action Conditions 🎯
+## Trade Actions vs On Trade 🛒
 
-✨ **Since Version 6.3.0**
+Trade-related logic can be attached in two different places:
 
-You can now add conditions to actions, making them execute only when specific requirements are met!
+- `On Trade` for logic that should run after every successful trade
+- per-offer trade actions in [Trading](Trading) for logic that should run only for one specific
+  offer
 
-### Available Condition Types
+Use `On Trade` for generic shop behavior, for example:
 
-#### Scoreboard Condition
+- add one global purchase counter
+- play the same reward command for all offers
 
-Check if a player's scoreboard value meets certain criteria.
+Use per-offer trade actions when individual offers should behave differently, for example:
 
-**Operations:**
+- rare item gives a bonus
+- quest item advances a quest stage
+- one special offer opens a follow-up dialog
 
-- `EQUALS` - Value must equal the specified amount
-- `GREATER_THAN` - Value must be greater than the specified amount
-- `LESS_THAN` - Value must be less than the specified amount
-- `GREATER_OR_EQUALS` - Value must be greater than or equal to
-- `LESS_OR_EQUALS` - Value must be less than or equal to
+## Conditions 🎯
 
-**Example Use Cases:**
+Actions can also have conditions.
+An action only runs if all of its conditions match.
 
-- Only show a dialog if the player has enough currency: `coins >= 100`
-- Give a reward only if quest progress is complete: `quest_stage == 5`
-- Block access if reputation is too low: `reputation > 0`
+Current condition types:
 
-#### Execution Limit Condition
+- scoreboard condition
+- execution limit condition
 
-✨ **Since Version 6.3.0**
+Use cases:
 
-Limit how many times an action can execute.
+- only run an action if `coins >= 10`
+- let a reward happen only once
+- unlock a dialog button after a scoreboard milestone
 
-**Example:** An action that only triggers 3 times total, perfect for:
+## Placeholders 🧩
 
-- One-time or limited rewards
-- Tutorial messages that shouldn't spam
-- Special events that can only occur a few times
+These placeholders are available in actions:
 
-### Using Conditions
+| Placeholder       | Description |
+|-------------------|-------------|
+| `@npc`            | NPC name    |
+| `@npc-uuid`       | NPC UUID    |
+| `@initiator`      | Player name |
+| `@initiator-uuid` | Player UUID |
 
-In the action editor:
+## Practical Examples 💡
 
-1. Create your action (command, dialog, etc.)
-2. Click "Add Condition"
-3. Select condition type (Scoreboard or Execution Limit)
-4. Configure the condition parameters
-5. Save
+Some useful patterns:
 
-Actions with conditions will only execute when ALL conditions are met.
+- NPC shopkeeper: `On Trade` adds a global customer score
+- quest merchant: per-offer action updates `quest_stage`
+- teleport guide: dialog button runs a command action
+- warning NPC: distance action fires once when the player gets close
 
-## Default Interaction Actions 🎯
+## Default Interaction Actions ⭐
 
-When players interact with an NPC, it automatically includes the `Open Default Dialog` and
-`Open Trading` actions by default.
+New NPCs can start with default interaction behavior.
+If dialog or trading is configured, the NPC may already contain:
+
+- `Open Default Dialog`
+- `Open Trading`
+
+You can keep, reorder, or remove these actions in the normal action editor.
 
 ![Default Interaction Actions screen](images/actions/default_interaction_actions.png)
-
-These actions will only be triggered if a dialog or trading screen is set up for the NPC.
-If you prefer not to use these default actions, you can easily remove them under `Actions -> Basic
-Actions -> On Interaction`
-They are only added when the NPC is first spawned and won't be re-added once removed.

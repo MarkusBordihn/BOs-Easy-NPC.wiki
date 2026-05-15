@@ -1,70 +1,42 @@
-# Easy NPC Backup System
+# Backup 💾
 
-## Overview 🌟
+Easy NPC keeps automatic backup files for active NPCs as a small safety net.
+This is helpful for quick recovery, but it should not replace normal world backups.
 
-The Easy NPC backup system is designed to ensure a minimal safety net by storing backups of actively
-used NPCs.
-The backups are created and managed in a way that ensures performance and reliability,
-while keeping disk usage efficient.
+## What Gets Backed Up 📦
 
-> **Note:** While this system provides a safety net, it is highly recommended to regularly back up
-> the entire world where the NPCs are located.
-> This ensures a full snapshot of all NPCs, including those that are not currently active or loaded.
+- loaded NPCs
+- their current saved NPC data
+- regular snapshots over time
 
-## Backup Behavior 🛡️
+NPCs that are not currently loaded are not included until they become active again.
 
-1. **Storage Path:**
-   Backups are saved in the following directory structure:
-   ```
-   easy_npc/backup/YYYY-MM-DD/YYYY-MM-DD_UUID.backup.npc.nbt
-   ```
-    - `YYYY-MM-DD`: The date when the backup was created.
-    - `UUID`: The unique identifier of the NPC.
+## Backup Location 📁
 
-2. **Backup Schedule:**
-    - **Hourly:** Backups are created and re-created every hour. Existing backups for the same day
-      are automatically overwritten.
-    - **Daily:** At least one backup is stored for every day, ensuring daily snapshots.
+Backups are stored under:
 
-3. **Active NPCs Only:**
-    - Only currently active and loaded NPCs are backed up. If an NPC is not loaded into memory, no
-      backup will be created for it.
+```text
+easy_npc/backup/YYYY-MM-DD/YYYY-MM-DD_UUID.backup.npc.nbt
+```
 
-4. **Server Start/Restart:**
-    - After a server start or restart, the first backup is performed within the first few minutes of
-      operation.
+## Recommended Usage 💡
 
-## Backup Purpose 🎯
+Use Easy NPC backups for:
 
-The backup system exists to provide a fallback for extreme cases.
-However, it is not a substitute for a full world backup.
+- quick inspection of recent NPC states
+- small recovery tasks
+- checking whether a change happened recently
 
-The recommended approach is to:
+Still keep full backups of your:
 
-- Use the Easy NPC backup system for quick access to recent NPC states.
-- Perform regular full world backups to ensure all NPCs, regardless of their active state, are
-  preserved.
+- world folder
+- `config` folder
+- modpack setup if relevant
 
-## Recommendations 💡
+## Recovery Advice 🛠️
 
-1. **Automated World Backups:**
-    - Set up an automated system to back up the entire world directory periodically. 🕒
-      This captures all NPCs, including those that are inactive or not loaded.
+If an NPC was deleted or damaged:
 
-2. **Storage Maintenance:**
-    - Monitor the `easy_npc/backup` directory to ensure sufficient storage space. 📁
-    - Old backups can be removed if storage becomes a concern, as only recent hourly and daily
-      backups are retained by default.
-
-3. **Disaster Recovery:**
-    - In case of data corruption or NPC loss, you can restore the NPC state using the backup files
-      in the `easy_npc/backup` directory.
-    - Alternatively, restore the entire world from a full world backup for a complete recovery.
-
-## Technical Notes ⚙️
-
-- **File Format:** Backups are stored in `.nbt` format, compatible with standard Minecraft tools and
-  utilities.
-- **Backup Trigger:** The system checks hourly for active NPCs and performs a backup if necessary.
-- **Performance Impact:** The backup system is designed to minimize performance overhead by only
-  processing active NPCs.
+1. Check the normal preset/export options first
+2. Check the `easy_npc/backup` folder
+3. Restore from a full world backup if the problem is larger than one NPC

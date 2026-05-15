@@ -1,128 +1,76 @@
-# 🗣 Easy NPC - Mod Integration
+# Mod Integration 🔌
 
-Welcome to the Easy NPC - Mod Integration Wiki page! 🌐 Here, you'll discover how to seamlessly
-integrate Easy NPCs with other mods, enhancing your Minecraft adventure. Let's explore the exciting
-possibilities of combining Easy NPCs with various Minecraft mods to create interactive and engaging
-experiences in your world.
+Easy NPC supports several useful mod integrations.
+This page focuses on the built-in behavior that players, map makers, and modpack authors can use in
+practice.
 
 ## Armourer's Workshop 🎭
 
-Utilize the [Armourer's Workshop][armourers_workshop] mod to apply custom skins to your NPCs.
-The `Wand of Style` becomes your tool of choice for adjusting NPC appearances.
+Armourer's Workshop can be used to style NPCs with custom visuals.
+This works best with humanoid-style NPCs.
 
 ![Armourer's Workshop](images/mod_integration/armourers_workshop_wand_of_style.png)
 
-Most configuration options, including the `Pose` configuration, are supported and compatible with
-Armourer's Workshop. This integration works best with the `Humanoid` model and `Humanoid (Slim)` NPC
-model, although other models are also supported.
-
 ## Cobblemon ⚔️
 
-Harness the power of the [Cobblemon][cobblemon] mod to create NPCs capable of performing Cobblemon
-actions upon interaction.
+Easy NPC includes built-in Cobblemon support.
+When Cobblemon is installed, a Cobblemon NPC type becomes available and can be configured like
+other NPCs.
 
 ### Cobblemon NPC 🐾
 
-✨ **Since Version 6.14.x** - Built-in support!
+Choose the Cobblemon NPC type and then select a species in the model configuration.
 
-You can set any NPC to visually appear as a specific Cobblemon species by using the
-**Cobblemon NPC** and choosing a species in the NPC configuration from the list.
+![Cobblemon NPC setup](images/mod_integration/cobblemon_npc_setup.png)
 
-![Cobblemon](images/mod_integration/cobblemon_npc_setup.png)
+Some species, especially large or heavily animated ones, may show small visual glitches because the
+Cobblemon renderer has different assumptions than the normal Easy NPC pipeline.
 
-> **Note:** Due to Cobblemon's custom render engine, minor visual artifacts may occur depending
-> on the selected species.
-> Large species or with animated parts (e.g. wings, tails) can exhibit small micro-jitters
-> when standing still in the world.
-> This is a known limitation of rendering Cobblemon entities outside their native renderer and
-> cannot be fully resolved without deeper integration.
+### Common Cobblemon Actions
 
-### Open Starter Screen 🚀
+Examples used in dialog buttons or interaction actions:
 
-Create an NPC and set the action to `/openstarterscreen @initiator`, either as an `on interact`
-action or part of a dialog button action.
+- `/openstarterscreen @initiator`
+- `/healpokemon @initiator`
+- `/openpc` with `Execute as player`
 
-![Cobblemon](images/mod_integration/cobblemon_yes_no_dialog_setup.png)
-
-![Cobblemon](images/mod_integration/cobblemon_yes_no_dialog.png)
-
-### Heal Cobblemon 💊
-
-Create an NPC and set the action to `/healpokemon @initiator`, whether as an `on interact` action or
-part of a dialog button action.
-
-### Open PC 💻
-
-Create an NPC and set the action to `/openpc` with the `Execute as player` option enabled. This
-could be an `on interact` action or part of a dialog button action.
-
-![Cobblemon](images/mod_integration/cobblemon_open_pc_setup.png)
-
-![Cobblemon](images/mod_integration/cobblemon_open_pc.png)
+![Cobblemon starter setup](images/mod_integration/cobblemon_yes_no_dialog_setup.png)
+![Cobblemon starter dialog](images/mod_integration/cobblemon_yes_no_dialog.png)
+![Cobblemon PC setup](images/mod_integration/cobblemon_open_pc_setup.png)
+![Cobblemon PC](images/mod_integration/cobblemon_open_pc.png)
 
 ## Epic Fight 🏹
 
-✨ **Since Version 6.4.x** - Built-in support!
-
-Easy NPC now has **built-in support for Epic Fight** - no additional integration mod required!
-
-Simply install [Epic Fight][epic_fight] alongside Easy NPC and your NPCs will automatically work
-with Epic Fight's combat system.
-
-**What works:**
-
-- NPCs can use Epic Fight animations
-- NPCs can engage in Epic Fight combat
-- Full compatibility with Epic Fight's combat mechanics
-
-**Note:** In earlier versions (before 6.4.x), a separate integration mod was required. This is no
-longer necessary!
+Easy NPC includes built-in Epic Fight support when the mod is present.
+This allows compatible NPCs to use Epic Fight combat behavior and animations.
 
 ![Easy NPC with Epic Fight](images/mod_integration/easy_npc_epic_fight.png)
 
 ## Daily Rewards 🎁
 
-Incorporate the [Daily Rewards][daily_rewards] mod by creating an NPC to open the daily reward
-screen upon interaction.
+Daily Rewards can be opened through an action, usually with:
 
-Create an NPC and set the action to `/DailyRewards claim`, ensuring the `Execute as player` option
-is selected.
+`/DailyRewards claim`
+
+Use `Execute as player` for that kind of integration command.
 
 ![Daily Rewards](images/mod_integration/daily_rewards.png)
 
-If using the `on Interact` action, set the dialog to `None`.
+## Simple Quests 📘
 
-## Simple Quests ⚔️
+Simple Quests can also be connected through action commands, for example:
 
-Utilize the [Simple Quests Forge][simple_quest] mod to create quests for Easy NPCs. Trigger quests
-through the action configuration screen of Easy NPCs.
+- `/simplequests show`
+- `/simplequests accept easy_npc:kill_example`
 
-Create an NPC and set the action to `/simplequests show`
-or `/simplequests accept easy_npc:kill_example`. Ensure the `Execute as player` option is selected.
+![Simple Quests](images/mod_integration/simple_quests.png)
 
-![Daily Rewards](images/mod_integration/simple_quests.png)
+## Carry On 🚫
 
-If using the `on Interact` action, set the dialog to `None`.
-
-## CarryOn 🚫
-
-For exclusion from being picked up by the CarryOn mod, a basic block list has been added. If issues
-persist, update the CarryOn config `carryon-server.toml` to include NPCs in the block list.
+Easy NPC entities should normally be blocked from pickup by Carry On.
+If needed, extend the Carry On blacklist manually:
 
 ```toml
 [blacklist]
-
-#Entities that cannot be picked up
 forbiddenEntities = ["...", "easy_npc:*"]
 ```
-
-[armourers_workshop]: https://www.curseforge.com/minecraft/mc-mods/armourers-workshop
-
-[cobblemon]: https://www.curseforge.com/minecraft/mc-mods/cobblemon
-
-[daily_rewards]: https://www.curseforge.com/minecraft/mc-mods/daily-rewards
-
-[epic_fight]: https://www.curseforge.com/minecraft/mc-mods/epic-fight-mod
-
-
-[simple_quest]: https://www.curseforge.com/minecraft/mc-mods/simple-quests-forge

@@ -1,358 +1,206 @@
 # Dialogs 🗣️
 
-Step into the world of dialog systems, where creating engaging conversations for NPCs is easy.
-Learn about different dialog types designed for complex interactions and various scenarios.
+Dialogs are the main conversation system in Easy NPC.
+They can be simple text popups, yes/no choices, or larger dialog trees with multiple entries,
+conditions, and button actions.
 
-## Dialog Placeholders 🧩
+## Placeholders 🧩
 
-Let's start with placeholders available for all dialog types.
-These placeholders let you create personalized and dynamic text in your dialogs.
+These placeholders work in dialog text:
 
-| Placeholder | Description                            |
-|-------------|----------------------------------------|
-| @npc        | Name of the NPC                        |
-| @initiator  | Name of the person starting the dialog |
+| Placeholder  | Description |
+|--------------|-------------|
+| `@npc`       | NPC name    |
+| `@initiator` | Player name |
 
-For example, you can write `Hello @initiator, my name is @npc!` 🌟
+Example:
 
-### Scoreboard Macros 🔢
+`Hello @initiator, my name is @npc.`
 
-✨ **Since Version 6.2.0**
+## Scoreboard Macro 🔢
 
-You can display scoreboard values directly in your dialog text using the `@score()` macro:
+Dialog text also supports the `@score()` macro:
 
-| Macro                     | Description                       | Example                        |
-|---------------------------|-----------------------------------|--------------------------------|
-| `@score(scoreboard_name)` | Display player's scoreboard value | `You have @score(coins) coins` |
+| Macro                     | Description                         | Example                         |
+|---------------------------|-------------------------------------|---------------------------------|
+| `@score(scoreboard_name)` | Shows the player's scoreboard value | `You have @score(coins) coins.` |
 
-**Usage Examples:**
+If the scoreboard or value does not exist, the shown value falls back to `0`.
 
-```
-"Hello @initiator! You have @score(quest_points) quest points."
-"Your current level is @score(player_level)."
-"You need @score(items_collected) items to complete this quest."
-"Your balance: @score(currency) gold coins."
-```
+## Text Formatting 📝
 
-The macro will automatically replace `@score(scoreboard_name)` with the actual value from the
-player's scoreboard.
-This is perfect for:
-
-- Currency systems 💰
-- Quest progress tracking 📋
-- Player statistics 📊
-- Achievement counters 🏆
-
-**Note:** If the scoreboard doesn't exist or the player has no value, it will display `0`.
-
-## Dialog Text Formatting 📝
-
-You can use various formatting options to make your dialog text stand out.
-Here are the available placeholders for text formatting:
+Dialog text supports the color and formatting placeholders shown below.
 
 ![Dialog Text Formatting](images/dialog/dialog_colors_and_styles.png)
 
-### Color Codes Table
+Common examples:
 
-Use these placeholders to add color to your dialog text.
-You only need the closing tag if you want to change the color back to the default.
+- `<red>Warning</red>`
+- `<gold><bold>Quest Complete</bold></gold>`
+- `<gray>Come back later.</gray>`
 
-| Placeholder      | Formatting Code | Color Name   | Example                            |
-|------------------|-----------------|--------------|------------------------------------|
-| `<black>`        | `§0`            | Black        | `<black>Text</black>`              |
-| `<dark_blue>`    | `§1`            | Dark Blue    | `<dark_blue>Text</dark_blue>`      |
-| `<dark_green>`   | `§2`            | Dark Green   | `<dark_green>Text</dark_green>`    |
-| `<dark_aqua>`    | `§3`            | Dark Aqua    | `<dark_aqua>Text</dark_aqua>`      |
-| `<dark_red>`     | `§4`            | Dark Red     | `<dark_red>Text</dark_red>`        |
-| `<dark_purple>`  | `§5`            | Dark Purple  | `<dark_purple>Text</dark_purple>`  |
-| `<gold>`         | `§6`            | Gold         | `<gold>Text</gold>`                |
-| `<gray>`         | `§7`            | Gray         | `<gray>Text</gray>`                |
-| `<dark_gray>`    | `§8`            | Dark Gray    | `<dark_gray>Text/dark_gray>`       |
-| `<blue>`         | `§9`            | Blue         | `<blue>Text</blue>`                |
-| `<green>`        | `§a`            | Green        | `<green>Text</green>`              |
-| `<aqua>`         | `§b`            | Aqua         | `<aqua>Text</aqua>`                |
-| `<red>`          | `§c`            | Red          | `<red>Text</red>`                  |
-| `<light_purple>` | `§d`            | Light Purple | `<light_purple>Text/light_purple>` |
-| `<yellow>`       | `§e`            | Yellow       | `<yellow>Text</yellow>`            |
-| `<white>`        | `§f`            | White        | `<white>Text</white>`              |
+## Dialog Types 💬
 
-### Formatting Codes Table
+### Basic Dialog
 
-Use these placeholders to add different styles to your dialog text.
-
-| Placeholder       | Formatting Code | Example                               |
-|-------------------|-----------------|---------------------------------------|
-| `<obfuscated>`    | `§k`            | `<obfuscated>Text</obfuscated>`       |
-| `<bold>`          | `§l`            | `<bold>Text</bold>`                   |
-| `<strikethrough>` | `§m`            | `<strikethrough>Text</strikethrough>` |
-| `<underline>`     | `§n`            | `<underline>Text</underline>`         |
-| `<italic>`        | `§o`            | `<italic>Text</italic>`               |
-| `<reset>`         | `§r`            | `<reset>Text</reset>`                 |
-
-### Short Codes Table
-
-You can also use these short codes for quick formatting.
-
-| Short Code | Equivalent Formatting Code | Example       |
-|------------|----------------------------|---------------|
-| `<b>`      | `<bold>`                   | `<b>Text</b>` |
-| `<i>`      | `<obfuscated>`             | `<i>Text</i>` |
-| `<u>`      | `<underline>`              | `<u>Text</u>` |
-| `<s>`      | `<strikethrough>`          | `<s>Text</s>` |
-
-## Basic Dialog 📜
-
-The basic dialog displays simple text with a maximum of 255 characters.
+Basic dialog is the fastest setup for short text.
+It is best for greetings, one-step hints, and simple information screens.
 
 ![Basic Dialog Setup screen](images/dialog/basic_dialog_setup.png)
-
 ![Basic Dialog](images/dialog/basic_dialog.png)
 
-## Yes/No Dialog 🤔
+### Yes/No Dialog
 
-The Yes/No dialog provides short text (up to 255 characters) and includes two buttons for actions
-based on the player's response.
+Yes/No dialog adds two buttons with separate actions.
+It works well for confirmations, quests, shop prompts, or simple branching.
 
 ![Yes/No Dialog Setup screen](images/dialog/yes_no_dialog_setup.png)
-
 ![Yes/No Dialog](images/dialog/yes_no_dialog.png)
 
-### Yes/No Dialog Button Actions 🚀
-
-In the action screen, you can define what happens when each button is clicked.
-
-#### Yes Button Actions ✅
-
-For the `Yes` button, you can give the player some stone and open the `yes_answer` dialog using the
-command `/give @initiator stone`.
+Each button can have its own action list.
 
 ![Yes Dialog Button Setup](images/dialog/yes_no_dialog_yes_button_setup.png)
-
 ![Yes Dialog Button Actions](images/dialog/yes_no_dialog_yes_button_actions.png)
-
-#### No Button Actions ❌
-
-For the `No` button, you can give the player dirt and open the `no_answer` dialog using the command
-`/give @initiator dirt`.
-
 ![No Dialog Button Setup](images/dialog/yes_no_dialog_no_button_setup.png)
-
 ![No Dialog Button Actions](images/dialog/yes_no_dialog_no_button_actions.png)
 
-### Example Preset 🎮
+### Advanced Dialog
 
-A preset for the Yes/No dialog example is available.
-You can spawn a `Humanoid (slim)` NPC and import the preset `easy_npc:give_dirt_or_stone_to_player`.
+Advanced dialog supports multiple entries, multiple text variations, dialog buttons, conditions, and
+priorities.
 
-![Yes/No Dialog Preset](images/dialog/yes_no_dialog_preset.png)
-
-## Advanced Dialog 🌐
-
-The advanced dialog allows for more complex conversations with multiple entries and actions for each
-one.
-If you modify a basic or Yes/No dialog, it will automatically become an advanced dialog.
+If you expand a simpler dialog with extra entries or advanced button logic, it effectively becomes
+an advanced dialog setup.
 
 ![Advanced Dialog Setup screen](images/dialog/advanced_dialog_setup.png)
-
 ![Advanced Dialog](images/dialog/advanced_dialog.png)
 
-### Dialog Editor 🎙️
+## Dialog Editor 🛠️
 
-The dialog editor helps you create and modify dialog entries.
+The advanced dialog editor lets you manage:
+
+- entry label
+- default state
+- dialog text
+- button list
+- conditions
+- priority
 
 ![Advanced Dialog Editor](images/dialog/advanced_dialog_editor.png)
-
-Options include:
-
-- The name of the dialog entry
-- The label/id of the dialog, used when opening the dialog via a button action
-- Whether the dialog entry is the default dialog
-- The dialog text
-- The dialog buttons
-
-Note: Only one dialog entry can be set as the default dialog.
-
-#### Dialog Text 📝
-
-The dialog text supports up to 6 text variations, which are chosen randomly to make the conversation
-more dynamic.
-
 ![Advanced Dialog Text](images/dialog/advanced_dialog_text_editor.png)
 
-### Button Editor 🛠️
+Only one entry should normally act as the main automatic start point.
 
-The button editor lets you create and modify dialog buttons.
+## Button Editor 🔘
+
+Dialog buttons can trigger multiple actions in order.
+This is where dialogs connect to commands, trading, and follow-up dialogs.
 
 ![Advanced Dialog Button Editor](images/dialog/advanced_dialog_button_editor.png)
-
-You can define the button text and what actions should happen when the button is clicked.
-
 ![Advanced Dialog Button Editor Setup](images/dialog/advanced_dialog_button_editor_actions.png)
-
-You can trigger several actions in a specific order.
-
 ![Advanced Dialog Button Editor Open Dialog](images/dialog/advanced_dialog_button_editor_action_open_dialog.png)
-
-For example, with the `Open Named Dialog` action, you can specify which dialog should open when the
-button is clicked.
-Here, you could open the `question_on_correct` dialog for the right answer.
-
 ![Advanced Dialog Button Editor Command](images/dialog/advanced_dialog_button_editor_action_command.png)
 
-With the `Command` action, you could summon a `firework_rocket` to celebrate the correct answer.
-
-#### Close Dialog 🚪
-
-If no actions are defined for a button, the dialog will close when the button is clicked.
+If no actions are defined, the button closes the dialog.
 
 ![Advanced Dialog Close Button](images/dialog/advanced_dialog_button_editor_close_dialog.png)
-
-You can also close the dialog using the `Close Dialog` action.
-
 ![Advanced Dialog Close Dialog Action](images/dialog/advanced_dialog_button_editor_close_dialog_action.png)
-
-### Example Preset 🎓
-
-A preset is available for a quiz dialog example. You can spawn a `Humanoid` NPC and import the
-preset `easy_npc:professor_quiz`.
-
-![Advanced Dialog Preset](images/dialog/advanced_dialog_preset.png)
 
 ## Default Dialog 🏠
 
-A default dialog is selected automatically if there is an entry with the label `default`, `start`,
-or `main`.
-If none of these labels exist, the first dialog entry will be selected.
-To keep it simple, it’s best to use one of these labels for the default dialog.
+Easy NPC automatically prefers entries such as:
 
-You can also use the "Default" button in the dialog editor to mark an entry as the default dialog.
+- `default`
+- `start`
+- `main`
 
-![advanced_dialog_editor_make_default.png](images/dialog/advanced_dialog_editor_make_default.png)
+You can also mark an entry as default in the editor.
 
-Alternatively, you can use the following command to set the default dialog:
+![Advanced dialog default selection](images/dialog/advanced_dialog_editor_make_default.png)
 
-```bash
-/easy_npc dialog set default <NPC-UUID> <Dialog Label>
+## Labels, Priority, and Conditions 🎯
+
+Dialogs can be filtered and ordered with:
+
+- scoreboard conditions
+- execution-limit conditions
+- priority values
+
+This is useful when the same NPC should react differently depending on player progress.
+
+Examples:
+
+- first visit greeting
+- quest-ready dialog
+- fallback small talk
+- hidden dialog only opened by action or command
+
+Current default priority groups in the code are:
+
+- `Critical (100)`
+- `High (10)`
+- `Normal (5)`
+- `Low (1)`
+- `Fallback (0)`
+- `Manual Only (-1)`
+
+Labels such as `default`, `start`, or `welcome` are treated as high-priority defaults by the
+current code.
+Labels such as `main`, `help`, or `question` default to normal priority.
+Labels such as `bye`, `idle`, or `thanks` default to low priority.
+
+Dialogs with priority `Manual Only` are never selected automatically and must be opened through an
+action or command.
+
+## Dialog Commands 📜
+
+Open the current default dialog:
+
+```mcfunction
+/easy_npc dialog open <NPC> <player>
 ```
 
-## Dialog Priority System 🎯
+Open a specific dialog by label:
 
-✨ **Since Version 6.3.0**
-
-Dialogs now support a priority system to control which dialogs are shown first!
-This is especially useful when you have multiple dialogs with conditions.
-
-### Priority Levels
-
-| Priority        | Value | Description                                                 |
-|-----------------|-------|-------------------------------------------------------------|
-| **Critical**    | 100   | Highest priority - always shown first if conditions are met |
-| **High**        | 10    | Important dialogs like greetings, main quests               |
-| **Normal**      | 5     | Regular dialogs, standard interactions                      |
-| **Low**         | 1     | Less important dialogs, farewells, idle chatter             |
-| **Fallback**    | 0     | Default priority - shown when nothing else matches          |
-| **Manual Only** | -1    | Never automatically shown, must be opened explicitly        |
-
-### Automatic Priority Assignment
-
-The mod automatically assigns priorities based on dialog labels:
-
-**High Priority (10):**
-
-- `default`, `start`, `welcome`, `greeting`, `intro`, `introduction`
-
-**Normal Priority (5):**
-
-- `main`, `question`, `help`, `info`, `information`, `talk`, `conversation`
-
-**Low Priority (1):**
-
-- `bye`, `goodbye`, `farewell`, `exit`, `leave`, `thanks`, `thankyou`, `idle`, `random`
-
-**Fallback (0):**
-
-- Any other label
-
-### Using Dialog Priority
-
-Dialog priority works together with conditions:
-
-1. **Highest priority dialogs** with matching conditions are shown first
-2. If multiple dialogs have the **same priority**, the first one is used
-3. **Manual Only** dialogs are never shown automatically - they must be opened via commands or
-   actions
-
-**Example Use Case:**
-
-```
-Dialog 1: "greeting" (Priority: High) - Condition: first_visit == 1
-Dialog 2: "welcome_back" (Priority: Normal) - Condition: visit_count > 1
-Dialog 3: "main" (Priority: Normal) - No conditions
-Dialog 4: "secret_quest" (Priority: Critical) - Condition: found_secret == 1
+```mcfunction
+/easy_npc dialog open <NPC> <player> <dialog_uuid_or_label>
 ```
 
-If the player has `found_secret == 1`, they'll see the "secret_quest" dialog first (Critical
-priority).
-Otherwise, if it's their first visit, they'll see "greeting" (High priority).
+Set a dialog priority:
 
-### Setting Custom Priority
-
-You can set custom priority values in the dialog editor for fine-tuned control over dialog ordering.
-
-## Dialog Conditions 🎯
-
-✨ **Since Version 6.3.0**
-
-Add conditions to dialogs to show them only when specific requirements are met!
-
-### Scoreboard Conditions
-
-Show dialogs based on player scoreboard values:
-
-**Example:**
-
-- Show "wealthy_merchant" dialog only if `coins >= 1000`
-- Show "quest_complete" dialog only if `quest_progress == 100`
-- Show "beginner_tips" dialog only if `player_level < 5`
-
-### Execution Limit
-
-Limit how many times a dialog can be shown:
-
-**Example:**
-
-- Tutorial dialog that shows only once
-- Daily quest dialog that appears 7 times max
-- Special event dialog with limited showings
-
-Conditions work with the priority system - the highest priority dialog with matching conditions will
-be shown!
-
-## Dialog Commands 🎬
-
-The dialog system includes several commands to manage and interact with dialogs.
-
-### Open Dialog Command 🚪
-
-You can open a dialog for the player using this command:
-
-```bash
-/easy_npc dialog open <NPC-UUID> <Player>
+```mcfunction
+/easy_npc dialog set priority <NPC> <dialog_uuid_or_label> <priority>
 ```
 
-To open a specific dialog entry, use this command:
+## Dialog Textures and Resource Packs 🖼️
 
-```bash
-/easy_npc dialog open <NPC-UUID> <Player> <DialogLabel>
-```
+The dialog screen uses normal texture assets and can be changed with a standard resource pack.
+The current background textures are:
 
-This command can also
+- `assets/easy_npc/textures/gui/dialog/scene_small.png`
+- `assets/easy_npc/textures/gui/dialog/scene_medium.png`
+- `assets/easy_npc/textures/gui/dialog/scene_large.png`
 
-be triggered by a command block, function, or other mods for scripted dialogs.
+The dialog navigation and close buttons also use normal textures:
 
-## Translations 🌍
+- `assets/easy_npc/textures/gui/navigation_button.png`
+- `assets/easy_npc/textures/gui/close_button.png`
 
-The dialog system supports translations for dialog texts, making it easy to internationalize your
-content.
-For more details on setting up translations, please refer to the [Translations](Translations)
-page.
+To change the look, place files with the same paths inside your resource pack and let them override
+the originals.
+You do not need to modify the mod jar.
+
+![Dialog texture resource pack example](images/dialog/dialog_texture_resource_pack.png)
+
+Config UI backgrounds can be overridden in the same way with:
+
+- `assets/easy_npc_config_ui/textures/gui/config_screen/background.png`
+- `assets/easy_npc_config_ui/textures/gui/config_screen/background_small.png`
+
+## Example Presets 🎁
+
+- `easy_npc:give_dirt_or_stone_to_player`
+- `easy_npc:professor_quiz`
+
+![Yes/No Dialog Preset](images/dialog/yes_no_dialog_preset.png)
+![Advanced Dialog Preset](images/dialog/advanced_dialog_preset.png)

@@ -1,28 +1,31 @@
-# Easy NPC Wiki Overview 📚
+# Easy NPC Wiki 📚
 
-This wiki documents installation, usage, testing, and the public APIs for Easy NPC.
+This wiki covers installation, gameplay usage, server setup, testing, and the public API for Easy
+NPC.
 
-## 📦 [Installation](Installation)
+## Start Here
 
-Explains the current Bundle, Core, and Config UI module split and the supported installation paths.
+- [Installation](Installation) - Bundle, Core, and Config UI setup
+- [User Documentation](User-Documentation) - Main features for players, map makers, and pack authors
+- [Commands](Commands) - Server and editor-related commands
+- [Permissions](Permissions) - Security rules, feature access, and command authority
+- [Mod Integration](ModIntegration) - Built-in compatibility notes and examples
 
-## 📘 [User Documentation](User-Documentation)
+## More Documentation
 
-Covers the in-game editor, presets, dialogs, trading, actions, skins, custom models, and commands.
+- [Developer Documentation](Developer-Documentation)
+- [Tester Documentation](Tester-Documentation)
+- [Upgrading](Upgrading)
+- [Backup](Backup)
+- [Debugging](Debugging)
 
-## 🛠️ [Developer Documentation](Developer-Documentation)
-
-Links to the public APIs and developer-focused integration notes.
+## API Pages
 
 - [API](API)
 - [API-Variant-System](API-Variant-System)
 - [API-Custom-Models](API-Custom-Models)
 
-## 🧪 [Tester Documentation](Tester-Documentation)
-
-Covers test setup, test guides, and issue reporting references.
-
 ## Version Note ✨
 
-Version 6.x introduced the modular structure and includes breaking changes compared to older major
-versions. See [Upgrading](Upgrading) before moving from older releases.
+Easy NPC 6.x uses a modular structure and is not backwards compatible with older major versions.
+If you are updating from an older setup, check [Upgrading](Upgrading) first.
