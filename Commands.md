@@ -22,12 +22,15 @@ These commands are available when the Config UI module is installed:
 
 ```mcfunction
 /easy_npc debug core <true|false>
+/easy_npc debug npc <NPC>
 /easy_npc delete <NPC>
 /easy_npc despawn <NPC>
 /easy_npc respawn <NPC>
 /easy_npc reload <NPC>
 ```
 
+`debug npc` dumps the current server-side state for one NPC and is useful for troubleshooting
+name, skin, and scaling sync issues.
 `delete` removes the NPC permanently. `despawn` removes it from the world but keeps its saved data.
 `respawn` restores a saved NPC. `reload` refreshes the selected NPC from its current data.
 
@@ -132,6 +135,7 @@ More details are documented on [Preset](Preset).
 ```mcfunction
 /easy_npc render set type <NPC> <render_type>
 /easy_npc render set model <NPC> <entity_type>
+/easy_npc render set species <NPC> <species_id>
 /easy_npc skin set variant <NPC> <variant>
 /easy_npc skin layer <NPC>
 /easy_npc skin layer <NPC> enable
@@ -139,6 +143,7 @@ More details are documented on [Preset](Preset).
 ```
 
 `render set model` changes the rendered entity model and is only supported for Doppler NPCs.
+`render set species` is only supported for Cobblemon NPCs.
 
 More details are documented on [CustomModels](CustomModels) and [Skins](Skins).
 
