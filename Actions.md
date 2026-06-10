@@ -154,17 +154,44 @@ Use per-offer trade actions when individual offers should behave differently, fo
 ## Conditions 🎯
 
 Actions can also have conditions.
-An action only runs if all of its conditions match.
+An action only runs if **all** of its conditions match (AND logic). For OR behavior, split the logic
+across several actions, each with its own condition.
 
-Current condition types:
+Open the condition editor from the action editor via the **Conditions** button.
 
-- scoreboard condition
-- execution limit condition
+Available condition types:
+
+| Condition             | Checks                                                                           |
+|-----------------------|----------------------------------------------------------------------------------|
+| Scoreboard            | A scoreboard objective compared against a value (e.g. `coins >= 10`)             |
+| Execution limit       | How often the action may run per player (per minute/hour/day/...)                |
+| Has item in inventory | The player carries an item, optionally a minimum **quantity**                    |
+| Has item in hand      | The player holds an item in the main/off hand, optionally a minimum **quantity** |
+| Advancement           | The player has completed an advancement                                          |
+| Experience level      | The player's XP level compared against a value                                   |
+| Player health         | The player's health percentage compared against a value                          |
+| Player tag            | The player has a scoreboard tag                                                  |
+| Team                  | The player is a member of a team                                                 |
+| Game mode             | The player is in a specific game mode                                            |
+| Fallback              | Runs only if no other action in the set executed                                 |
+
+Most condition types support a **negated** comparison (`NOT_EQUALS`) so you can also require that
+the
+player does *not* meet a condition.
+
+### Item quantities
+
+`Has item in inventory` and `Has item in hand` default to a quantity of **1**. Set a higher number
+to
+require more, e.g. `10` diamonds. A quantity of `0` or `1` both mean "at least one". For the
+inventory
+check the count is summed across all matching stacks.
 
 Use cases:
 
 - only run an action if `coins >= 10`
-- let a reward happen only once
+- only trade if the player holds at least 10 diamonds
+- let a reward happen only once (execution limit)
 - unlock a dialog button after a scoreboard milestone
 
 ## Placeholders 🧩

@@ -106,6 +106,29 @@ If no actions are defined, the button closes the dialog.
 ![Advanced Dialog Close Button](images/dialog/advanced_dialog_button_editor_close_dialog.png)
 ![Advanced Dialog Close Dialog Action](images/dialog/advanced_dialog_button_editor_close_dialog_action.png)
 
+### Button Conditions 🔒
+
+Each dialog button can have its own conditions, set via the **Conditions** button in the button
+editor. The same condition types as for [actions](Actions#conditions-) are available (item,
+scoreboard,
+advancement, experience, health, tag, team, game mode, ...), combined with AND logic.
+
+When a button's conditions are not met, the button is **disabled** and shown with a small lock icon;
+hovering it explains that the requirements are not yet met. The lock updates live for conditions the
+client can check itself (held/inventory items, XP level, health), so a "buy" button unlocks the
+moment
+the player has enough and re-locks after spending. The server always re-validates the conditions
+when
+the button is pressed, so a locked button can never be triggered.
+
+This makes shop-style buttons straightforward, for example:
+
+- `Buy 1 for 2 gold` — requires 2 `minecraft:gold_ingot` in the inventory
+- `Buy 10 for 1 diamond` — requires 1 `minecraft:diamond` in the inventory
+
+Pair the condition with a matching action (e.g. a command that removes the cost and gives the item)
+so the purchase actually happens when the button is pressed.
+
 ## Default Dialog 🏠
 
 Easy NPC automatically prefers entries such as:
@@ -122,11 +145,18 @@ You can also mark an entry as default in the editor.
 
 Dialogs can be filtered and ordered with:
 
-- scoreboard conditions
-- execution-limit conditions
+- conditions (all types listed under [Actions › Conditions](Actions#conditions-), including item
+  conditions with a quantity, scoreboard, advancement, experience level, player health, tag, team
+  and
+  game mode)
 - priority values
 
-This is useful when the same NPC should react differently depending on player progress.
+A dialog is only shown when **all** of its conditions match. This is useful when the same NPC should
+react differently depending on player progress.
+
+> Note: dialog conditions decide which dialog is **shown**, while button conditions (see
+> [Button Conditions](#button-conditions-)) decide whether an individual button inside a dialog is
+> **enabled**.
 
 Examples:
 
