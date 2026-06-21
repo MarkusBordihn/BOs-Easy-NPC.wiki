@@ -25,6 +25,19 @@ From floating and door opening to using a Nether portal, the possibilities are d
 Note: Some abilities, such as `Attackable` and `Pushable`, may require the NPC to respawn for full
 functionality after changes.
 
+## Combat ⚔️
+
+Control how the NPC reacts to damage and external forces in combat situations.
+
+- **Invulnerable:** Cannot take any damage
+- **Attackable by Players:** Can be attacked by players
+- **Attackable by Monsters:** Can be attacked by monsters
+- **Projectile Collision:** Can be hit by projectiles such as arrows and snowballs
+- **Knockback Immunity:** Will not be knocked back by melee or projectile attacks. This is a full
+  on/off toggle and works independently of the `Knockback Resistance` base attribute.
+- **Explosion Immunity:** Will not be damaged or pushed away by explosions (e.g. TNT, creepers,
+  end crystals)
+
 ## Base Attributes ⚖️
 
 Delve into the fundamental attributes shaping your NPC, including health, speed, and attack damage.

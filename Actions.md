@@ -30,6 +30,7 @@ The current action types are:
 - `Open Trading`
 - `Open Default Dialog`
 - `Open Dialog`
+- `Open Dialog (Conditional)`
 - `Scoreboard`
 
 ### Command
@@ -70,9 +71,17 @@ Opens the default dialog for the NPC.
 
 ### Open Dialog
 
-Opens a named dialog entry by label.
+Opens a named dialog entry by label, regardless of the conditions defined on the target dialog.
 
 ![Open Named Dialog screen](images/actions/action_open_named_dialog.png)
+
+### Open Dialog (Conditional)
+
+Opens a named dialog entry by label **only if all conditions of the target dialog are met** for the
+player; otherwise nothing happens.
+Use this for dialogs gated by an execution limit (e.g. "max 3 per day"), required items, scores,
+or other conditions.
+The unconditional `Open Dialog` action ignores those conditions, so both options remain available.
 
 ### Scoreboard
 
@@ -182,10 +191,8 @@ player does *not* meet a condition.
 ### Item quantities
 
 `Has item in inventory` and `Has item in hand` default to a quantity of **1**. Set a higher number
-to
-require more, e.g. `10` diamonds. A quantity of `0` or `1` both mean "at least one". For the
-inventory
-check the count is summed across all matching stacks.
+to require more, e.g. `10` diamonds. A quantity of `0` or `1` both mean "at least one".
+For the inventory check the count is summed across all matching stacks.
 
 Use cases:
 

@@ -55,9 +55,14 @@ useful for administration.
 ```mcfunction
 /easy_npc dialog open <NPC> <player>
 /easy_npc dialog open <NPC> <player> <dialog_uuid_or_label>
+/easy_npc dialog open_conditional <NPC> <player> <dialog_uuid_or_label>
 /easy_npc dialog set priority <NPC> <dialog_uuid_or_label> <priority>
 /easy_npc dialog close <player>
 ```
+
+`open` always opens the dialog, regardless of the conditions defined on it.
+`open_conditional` opens the dialog only if all of its conditions are met for the player; otherwise
+nothing is opened. This is useful for execution limits (e.g. "max 3 per day") or item/score gates.
 
 More details are documented on [Dialogs](Dialogs).
 
