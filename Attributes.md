@@ -12,9 +12,13 @@ From floating and door opening to using a Nether portal, the possibilities are d
 
 - **Float:** Will float in water
 - **Can be leashed:** Can be leashed
-- **Open door:** Can open doors
-- **Close door:** Can close doors
-- **Pass door:** Can pass through doors
+- **Open door:** Opens closed (wooden) doors that are on its path and walks through them. The door
+  stays open unless `Close door` is also enabled.
+- **Close door:** Closes wooden doors the NPC walks through or passes by once it has moved away —
+  including doors that were already open when the NPC reached them.
+- **Pass door:** Can walk through open doorways. Enabling `Open door` or `Close door` implies this
+  automatically — the checkbox is then locked on, since a door interaction always requires the NPC
+  to be able to move through the door.
 - **Attackable:** Can be attacked
 - **Pushable:** Can be pushed
 - **Push Entities:** Can push other entities
@@ -24,6 +28,29 @@ From floating and door opening to using a Nether portal, the possibilities are d
 
 Note: Some abilities, such as `Attackable` and `Pushable`, may require the NPC to respawn for full
 functionality after changes.
+
+### Door behavior 🚪
+
+The three door options combine into these common setups:
+
+| Goal                                            | Open door | Close door | Pass door |
+|-------------------------------------------------|:---------:|:----------:|:---------:|
+| Walk through open doorways only                 |           |            |     ✔     |
+| Open doors and leave them open                  |     ✔     |            |  (auto)   |
+| Open doors and close them behind (butler)       |     ✔     |     ✔      |  (auto)   |
+| Close doors behind, without opening closed ones |           |     ✔      |  (auto)   |
+
+Notes:
+
+- Only **wooden** doors can be opened or closed — iron doors require redstone and are ignored, in
+  line with vanilla behavior.
+- **Open door** only opens closed doors that lie on the NPC's navigation path (the NPC needs to walk
+  up to them). **Close door** works by proximity: it closes any open wooden door the NPC walks
+  through or right past, shortly after the NPC has moved away from it — so it also handles doors
+  that
+  a player left open.
+- The classic **butler** setup is **Open door + Close door**: the NPC opens a closed door on its
+  path, walks through, and the door closes again once it has passed.
 
 ## Combat ⚔️
 
