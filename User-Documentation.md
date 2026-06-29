@@ -39,6 +39,7 @@ Use these pages when the NPC should do something:
 
 - [Dialogs](Dialogs) - Basic, yes/no, and advanced dialogs with priorities and conditions
 - [Trading](Trading) - None, basic, advanced, and custom trading setups
+- [Consumable Items](Consumable-Items) - Custom coins, keys, tokens, and item checks
 - [Actions](Actions) - Commands, dialog actions, distance actions, scoreboard actions, and trade
   actions
 - [Objectives](Objectives) - Follow, attack, look, and related behavior

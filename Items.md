@@ -2,6 +2,8 @@
 
 The mod equips players with handy items for effortless EasyNPC configuration.
 
+For quest currencies, keys, and custom trade tokens, see [Consumable Items](Consumable-Items).
+
 ## EasyNPC Wand 🪄
 
 ![Easy NPC Wand](images/items/easy_npc_wand.png)
