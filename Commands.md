@@ -110,6 +110,23 @@ More details are documented on [Dialogs](Dialogs).
 
 The exact subcommands for objectives depend on the objective type. See [Objectives](Objectives).
 
+## Factions 🚩
+
+```mcfunction
+/easy_npc faction create <name>
+/easy_npc faction delete <name>
+/easy_npc faction list
+/easy_npc faction color <name> <color>
+/easy_npc faction hostile add <faction> <hostile_faction>
+/easy_npc faction hostile remove <faction> <hostile_faction>
+/easy_npc faction hostile list <faction>
+/easy_npc faction set <NPC> <faction>
+/easy_npc faction get <NPC>
+/easy_npc faction clear <NPC>
+```
+
+Hostile relations are directed. See [Factions](Factions) for the full setup guide.
+
 ## Presets 🗂️
 
 ```mcfunction

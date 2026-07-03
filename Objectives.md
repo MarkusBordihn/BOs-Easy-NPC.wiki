@@ -164,6 +164,21 @@ Choose what or who your NPC will attack:
 - **Attack Mob**: The NPC targets any mob.
 - **Attack Mob w/o Creeper**: The NPC attacks any mob except creepers.
 
+### Target Objectives 🎯
+
+The Target tab defines *who* the NPC should attack, while the Attack tab defines *how* it attacks.
+A target objective alone only makes the NPC select a target — without an attack objective (e.g.
+Melee Attack) it will never actually strike. A warning icon on the Target tab indicates when a
+target objective is enabled without any attack objective.
+
+- **Attack Hostile Factions**: The NPC targets NPCs of [factions](Factions) that its own faction is
+  hostile towards. The NPC's faction is assigned under Attributes > Misc, and the receiving NPC
+  needs the `Attackable by Factions` combat attribute enabled.
+- **Attack Player by Name**: Targets a specific player by name.
+- **Attack Entity by Team**: Targets entities of a specific scoreboard team.
+- **Attack Entity by Tag**: Targets entities with a specific tag.
+- **Attack Entity by UUID**: Targets a specific entity by UUID.
+
 ## Look Objectives 👀
 
 Control what your NPC pays attention to with Look Objectives.

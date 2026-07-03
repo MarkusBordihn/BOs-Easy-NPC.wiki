@@ -44,6 +44,7 @@ Use these pages when the NPC should do something:
   actions
 - [Objectives](Objectives) - Follow, attack, look, and related behavior
 - [Attributes](Attributes) - Base and combat-related stats
+- [Factions](Factions) - Faction registry, hostility, and faction-based combat
 - [Progression](Progression) - XP and level-based progression
 
 ## Presets, Commands, and Server Setup 🧰

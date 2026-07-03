@@ -56,14 +56,26 @@ Notes:
 
 Control how the NPC reacts to damage and external forces in combat situations.
 
-- **Invulnerable:** Cannot take any damage
-- **Attackable by Players:** Can be attacked by players
-- **Attackable by Monsters:** Can be attacked by monsters
+The `Invulnerable` protection covers everything that has no dedicated switch (environmental
+damage like fire, cactus or falling, and uncategorized attackers). Each `Attackable by ...`
+switch opens a targeted hole in that protection for its attacker group — independent of the
+`Invulnerable` state:
+
+- **Invulnerable:** Blocks all damage without a dedicated switch below
+- **Attackable by Players:** Players can damage the NPC, even while `Invulnerable` is enabled
+- **Attackable by Monsters:** Monsters can damage the NPC, even while `Invulnerable` is enabled
+- **Attackable by Factions:** NPCs — and players in a matching faction team — of hostile
+  [factions](Factions) can damage the NPC, even while `Invulnerable` is enabled. Required on the
+  receiving NPC for faction combat.
 - **Projectile Collision:** Can be hit by projectiles such as arrows and snowballs
 - **Knockback Immunity:** Will not be knocked back by melee or projectile attacks. This is a full
   on/off toggle and works independently of the `Knockback Resistance` base attribute.
 - **Explosion Immunity:** Will not be damaged or pushed away by explosions (e.g. TNT, creepers,
   end crystals)
+
+This allows fine-grained setups like "only players of a hostile faction can damage this NPC"
+(`Attackable by Players` off + `Attackable by Factions` on) or "players can fight the NPC, but it
+never takes environmental damage" (`Invulnerable` on + `Attackable by Players` on).
 
 ## Base Attributes ⚖️
 
@@ -107,3 +119,12 @@ Display attribute variations may include:
 - **Visible at Day:** Is visible at day
 - **Visible to Owner:** Is visible to the owner of the NPC. If this is checked the NPC will be
   always visible to the owner of the NPC even if the NPC should be invisible to others.
+
+## Misc 🧩
+
+General character settings that are not tied to a single attribute group.
+
+- **Faction:** Select the NPC's [faction](Factions) (`-` = no faction). The pencil button opens
+  the faction editor for the selected faction, and **New** opens the faction manager to create
+  one. Factions are used for faction-based targeting and are planned for conditions and future
+  character features like jobs and specializations.
