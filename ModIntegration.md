@@ -39,6 +39,36 @@ Examples used in dialog buttons or interaction actions:
 ![Cobblemon PC setup](images/mod_integration/cobblemon_open_pc_setup.png)
 ![Cobblemon PC](images/mod_integration/cobblemon_open_pc.png)
 
+## Easy Model Entities 🧩
+
+Easy NPC includes
+built-in [Easy Model Entities](https://github.com/MarkusBordihn/BOs-Easy-Model-Entities) support.
+When Easy Model Entities is installed, an Easy Model NPC type becomes available and can be
+configured like other NPCs.
+
+### Easy Model NPC 🧱
+
+Spawn the Easy Model NPC with its spawn egg and then select a model profile in the model
+configuration. The list includes all active entity profiles, including profiles added by data
+packs. The search field filters by namespace and profile name.
+
+After a `/reload` with changed data packs, the profile list updates automatically.
+
+### Pose Support 🕺
+
+Unlike Doppler and Cobblemon NPCs, Easy Model NPCs support the custom pose editor.
+Enable `Experimental Features` in the main configuration screen to access the pose editor, which
+allows per-part rotation, position, scale and visibility adjustments. Model parts are matched by
+their canonical names (for example `head`, `body`, `left_arm`, `front_left_leg`, `tail`); parts
+with custom names keep their automatic animation.
+
+### Dedicated Servers 🌐
+
+Entity profiles are loaded server-side from data packs. The model selection list is synced to the
+client when the model configuration screen is opened, so no client-side data packs are required.
+Clients still need the Easy Model Entities mod (and any resource packs providing models and
+textures) to render the models.
+
 ## Epic Fight 🏹
 
 Easy NPC includes built-in Epic Fight support when the mod is present.
