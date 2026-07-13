@@ -214,11 +214,21 @@ These commands are capped by the NPC command level and blocked only if their roo
 
 `Execute as player` is stricter. It uses the interacting player as the command source, so it can
 look like the player performed the action. Because of that, every user-executed command must be
-explicitly allowlisted:
+explicitly allowlisted with its command name (the first word, without arguments):
 
 ```properties
-executeAsUserCommandAllowList.GAMEMASTERS=shop
+executeAsUserCommandAllowList.GAMEMASTERS=shop,tp
 ```
+
+Notes:
+
+- List command names only. `/tp @s ~1 ~ ~` is allowlisted by adding `tp`.
+- Wildcards are **not** supported. A literal `*` is ignored (with a warning in the log), because it
+  would open every command at that level.
+- `blockUnsafeNpcCommands` and `unsafeNpcCommands` do **not** affect this allowlist; they only apply
+  to the execute-as-NPC path.
+- Add the entry at the level shown in the block message (or any lower level), then **restart the
+  server**. The file is read at startup from `config/easy_npc/security.cfg` in the server directory.
 
 The command still cannot exceed the lower of:
 
@@ -232,6 +242,23 @@ Example:
 - An admin-created NPC with command level `GAMEMASTERS` can run an allowlisted `/shop` command at
   `GAMEMASTERS`.
 - `/say` as player is blocked by default unless the server explicitly allowlists `say`.
+
+### Troubleshooting execute-as-player
+
+The server log states exactly why a command was blocked:
+
+- `Blocked execute-as-player command 'tp' … because no matching allowlist entry is active up to
+  GAMEMASTERS` — the command name is not allowlisted at that level. Add it to
+  `executeAsUserCommandAllowList.GAMEMASTERS` (the block message prints the exact key and the
+  absolute path of the loaded config file) and restart the server.
+- `Execute-as-player allowlist matched command 'daycare' … but the command is not available …` — the
+  allowlist is correct, but the command relies on external or player-specific permissions that Easy
+  NPC cannot elevate (for example a third-party permission plugin). Grant the player the required
+  permission, or run the command as the NPC instead using `@initiator`, e.g. `/tp @initiator …`.
+
+If a command such as `/tp` only needs the player as a target (not as the source), prefer running it
+as the NPC with `/tp @initiator …`. `Execute as player` is only required when the command must run
+with the player as the command source.
 
 ## Recommended Defaults
 

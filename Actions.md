@@ -42,8 +42,15 @@ Use them for rewards, messages, scripted events, or integration with other mods.
 
 - Leave `Execute as player` disabled if the command should run as the NPC
 - Enable it only when the command must run in the interacting player's context
-- Commands executed as player must be explicitly allowlisted by the server
+- Commands executed as player must be explicitly allowlisted by the server in
+  `config/easy_npc/security.cfg` (`executeAsUserCommandAllowList.<LEVEL>`); list command names only,
+  wildcards are not supported, and a restart is required after editing
 - The effective command authority is still capped by the NPC's stored command level
+- If a command only needs the player as a target, prefer running it as the NPC with `@initiator`
+  (for example `/tp @initiator …`) instead of enabling `Execute as player`
+
+See [Permissions](Permissions.md#execute-as-npc-vs-execute-as-player) for the full allowlist rules
+and troubleshooting.
 
 ### Close Dialog
 
