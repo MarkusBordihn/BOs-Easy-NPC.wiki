@@ -86,9 +86,9 @@ Important checks:
 - `.npc.snbt` presets load correctly
 - blocked features are removed or reduced when server rules require it
 - debug commands use the correct names:
-    - `/easy_npc debug core true`
-    - `/easy_npc debug npc <NPC>`
-    - `/easy_npc debug config true`
+  - `/easy_npc debug core true`
+  - `/easy_npc debug npc <NPC>`
+  - `/easy_npc debug config true`
 - if a name, skin, or scale change looks wrong on a server, compare the NPC state before and after
   the change with `/easy_npc debug npc <NPC>`
 

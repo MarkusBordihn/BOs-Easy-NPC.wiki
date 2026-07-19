@@ -69,5 +69,5 @@ Some UI textures can be replaced with a normal resource pack.
 
 - Dialog textures are documented on [Dialogs](Dialogs)
 - Config screen backgrounds can be overridden from:
-    - `assets/easy_npc_config_ui/textures/gui/config_screen/background.png`
-    - `assets/easy_npc_config_ui/textures/gui/config_screen/background_small.png`
+  - `assets/easy_npc_config_ui/textures/gui/config_screen/background.png`
+  - `assets/easy_npc_config_ui/textures/gui/config_screen/background_small.png`

@@ -35,10 +35,10 @@ The three door options combine into these common setups:
 
 | Goal                                            | Open door | Close door | Pass door |
 |-------------------------------------------------|:---------:|:----------:|:---------:|
-| Walk through open doorways only                 |           |            |     ✔     |
-| Open doors and leave them open                  |     ✔     |            |  (auto)   |
-| Open doors and close them behind (butler)       |     ✔     |     ✔      |  (auto)   |
-| Close doors behind, without opening closed ones |           |     ✔      |  (auto)   |
+| Walk through open doorways only                 |           |            |    ✔     |
+| Open doors and leave them open                  |    ✔     |            |  (auto)   |
+| Open doors and close them behind (butler)       |    ✔     |     ✔     |  (auto)   |
+| Close doors behind, without opening closed ones |           |     ✔     |  (auto)   |
 
 Notes:
 
