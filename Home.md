@@ -7,8 +7,10 @@ NPC.
 
 - [Installation](Installation) - Bundle, Core, and Config UI setup
 - [User Documentation](User-Documentation) - Main features for players, map makers, and pack authors
+- [Default Presets](Default-Presets) - Ready-made NPCs that demonstrate each feature
 - [Commands](Commands) - Server and editor-related commands
 - [Permissions](Permissions) - Security rules, feature access, and command authority
+- [Configuration Files](Configuration-Files) - Every `config/easy_npc` file and its settings
 - [Mod Integration](ModIntegration) - Built-in compatibility notes and examples
 
 ## More Documentation
@@ -27,5 +29,5 @@ NPC.
 
 ## Version Note ✨
 
-Easy NPC 6.x uses a modular structure and is not backwards compatible with older major versions.
-If you are updating from an older setup, check [Upgrading](Upgrading) first.
+Easy NPC 6.x uses a modular structure and is not backwards compatible with older major versions. If
+you are updating from an older setup, check [Upgrading](Upgrading) first.

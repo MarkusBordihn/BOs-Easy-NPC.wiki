@@ -34,8 +34,7 @@ The NPC Presets item offers a swift and effortless method to spawn an NPC with p
 ### Create Preset 🌈
 
 To craft a preset, tailor an NPC to your preferences, then right-click the NPC with an empty NPC
-Presets item.
-The preset will be saved as a new item, ready to spawn NPCs with identical settings.
+Presets item. The preset will be saved as a new item, ready to spawn NPCs with identical settings.
 This item can also be employed with the Easy NPC Spawner to spawn NPCs with the same configuration.
 
 ![Empty Preset](images/items/empty_preset.png)
@@ -43,9 +42,7 @@ This item can also be employed with the Easy NPC Spawner to spawn NPCs with the 
 ### Use Preset 🚀
 
 Utilizing a preset is a breeze. Simply right-click the ground with the NPC Presets item you've
-created.
-The NPC will materialize with the settings stored in the preset.
-You can replicate NPCs with identical settings by right-clicking the ground multiple times.
+created. The NPC will materialize with the settings stored in the preset. You can replicate NPCs
+with identical settings by right-clicking the ground multiple times.
 
 ![Use Preset](images/items/use_preset.png)
-

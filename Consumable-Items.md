@@ -38,8 +38,8 @@ Minecraft 1.20.1 uses legacy item NBT directly after the item id:
 
 ### Minecraft 1.21.1 and newer
 
-Minecraft 1.21.1 and newer use item components. For Easy NPC consumable item metadata, use the
-Easy NPC component namespace:
+Minecraft 1.21.1 and newer use item components. For Easy NPC consumable item metadata, use the Easy
+NPC component namespace:
 
 ```mcfunction
 /give @p easy_npc:npc_coin[easy_npc:custom_data={Name:"Welcome Coin",Color:"gold",Description:"A small token for your first visit today."}] 1
@@ -138,4 +138,3 @@ workflow:
 - uses a dialog condition to react to the coin
 - trades the coin for custom tokens and keys
 - trades multiple keys for a small surprise chest
-

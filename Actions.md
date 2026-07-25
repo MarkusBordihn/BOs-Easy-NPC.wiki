@@ -15,8 +15,7 @@ Default permissions limit what an NPC may do. If you use command actions on serv
 
 ## Action Lists 📋
 
-Each action list can contain multiple entries.
-Actions run from top to bottom in the listed order.
+Each action list can contain multiple entries. Actions run from top to bottom in the listed order.
 
 ![Action List screen](images/actions/action_list.png)
 
@@ -35,8 +34,8 @@ The current action types are:
 
 ### Command
 
-Command actions are the most flexible option.
-Use them for rewards, messages, scripted events, or integration with other mods.
+Command actions are the most flexible option. Use them for rewards, messages, scripted events, or
+integration with other mods.
 
 ![Action Options screen](images/actions/action_command.png)
 
@@ -85,15 +84,14 @@ Opens a named dialog entry by label, regardless of the conditions defined on the
 ### Open Dialog (Conditional)
 
 Opens a named dialog entry by label **only if all conditions of the target dialog are met** for the
-player; otherwise nothing happens.
-Use this for dialogs gated by an execution limit (e.g. "max 3 per day"), required items, scores,
-or other conditions.
-The unconditional `Open Dialog` action ignores those conditions, so both options remain available.
+player; otherwise nothing happens. Use this for dialogs gated by an execution limit (e.g. "max 3 per
+day"), required items, scores, or other conditions. The unconditional `Open Dialog` action ignores
+those conditions, so both options remain available.
 
 ### Scoreboard
 
-Scoreboard actions change a value for the interacting player.
-This is useful for quests, shop progress, currencies, unlock flags, or counters.
+Scoreboard actions change a value for the interacting player. This is useful for quests, shop
+progress, currencies, unlock flags, or counters.
 
 Supported operations:
 
@@ -123,8 +121,8 @@ Actions can be attached to different events.
 - `On Kill`
 - `On Trade`
 
-`On Trade` runs after a successful purchase.
-Use it when every completed trade should trigger the same logic.
+`On Trade` runs after a successful purchase. Use it when every completed trade should trigger the
+same logic.
 
 ![Basic Action Setup screen](images/actions/basic_actions_screen.png)
 
@@ -169,44 +167,79 @@ Use per-offer trade actions when individual offers should behave differently, fo
 
 ## Conditions 🎯
 
-Actions can also have conditions.
-An action only runs if **all** of its conditions match (AND logic). For OR behavior, split the logic
-across several actions, each with its own condition.
+Actions can also have conditions. An action only runs if **all** of its conditions match (AND
+logic). For OR behavior, split the logic across several actions, each with its own condition.
 
 Open the condition editor from the action editor via the **Conditions** button.
 
 Available condition types:
 
-| Condition             | Checks                                                                           |
-|-----------------------|----------------------------------------------------------------------------------|
-| Scoreboard            | A scoreboard objective compared against a value (e.g. `coins >= 10`)             |
-| Execution limit       | How often the action may run per player (per minute/hour/day/...)                |
-| Has item in inventory | The player carries an item, optionally a minimum **quantity**                    |
-| Has item in hand      | The player holds an item in the main/off hand, optionally a minimum **quantity** |
-| Advancement           | The player has completed an advancement                                          |
-| Experience level      | The player's XP level compared against a value                                   |
-| Player health         | The player's health percentage compared against a value                          |
-| Player tag            | The player has a scoreboard tag                                                  |
-| Team                  | The player is a member of a team                                                 |
-| Game mode             | The player is in a specific game mode                                            |
-| Fallback              | Runs only if no other action in the set executed                                 |
+| Condition             | Checks                                                                            |
+|-----------------------|-----------------------------------------------------------------------------------|
+| Scoreboard            | A scoreboard objective compared against a value (e.g. `coins >= 10`)              |
+| Execution limit       | How often the action may run per player (per minute/hour/day/week/month/lifetime) |
+| Has item in inventory | The player carries an item, optionally a minimum **quantity**                     |
+| Has item in hand      | The player holds an item in the main hand, off hand, or either                    |
+| Advancement           | The player has completed an advancement                                           |
+| Experience level      | The player's XP level compared against a value                                    |
+| Player health         | The player's health in percent compared against a value                           |
+| NPC health            | The NPC's own health in percent compared against a value                          |
+| Entity health         | The health in percent of another entity, addressed by its UUID                    |
+| Player tag            | The player has a scoreboard tag                                                   |
+| Team                  | The player is a member of a team                                                  |
+| Game mode             | The player is in a specific game mode                                             |
+| Time of day           | The world time (`0`-`23999`) compared against a value                             |
+| Weather               | The current weather is clear, rain, or thunder                                    |
+| Fallback              | Runs only if no other action in the set executed                                  |
 
-Most condition types support a **negated** comparison (`NOT_EQUALS`) so you can also require that
-the
-player does *not* meet a condition.
+### Comparisons
+
+Value-based conditions use an operator: `==`, `!=`, `>`, `>=`, `<`, `<=`. That also covers the
+negated case, so you can require that a player does *not* meet a condition.
 
 ### Item quantities
 
 `Has item in inventory` and `Has item in hand` default to a quantity of **1**. Set a higher number
-to require more, e.g. `10` diamonds. A quantity of `0` or `1` both mean "at least one".
-For the inventory check the count is summed across all matching stacks.
+to require more, e.g. `10` diamonds. A quantity of `0` or `1` both mean "at least one". For the
+inventory check the count is summed across all matching stacks.
+
+`Has item in hand` can additionally be limited to the **main hand**, the **off hand**, or accept
+either one.
+
+### Execution limits
+
+`Execution limit` counts per player and per action. The duration decides when the counter resets:
+per minute, hour, day, week, month, or `lifetime` (never resets).
+
+This is what makes "one reward per day" or "this quest can be started only once" work without any
+scoreboard setup.
+
+### Health conditions
+
+All three health conditions compare a **percentage**, not absolute hearts, so they keep working when
+the max health changes:
+
+- **Player health** - the interacting player, e.g. "only heal below 50%"
+- **NPC health** - the NPC itself, e.g. a different dialog when the guard is wounded
+- **Entity health** - another entity by UUID, e.g. "the boss is below 25%, open the retreat dialog".
+  Copy the UUID from the target NPC's configuration screen.
+
+### Time and weather
+
+- **Time of day** compares the raw world time inside a day. Useful values: `0` sunrise, `6000` noon,
+  `12000` sunset, `18000` midnight. A shop that closes at night is `Time of day < 12000`.
+- **Weather** matches `CLEAR`, `RAIN`, or `THUNDER`.
+
+Both are evaluated in the dimension the player is in.
 
 Use cases:
 
 - only run an action if `coins >= 10`
 - only trade if the player holds at least 10 diamonds
-- let a reward happen only once (execution limit)
+- let a reward happen only once per day (execution limit)
 - unlock a dialog button after a scoreboard milestone
+- a merchant that only trades during the day
+- a shelter NPC that only invites players in during a thunderstorm
 
 ## Placeholders 🧩
 
@@ -230,8 +263,8 @@ Some useful patterns:
 
 ## Default Interaction Actions ⭐
 
-New NPCs can start with default interaction behavior.
-If dialog or trading is configured, the NPC may already contain:
+New NPCs can start with default interaction behavior. If dialog or trading is configured, the NPC
+may already contain:
 
 - `Open Default Dialog`
 - `Open Trading`

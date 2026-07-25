@@ -1,12 +1,27 @@
-## NPC Skins 🎭
+# NPC Skins 🎭
 
 Bring your NPCs to life with unique skins! The skin configuration screen offers plenty of options to
 make each NPC stand out.
 
-### Default Skins 🧑‍🎨
+## Skin Sources 🧭
 
-Quickly give your NPCs a fresh look by choosing from a variety of built-in skins.
-Just select one from the list, and it’s instantly applied.
+Easy NPC knows four ways to give an NPC its look:
+
+| Source       | Where it comes from             | Works for                      |
+|--------------|---------------------------------|--------------------------------|
+| Default skin | Built into the mod              | All NPC types                  |
+| Player skin  | A Minecraft account name        | Humanoid-style NPCs            |
+| URL skin     | A remote image link             | Humanoid-style NPCs            |
+| Custom skin  | A PNG in `config/easy_npc/skin` | All NPC types with a skin list |
+
+NPCs that render a foreign model do not use this screen at all - a Doppler NPC takes the look of its
+target entity, a Cobblemon NPC its species, and an Easy Model NPC its model profile. See
+[CustomModels](CustomModels) and [ModIntegration](ModIntegration).
+
+## Default Skins 🧑‍🎨
+
+Quickly give your NPCs a fresh look by choosing from a variety of built-in skins. Just select one
+from the list, and it’s instantly applied.
 
 ![Default Skin](images/skins/default_skins.png)
 
@@ -15,15 +30,15 @@ than `Humanoid` NPCs.
 
 ![Default Skin](images/skins/default_skins_villager.png)
 
-### Player Skins 🎮
+## Player Skins 🎮
 
 Want your `Humanoid` NPCs to wear a Minecraft player's skin? Just enter the player's name, click "
-Add," and your NPC will mirror their look.
-Any updates the player makes to their skin will automatically update on the NPC too!
+Add," and your NPC will mirror their look. Any updates the player makes to their skin will
+automatically update on the NPC too!
 
 ![Player Skin](images/skins/player_skins.png)
 
-### URL Skins 🌐
+## URL Skins 🌐
 
 Add a personal touch with remote URL skins! Paste the URL of any online skin into the configuration
 screen, click "Add," and watch your NPC transform instantly.
@@ -35,14 +50,33 @@ hit.
 
 ![Remote URL Skin](images/skins/remote_url_skin.png)
 
-**Note:** Be cautious with short-lived URLs, like those from Discord.
-These links can expire, causing the skin to disappear for new players or after some time.
+**Note:** Be cautious with short-lived URLs, like those from Discord. These links can expire,
+causing the skin to disappear for new players or after some time.
 
-### Custom Skins 📂
+### Server Limits for URL Skins 🔐
 
-Unleash your creativity with custom skins! You can use your own images stored locally.
-Just save your skins in the `config/easy_npc/skin` folder in your Minecraft directory, with
-subfolders for each NPC type.
+URL skins are guarded, because the image is downloaded on every client:
+
+- The download is capped at **5 MB**; larger images are rejected.
+- At most **5 redirects** are followed, and every hop is validated again.
+- Adding a URL skin requires the `URL_RESOURCE` feature (default: creative player). See
+  [Permissions](Permissions).
+
+Servers can additionally reject URLs that point into their own network in
+`config/easy_npc/remote_texture.cfg`:
+
+```properties
+blockPrivateAddresses=true
+```
+
+This blocks loopback, private, and link-local addresses, including redirect targets. Recommended for
+public servers.
+
+## Custom Skins 📂
+
+Unleash your creativity with custom skins! You can use your own images stored locally. Just save
+your skins in the `config/easy_npc/skin` folder in your Minecraft directory, with subfolders for
+each NPC type.
 
 ![Custom Skin Folder](images/skins/custom_skin_folder.png)
 
@@ -55,16 +89,38 @@ Otherwise, they’ll see the default skin instead.
 
 Custom skins are perfect for mod packs, making it easy to deploy unique NPC appearances. 🎮
 
-### Clearing Skin Cache 🧼
+## Variants and Skin Layers 🧩
+
+The built-in skins of an NPC type are called **variants**. Some variants carry extra properties, for
+example an Illager variant with crossed arms or a horse variant with a saddle - those are part of
+the variant, not something you toggle separately.
+
+Variants can also be set with commands:
+
+```mcfunction
+/easy_npc skin set variant <NPC> <variant>
+```
+
+Humanoid-style NPCs additionally have a **skin layer** (the outer overlay of a player skin, e.g.
+hair and jacket):
+
+```mcfunction
+/easy_npc skin layer <NPC>
+/easy_npc skin layer <NPC> enable
+/easy_npc skin layer <NPC> disable
+```
+
+Without `enable` or `disable` the command reports the current state.
+
+## Clearing Skin Cache 🧼
 
 Skins are cached locally to boost performance. If you need to clear the cache, simply stop your
 Minecraft client and delete the `easy_npc/cache` folder in your game directory.
 
-### Troubleshooting 🔧
+## Troubleshooting 🔧
 
 Skins are processed on the client side, so if you're having issues, check your client-side logs for
-errors.
-Skin errors will also appear as local system messages, so keep an eye out for those.
+errors. Skin errors will also appear as local system messages, so keep an eye out for those.
 
 ![Skin Error](images/skins/skin_error.png)
 

@@ -190,8 +190,8 @@ Examples currently present there include raw renderers for:
 - zombie villager
 - zombified piglin
 
-This list should be treated as the source of truth for the currently available built-in raw
-renderer classes.
+This list should be treated as the source of truth for the currently available built-in raw renderer
+classes.
 
 When in doubt, the actual classes in that directory are more reliable than older wiki statements.
 

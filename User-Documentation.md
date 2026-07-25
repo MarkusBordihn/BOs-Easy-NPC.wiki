@@ -6,8 +6,8 @@ is documented.
 
 ## Getting Started
 
-For most setups you will want the full Bundle, or Core + Config UI.
-See [Installation](Installation) if you still need to set up the mod.
+For most setups you will want the full Bundle, or Core + Config UI. See [Installation](Installation)
+if you still need to set up the mod.
 
 Open the main NPC screen with the Easy NPC wand, by right-clicking an NPC while sneaking, or with:
 
@@ -20,11 +20,16 @@ Open the main NPC screen with the Easy NPC wand, by right-clicking an NPC while 
 The main screen shows the NPC UUID, type, owner, home position, health, and the available editor
 sections.
 
+## Start with a Preset 🎁
+
+The quickest way to learn a feature is to import a ready-made NPC and look at how it is built. See
+[Default Presets](Default-Presets) for the full list and what each one demonstrates.
+
 ## Appearance 🎨
 
 Use these pages when you want to change how an NPC looks:
 
-- [Types](Types) - Standard NPCs, raw NPCs, and Cobblemon NPCs
+- [Types](Types) - Standard, Doppler, raw, Cobblemon, and Easy Model NPCs
 - [Skins](Skins) - Default, player, remote, and custom skins
 - [CustomModels](CustomModels) - Custom rendering and model replacement
 - [Equipment](Equipment) - Armor, held items, and player heads
@@ -50,9 +55,11 @@ Use these pages when the NPC should do something:
 ## Presets, Commands, and Server Setup 🧰
 
 - [Preset](Preset) - Import, export, and preset formats
+- [Default Presets](Default-Presets) - The presets shipped with the mod
 - [Commands](Commands) - Server commands and maintenance commands
 - [Permissions](Permissions) - Feature access, command levels, and security rules
-- [Spawner](Spawner) - Spawner block behavior and settings
+- [Configuration Files](Configuration-Files) - All `config/easy_npc` files and their settings
+- [Spawner](Spawner) - The five spawner blocks and their settings
 - [Delete](Delete) - Safe removal notes and links
 - [Backup](Backup) - Automatic backup behavior
 

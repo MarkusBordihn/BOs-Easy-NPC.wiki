@@ -6,8 +6,7 @@ This feature allows for seamless internationalization of your dialogs and NPC in
 
 ## Translation Files 📁
 
-Translations are stored in JSON files within the `lang` folder in the mod's configuration
-directory.
+Translations are stored in JSON files within the `lang` folder in the mod's configuration directory.
 Each file corresponds to a specific language and contains the translations for dialog texts,
 buttons, and NPC names. You can easily share your translations with others by packaging these JSON
 files into resource packs.
@@ -16,7 +15,7 @@ files into resource packs.
 
 Your resource pack should follow this structure:
 
-```
+```text
 resourcepack/
 |── pack.mcmeta
 |── pack.png
@@ -81,10 +80,11 @@ You can also apply translation keys in the button editor to translate button tex
 
 ## Translation Example 🌐
 
-Imagine you have a translator NPC that helps players understand different languages.
-This NPC’s name and dialog texts can be translated into multiple languages, like English and German.
-To see this in action, spawn a `Humanoid` NPC and import the preset `default_translator`. This NPC
-will use the translations from the example resource pack.
+Imagine you have a translator NPC that helps players understand different languages. This NPC’s name
+and dialog texts can be translated into multiple languages, like English and German. To see this in
+action, import the default preset `humanoid/translator` through the preset browser or with
+`/easy_npc preset import_new default <preset>` (use tab completion to pick it). This NPC uses the
+translations from the example resource pack.
 
 ## Translation Files from Other Mods 📦
 

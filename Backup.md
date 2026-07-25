@@ -1,7 +1,7 @@
 # Backup 💾
 
-Easy NPC keeps automatic backup files for active NPCs as a small safety net.
-This is helpful for quick recovery, but it should not replace normal world backups.
+Easy NPC keeps automatic backup files for active NPCs as a small safety net. This is helpful for
+quick recovery, but it should not replace normal world backups.
 
 ## What Gets Backed Up 📦
 

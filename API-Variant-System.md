@@ -184,10 +184,42 @@ In practice this means:
 - your entity resolves that string back to an enum
 - renderers can then use either full skin lookup or variant-only texture lookup
 
+## Variant Properties
+
+A variant can carry extra rendering properties as **typed fields** instead of relying on its name.
+Implement the matching marker interface on the variant enum:
+
+```java
+public enum GuardVariant implements VariantTexture, CrossedArmsVariant {
+  PATROL(false),
+  IDLE(true);
+
+  private final boolean crossedArms;
+
+  GuardVariant(boolean crossedArms) {
+    this.crossedArms = crossedArms;
+  }
+
+  @Override
+  public boolean hasCrossedArms() {
+    return this.crossedArms;
+  }
+}
+```
+
+Available interfaces in `de.markusbordihn.easynpc.api.skin`:
+
+- `CrossedArmsVariant` with `hasCrossedArms()` — the model renders combined, crossed arms
+- `SaddleableVariant` with `isSaddled()` — the model renders a saddle
+
+`VariantDataCapable` reads these through `hasVariantTypeCrossedArms()` and
+`hasVariantTypeSaddled()`, so you never parse variant names yourself.
+
+Do not rely on a naming convention such as `_saddled` in the variant name — the current
+implementation reads the typed fields.
+
 ## Notes
 
 - The default built-in fallback variant is `HumanoidSkinVariant.STEVE`.
-- Helper methods such as `hasVariantTypeCrossedArms()` and `hasVariantTypeSaddled()` are available
-  on `VariantDataCapable`.
 - Villager-related helpers are also exposed through `getVillagerProfession(...)` and
   `getVillagerType(...)`.

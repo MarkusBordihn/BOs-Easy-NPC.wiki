@@ -13,9 +13,8 @@ Easy NPC currently exposes these debug commands:
 /easy_npc debug config <true|false>
 ```
 
-Use `debug core` for the main mod logic.
-Use `debug npc` when one specific NPC behaves differently from what the server claims.
-Use `debug config` for the Config UI module.
+Use `debug core` for the main mod logic. Use `debug npc` when one specific NPC behaves differently
+from what the server claims. Use `debug config` for the Config UI module.
 
 Enable debug only while reproducing the problem, then disable it again.
 

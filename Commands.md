@@ -29,8 +29,8 @@ These commands are available when the Config UI module is installed:
 /easy_npc reload <NPC>
 ```
 
-`debug npc` dumps the current server-side state for one NPC and is useful for troubleshooting
-name, skin, and scaling sync issues.
+`debug npc` dumps the current server-side state for one NPC and is useful for troubleshooting name,
+skin, and scaling sync issues.
 `delete` removes the NPC permanently. `despawn` removes it from the world but keeps its saved data.
 `respawn` restores a saved NPC. `reload` refreshes the selected NPC from its current data.
 

@@ -1,7 +1,7 @@
 # Setting Up a Test Modpack 🧪
 
-Using a dedicated test profile is the easiest way to verify Easy NPC changes without unrelated
-noise from a large everyday modpack.
+Using a dedicated test profile is the easiest way to verify Easy NPC changes without unrelated noise
+from a large everyday modpack.
 
 ## Prerequisites
 
@@ -10,8 +10,8 @@ noise from a large everyday modpack.
 
 ## Supported Version Families
 
-Easy NPC supports multiple Minecraft versions and loaders.
-Always pick a profile that matches the exact build you want to test.
+Easy NPC supports multiple Minecraft versions and loaders. Always pick a profile that matches the
+exact build you want to test.
 
 ## Step 1: Create a Clean Profile
 

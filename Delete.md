@@ -1,7 +1,6 @@
 # Delete NPC ❌
 
-NPC deletion is permanent.
-If you might need the NPC again later, export a preset first.
+NPC deletion is permanent. If you might need the NPC again later, export a preset first.
 
 ## UI
 
@@ -16,5 +15,4 @@ Use the `Delete` button in the main NPC screen and confirm the warning dialog.
 /easy_npc delete <NPC>
 ```
 
-For command details, see [Commands](Commands).
-For backup and recovery notes, see [Backup](Backup).
+For command details, see [Commands](Commands). For backup and recovery notes, see [Backup](Backup).

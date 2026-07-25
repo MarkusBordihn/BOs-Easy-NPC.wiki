@@ -41,26 +41,42 @@ Default command level limits:
 Security rules are not limited to command actions. The server can also allow or block whole NPC
 features.
 
-Current feature groups in the code:
+Every feature is guarded by a **minimum role**. There are four roles, from lowest to highest:
 
-- `DIALOG`
-- `TRADING`
-- `COMMAND_ACTION`
-- `SCOREBOARD_ACTION`
-- `INTERACT_BLOCK_ACTION`
-- `OPEN_TRADING_ACTION`
-- `OBJECTIVE`
-- `FACTION_MANAGEMENT`
-- `MOVEMENT`
-- `POSITION`
-- `COMBAT_ATTRIBUTE`
-- `BASE_ATTRIBUTE`
-- `SPAWN_NPC`
+| Role              | Who                                                            |
+|-------------------|----------------------------------------------------------------|
+| `NORMAL_PLAYER`   | Any player                                                     |
+| `CREATIVE_PLAYER` | A player in creative mode                                      |
+| `ADMIN`           | A player with operator permissions                             |
+| `SERVER_TRUSTED`  | Console, command blocks, and server-side code without a player |
 
-Default feature roles:
+A feature is available to its configured role and everything above it.
 
-- `DIALOG`: `NORMAL_PLAYER`
-- all other listed features: `CREATIVE_PLAYER`
+Current features and their default role:
+
+| Feature                 | Covers                                 | Default           |
+|-------------------------|----------------------------------------|-------------------|
+| `DIALOG`                | Dialogs                                | `NORMAL_PLAYER`   |
+| `TRADING`               | Trading setup                          | `CREATIVE_PLAYER` |
+| `COMMAND_ACTION`        | Command actions                        | `CREATIVE_PLAYER` |
+| `SCOREBOARD_ACTION`     | Scoreboard actions                     | `CREATIVE_PLAYER` |
+| `INTERACT_BLOCK_ACTION` | Block interaction actions              | `CREATIVE_PLAYER` |
+| `OPEN_TRADING_ACTION`   | Trading actions                        | `CREATIVE_PLAYER` |
+| `OBJECTIVE`             | Objectives                             | `CREATIVE_PLAYER` |
+| `FACTION_MANAGEMENT`    | Creating and editing factions          | `CREATIVE_PLAYER` |
+| `MOVEMENT`              | Movement settings                      | `CREATIVE_PLAYER` |
+| `POSITION`              | Position changes                       | `CREATIVE_PLAYER` |
+| `COMBAT_ATTRIBUTE`      | Combat attributes                      | `CREATIVE_PLAYER` |
+| `BASE_ATTRIBUTE`        | Base attributes                        | `CREATIVE_PLAYER` |
+| `SPAWN_NPC`             | Spawning NPCs from the preset browser  | `CREATIVE_PLAYER` |
+| `WORLD_PRESET`          | World preset import and export         | `CREATIVE_PLAYER` |
+| `CUSTOM_PRESET`         | Custom server preset import and export | `CREATIVE_PLAYER` |
+| `LOCAL_PRESET`          | Exporting presets to the own client    | `NORMAL_PLAYER`   |
+| `DEFAULT_PRESET_IMPORT` | Importing the built-in presets         | `CREATIVE_PLAYER` |
+| `URL_RESOURCE`          | Loading skins from a URL               | `CREATIVE_PLAYER` |
+
+`URL_RESOURCE` is the switch to look at when players report that they cannot add a remote skin. Set
+`feature.URL_RESOURCE=NORMAL_PLAYER` to open it for everyone, or `ADMIN` to lock it down.
 
 ## Server Setup
 
@@ -123,7 +139,15 @@ feature.POSITION=CREATIVE_PLAYER
 feature.COMBAT_ATTRIBUTE=CREATIVE_PLAYER
 feature.BASE_ATTRIBUTE=CREATIVE_PLAYER
 feature.SPAWN_NPC=CREATIVE_PLAYER
+feature.WORLD_PRESET=CREATIVE_PLAYER
+feature.CUSTOM_PRESET=CREATIVE_PLAYER
+feature.LOCAL_PRESET=NORMAL_PLAYER
+feature.DEFAULT_PRESET_IMPORT=CREATIVE_PLAYER
+feature.URL_RESOURCE=CREATIVE_PLAYER
 ```
+
+Other Easy NPC config files are documented on
+[Configuration Files](Configuration-Files).
 
 ## Permission Levels
 

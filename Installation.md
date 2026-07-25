@@ -2,8 +2,8 @@
 
 ✨ **Since Version 6.x**
 
-Easy NPC is now split into multiple modules to provide flexibility for different use cases.
-This modular approach allows servers, modpacks, and developers to install only what they need.
+Easy NPC is now split into multiple modules to provide flexibility for different use cases. This
+modular approach allows servers, modpacks, and developers to install only what they need.
 
 ## 🧩 Module Overview
 
@@ -11,8 +11,8 @@ Easy NPC consists of three separate modules:
 
 ### Easy NPC: Bundle
 
-The **Bundle** is the all-in-one package that includes both Core and Configuration UI modules.
-This is the recommended option for most players.
+The **Bundle** is the all-in-one package that includes both Core and Configuration UI modules. This
+is the recommended option for most players.
 
 - ✅ Includes **Easy NPC: Core**
 - ✅ Includes **Easy NPC: Configuration UI**
@@ -22,8 +22,8 @@ This is the recommended option for most players.
 
 ### Easy NPC: Core
 
-The **Core** module contains the foundational NPC logic and functionality.
-It's lightweight and perfect for server environments and mod development.
+The **Core** module contains the foundational NPC logic and functionality. It's lightweight and
+perfect for server environments and mod development.
 
 - ⚙️ Contains: All NPC systems, commands, presets, trading, dialogs, actions, API
 - 🚫 Does NOT contain: Configuration UI (graphical interface)
@@ -51,8 +51,10 @@ Most modern Minecraft launchers support automatic dependency resolution.
 
 1. Install **Easy NPC: Bundle** via your launcher (CurseForge, Modrinth, etc.)
 2. The launcher will automatically download and install:
-    - Easy NPC: Core
-    - Easy NPC: Configuration UI
+
+- Easy NPC: Core
+- Easy NPC: Configuration UI
+
 3. Launch the game and enjoy!
 
 **Supported launchers with automatic dependency resolution:**
@@ -98,9 +100,8 @@ Choose based on your modpack's needs:
 - **Include Core + Config UI**: More control, same functionality
 - **Include Core Only**: For adventure maps where NPCs are pre-configured
 
-When creating a modpack, ensure the required modules are in your modpack's `mods` folder.
-Players copying the modpack should copy the entire `mods` folder to ensure all dependencies are
-present.
+When creating a modpack, ensure the required modules are in your modpack's `mods` folder. Players
+copying the modpack should copy the entire `mods` folder to ensure all dependencies are present.
 
 ## 🎥 Video Tutorial
 
@@ -142,8 +143,8 @@ For command-only servers, install Core only on the server.
 
 ### What happened to the jar-in-jar bundle?
 
-The old jar-in-jar approach caused compatibility issues with separate module installations.
-Version 6.x uses proper dependencies instead, making the mod more flexible and compatible.
+The old jar-in-jar approach caused compatibility issues with separate module installations. Version
+6.x uses proper dependencies instead, making the mod more flexible and compatible.
 
 ### Which module do I need for my use case?
 

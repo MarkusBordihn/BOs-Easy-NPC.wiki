@@ -1,8 +1,7 @@
 # Dialogs 🗣️
 
-Dialogs are the main conversation system in Easy NPC.
-They can be simple text popups, yes/no choices, or larger dialog trees with multiple entries,
-conditions, and button actions.
+Dialogs are the main conversation system in Easy NPC. They can be simple text popups, yes/no
+choices, or larger dialog trees with multiple entries, conditions, and button actions.
 
 ## Placeholders 🧩
 
@@ -43,16 +42,16 @@ Common examples:
 
 ### Basic Dialog
 
-Basic dialog is the fastest setup for short text.
-It is best for greetings, one-step hints, and simple information screens.
+Basic dialog is the fastest setup for short text. It is best for greetings, one-step hints, and
+simple information screens.
 
 ![Basic Dialog Setup screen](images/dialog/basic_dialog_setup.png)
 ![Basic Dialog](images/dialog/basic_dialog.png)
 
 ### Yes/No Dialog
 
-Yes/No dialog adds two buttons with separate actions.
-It works well for confirmations, quests, shop prompts, or simple branching.
+Yes/No dialog adds two buttons with separate actions. It works well for confirmations, quests, shop
+prompts, or simple branching.
 
 ![Yes/No Dialog Setup screen](images/dialog/yes_no_dialog_setup.png)
 ![Yes/No Dialog](images/dialog/yes_no_dialog.png)
@@ -93,8 +92,8 @@ Only one entry should normally act as the main automatic start point.
 
 ## Button Editor 🔘
 
-Dialog buttons can trigger multiple actions in order.
-This is where dialogs connect to commands, trading, and follow-up dialogs.
+Dialog buttons can trigger multiple actions in order. This is where dialogs connect to commands,
+trading, and follow-up dialogs.
 
 ![Advanced Dialog Button Editor](images/dialog/advanced_dialog_button_editor.png)
 ![Advanced Dialog Button Editor Setup](images/dialog/advanced_dialog_button_editor_actions.png)
@@ -109,21 +108,28 @@ If no actions are defined, the button closes the dialog.
 ### Button Conditions 🔒
 
 Each dialog button can have its own conditions, set via the **Conditions** button in the button
-editor.
-The same condition types as for [actions](Actions#conditions-) are available (item, scoreboard,
-advancement,
-experience, health, tag, team, game mode, ...), combined with AND logic.
+editor. The same condition types as for [actions](Actions#conditions-) are available (item,
+scoreboard, advancement, experience, health, tag, team, game mode, ...), combined with AND logic.
 
 When a button's conditions are not met, the button is **disabled** and shown with a small lock icon;
-hovering it explains that the requirements are not yet met.
-The lock updates live for conditions the client can check itself (held/inventory items, XP level,
-health), so a "buy" button unlocks the moment the player has enough and re-locks after spending.
-The server always re-validates the conditions when the button is pressed, so a locked button can
-never be triggered.
+hovering it explains that the requirements are not yet met. The lock updates live for conditions the
+client can check itself (held/inventory items, XP level, health), so a "buy" button unlocks the
+moment the player has enough and re-locks after spending. The server always re-validates the
+conditions when the button is pressed, so a locked button can never be triggered.
 
-Execution limits are tracked on the server, so a button that has reached its limit
-(e.g. "max 3 per day") is also shown as locked: the reached state is synced when the dialog opens,
-and the button relocks on the next interaction after the final allowed click.
+Servers that prefer to hide unavailable buttons instead of locking them can switch this globally in
+`config/easy_npc/dialog_options.cfg`:
+
+```properties
+buttonConditionMode=HIDE
+```
+
+`LOCK` (default) shows the button greyed out with a lock, `HIDE` removes it from the dialog
+entirely. See [Configuration Files](Configuration-Files) for the other dialog options.
+
+Execution limits are tracked on the server, so a button that has reached its limit (e.g. "max 3 per
+day") is also shown as locked: the reached state is synced when the dialog opens, and the button
+relocks on the next interaction after the final allowed click.
 
 This makes shop-style buttons straightforward, for example:
 
@@ -150,8 +156,8 @@ You can also mark an entry as default in the editor.
 Dialogs can be filtered and ordered with:
 
 - conditions (all types listed under [Actions › Conditions](Actions#conditions-), including item
-  conditions with a
-  quantity, scoreboard, advancement, experience level, player health, tag, team and game mode)
+  conditions with a quantity, scoreboard, advancement, experience level, player health, tag, team
+  and game mode)
 - priority values
 
 A dialog is only shown when **all** of its conditions match. This is useful when the same NPC should
@@ -177,10 +183,9 @@ Current default priority groups in the code are:
 - `Fallback (0)`
 - `Manual Only (-1)`
 
-Labels such as `default`, `start`, or `welcome` are treated as high-priority defaults by the
-current code.
-Labels such as `main`, `help`, or `question` default to normal priority.
-Labels such as `bye`, `idle`, or `thanks` default to low priority.
+Labels such as `default`, `start`, or `welcome` are treated as high-priority defaults by the current
+code. Labels such as `main`, `help`, or `question` default to normal priority. Labels such as `bye`,
+`idle`, or `thanks` default to low priority.
 
 Dialogs with priority `Manual Only` are never selected automatically and must be opened through an
 action or command.
@@ -207,8 +212,8 @@ Set a dialog priority:
 
 ## Dialog Textures and Resource Packs 🖼️
 
-The dialog screen uses normal texture assets and can be changed with a standard resource pack.
-The current background textures are:
+The dialog screen uses normal texture assets and can be changed with a standard resource pack. The
+current background textures are:
 
 - `assets/easy_npc/textures/gui/dialog/scene_small.png`
 - `assets/easy_npc/textures/gui/dialog/scene_medium.png`
@@ -220,8 +225,7 @@ The dialog navigation and close buttons also use normal textures:
 - `assets/easy_npc/textures/gui/close_button.png`
 
 To change the look, place files with the same paths inside your resource pack and let them override
-the originals.
-You do not need to modify the mod jar.
+the originals. You do not need to modify the mod jar.
 
 ![Dialog texture resource pack example](images/dialog/dialog_texture_resource_pack.png)
 
@@ -230,10 +234,60 @@ Config UI backgrounds can be overridden in the same way with:
 - `assets/easy_npc_config_ui/textures/gui/config_screen/background.png`
 - `assets/easy_npc_config_ui/textures/gui/config_screen/background_small.png`
 
+## Dialog Options ⚙️
+
+Each dialog has its own **Dialog Options** editor that controls how the dialog screen looks and
+behaves:
+
+- **Allow ESC Close** — the player may close this dialog with the ESC key
+- **Show Close Button** — the close button is shown
+- **Display Avatar** — the NPC is rendered next to the dialog text
+- **Hide unavailable buttons** — buttons whose conditions are not met are removed instead of locked
+- **Avatar Scale**, **Avatar Top**, **Avatar Left** — size and position of the rendered NPC
+
+The avatar sliders are the fix for a common problem: on large or oddly shaped models the avatar can
+be cut off or off-center. Adjust scale and offset instead of changing the model.
+
+Turning off ESC close **and** the close button forces the player to answer with a dialog button.
+That is useful for a mandatory intro — but make sure at least one button closes the dialog,
+otherwise the player is stuck.
+
+### Server-Wide Defaults
+
+Options a dialog does not override fall back to the server defaults in
+`config/easy_npc/dialog_options.cfg`:
+
+| Setting               | Default | Effect                                             |
+|-----------------------|---------|----------------------------------------------------|
+| `allowEscClose`       | `true`  | Players may close a dialog with the ESC key        |
+| `showCloseButton`     | `true`  | The close button is shown in the dialog            |
+| `displayAvatar`       | `true`  | The NPC avatar is rendered next to the dialog text |
+| `buttonConditionMode` | `LOCK`  | `LOCK` or `HIDE` for unavailable buttons           |
+
+### Typewriter Effect
+
+Dialog text is revealed character by character. This is a client setting, so every player can change
+it for themselves in `config/easy_npc/dialog_client.cfg`:
+
+| Setting                    | Default | Effect                                    |
+|----------------------------|---------|-------------------------------------------|
+| `typewriterEnabled`        | `true`  | Reveal dialog text character by character |
+| `typewriterCharsPerSecond` | `40`    | Speed of the typewriter effect            |
+
+Set `typewriterEnabled=false` to make the full text appear immediately. The full list of config
+files is on [Configuration Files](Configuration-Files).
+
 ## Example Presets 🎁
 
-- `easy_npc:give_dirt_or_stone_to_player`
-- `easy_npc:professor_quiz`
+Import these from the default presets to see a working setup instead of building one from scratch:
+
+- `give_stone_or_dirt_to_a_player` (Humanoid Slim) - yes/no dialog with item rewards
+- `professor_quiz` (Humanoid) - branching quiz with several dialog entries
+- `dialog_colors_and_styles` (Humanoid) - all text color and formatting tags
+- `dialog_execution_limits` (Illusioner) - buttons limited to a number of uses per day
+- `scoreboard_example` (Illusioner) - scoreboard conditions and `@score()` in dialog text
+
+See [Default Presets](Default-Presets) for the complete list.
 
 ![Yes/No Dialog Preset](images/dialog/yes_no_dialog_preset.png)
 ![Advanced Dialog Preset](images/dialog/advanced_dialog_preset.png)

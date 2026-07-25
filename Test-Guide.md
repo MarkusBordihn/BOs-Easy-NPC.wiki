@@ -1,7 +1,7 @@
 # Easy NPC Test Guide 🧪
 
-This guide helps you test the main Easy NPC features in a structured way.
-It is written for testers, pack authors, and developers who want a reliable checklist.
+This guide helps you test the main Easy NPC features in a structured way. It is written for testers,
+pack authors, and developers who want a reliable checklist.
 
 ## Step 1: Spawn a Test NPC
 

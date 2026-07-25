@@ -1,7 +1,7 @@
 # Preset 🗂️
 
-Presets let you save, share, import, and export NPC data. The current code supports both binary
-NBT presets and text-based SNBT presets.
+Presets let you save, share, import, and export NPC data. The current code supports both binary NBT
+presets and text-based SNBT presets.
 
 ## Format 🧾
 
@@ -11,6 +11,27 @@ Supported file formats:
 - `.npc.snbt`
 
 Preset files can also contain compatible third-party entity data that belongs to the NPC.
+
+## Preset Metadata 🏷️
+
+A preset can carry metadata that the preset browser shows instead of a bare file name:
+
+```snbt
+PresetMetadata:{
+  name:"Welcome Coin Trader",
+  category:"Villager",
+  author:"Kaworru",
+  version:"1.0.0",
+  description:"A daily welcome trader who gives one custom named NPC coin per player per day.",
+  entityTypeId:"easy_npc:villager",
+  variantType:"PLAINS_LIBRARIAN"
+}
+```
+
+`created` and `modified` are timestamps and are written automatically. Adding metadata is
+recommended for any preset library shipped in a modpack or data pack.
+
+The built-in presets all carry metadata — see [Default Presets](Default-Presets).
 
 ## Import Sources 📥
 
