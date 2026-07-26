@@ -76,9 +76,16 @@ The Easy NPC Spawner supports presets, making it convenient to spawn NPCs with p
 1. Create your NPC and configure it as desired
 2. Right-click the NPC with an empty NPC Preset item to store its settings (see [Items](Items))
 3. Place your chosen spawner type (Default/Boss/Group/Single/World)
-4. Right-click the spawner to open the interface
-5. Insert your preset into the **Preset Slot**
-6. The spawner will automatically use the predefined parameters for that spawner type
+4. Right-click the spawner with the filled NPC Preset item to insert the preset
+5. The spawner will automatically use the predefined parameters for that spawner type
+
+The spawner has no screen of its own, the preset item is the only way to fill it. To get the preset
+back out, right-click the spawner with an **empty** NPC Preset item; this hands you a filled preset
+item with the stored NPC. Editing a stored NPC therefore means taking the preset out, applying it to
+an NPC, configuring that NPC, storing it again and putting it back into the spawner.
+
+Inserting a preset into a **vanilla** monster spawner works as well and only replaces the spawned
+entity. Delay, spawn count and range of that spawner stay untouched.
 
 ### Customizing Spawner Parameters
 

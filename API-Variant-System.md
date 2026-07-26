@@ -29,7 +29,7 @@ public enum PigCompanionVariant implements VariantTexture {
 
   PigCompanionVariant(String name) {
     this.textureLocation =
-        new ResourceLocation("yourmod", "textures/entity/pig_companion/" + name + ".png");
+      new ResourceLocation("yourmod", "textures/entity/pig_companion/" + name + ".png");
   }
 
   @Override
@@ -164,9 +164,15 @@ Useful helpers on `CustomModelConfig`:
 
 ```java
 config.hasCustomModel()
-config.shouldUseEntityTexture()
-config.shouldUseVariantTexture()
-config.shouldHideOriginal()
+config.
+
+shouldUseEntityTexture()
+config.
+
+shouldUseVariantTexture()
+config.
+
+shouldHideOriginal()
 ```
 
 ## Sync Behavior

@@ -73,8 +73,9 @@ Example:
 
 ```java
 public class MyModModelLayers {
+
   public static final ModelLayerLocation ARMORED_PIG =
-      new ModelLayerLocation(new ResourceLocation("yourmod", "armored_pig"), "main");
+    new ModelLayerLocation(new ResourceLocation("yourmod", "armored_pig"), "main");
 }
 ```
 
