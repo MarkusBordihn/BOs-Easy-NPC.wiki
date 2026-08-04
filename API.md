@@ -13,6 +13,9 @@ stable; if a source file and this page disagree, the source code is the current 
 |-----------------------------------------|----------------------------------------------------------|
 | Create your own NPC entity type         | `api.npc` raw classes, see below                         |
 | Query, spawn, or despawn NPCs from code | `api.handler.EasyNPCEntityHandler`                       |
+| Let an NPC talk or act from code        | `api.action.EasyNPCActionHandler`                        |
+| Register your own action or condition   | `api.action.ActionRegistry`, `api.condition`             |
+| React to dialogs, actions, and states   | `api.event.EasyNPCEventRegistry`                         |
 | Set poses programmatically              | `api.pose.ModelPoseAPI`                                  |
 | Give an entity variant-based textures   | `api.skin`, see [API-Variant-System](API-Variant-System) |
 | Add or replace model geometry           | `api.model`, see [API-Custom-Models](API-Custom-Models)  |
@@ -56,6 +59,75 @@ EasyNPCEntityHandler.despawn(uuid, serverLevel, NPCRemovalReason.DESPAWNED);
 ```
 
 Lookups are also available by entity type and by custom identifier.
+
+## Letting an NPC Act
+
+`EasyNPCActionHandler` uses the same executors as preset actions, including sender name validation,
+dialog conditions, and trading checks:
+
+```java
+EasyNPCActionHandler.say(easyNPC, "Good to see you again!");
+EasyNPCActionHandler.say(easyNPC, List.of("Hello!", "Welcome back!"));
+EasyNPCActionHandler.sayTo(easyNPC, serverPlayer, "This one is only for you.");
+EasyNPCActionHandler.showSpeechBubble(easyNPC, "text.my_mod.npc.greeting");
+EasyNPCActionHandler.showSpeechBubble(easyNPC, List.of("Look up!", "Over here!"));
+
+EasyNPCActionHandler.setState(easyNPC, questStateId, StateEntry.of(3), serverPlayer);
+EasyNPCActionHandler.openDialog(easyNPC, serverPlayer, "quest_start");
+EasyNPCActionHandler.trigger(easyNPC, ActionEventType.ON_INTERACTION, ActionContext.of(serverPlayer));
+```
+
+A text matching the translation key format is translated on the client; all other text is sent as
+written. The talk and speech bubble methods accept one text or a list of up to six texts and select
+one entry per call. Invalid input is logged and returns `false`. Client-side NPC instances are
+ignored.
+
+Command actions have no convenience method because their permission level is stored on the action
+entry. Pass an `ActionDataEntry` to `EasyNPCActionHandler.execute(...)` for these actions.
+
+## Event Audiences
+
+An event that applies to several players provides an `ActionContext`:
+
+```java
+public record ActionContext(
+    ActionEventType eventType,
+    ServerPlayer initiator,
+    List<ServerPlayer> audience,
+    ResourceLocation sourceId) {}
+```
+
+`initiator` is the single player macros like `@initiator` resolve against; `audience` lists every
+player the event applies to, so an integration can filter it. For a time based, environment, or
+spawn event the audience is every player within 16 blocks, and the owner of the NPC is preferred as
+the initiator. For `ON_STATE_CHANGE` the `sourceId` names the state that changed.
+
+Listeners keep their old signature and can override the context variant instead:
+
+```java
+EasyNPCEventRegistry.registerActionEventListener(
+    (easyNPC, actionDataEntry, actionContext) -> {
+      for (ServerPlayer serverPlayer : actionContext.audience()) {
+        MyMod.noticed(easyNPC, serverPlayer);
+      }
+    });
+```
+
+## Custom Actions and Conditions
+
+```java
+ActionRegistry.register(
+    new ResourceLocation("my_mod", "teleport"),
+    (actionDataEntry, easyNPC, serverPlayer, arguments) -> MyMod.teleport(easyNPC, arguments));
+
+ConditionRegistry.register(
+    new ResourceLocation("my_mod", "has_quest"),
+    (conditionDataEntry, serverPlayer, npcContext) -> MyQuests.isActive(serverPlayer));
+```
+
+A preset then calls the action as `my_mod:teleport home 3`. An event without a triggering player,
+such as `On Spawn` or `On State Change`, passes `null` as the server player. A condition that needs
+a player must return `false`.
 
 ## Poses
 
