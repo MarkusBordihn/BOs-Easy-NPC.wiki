@@ -164,6 +164,32 @@ These interfaces live in `de.markusbordihn.easynpc.entity.easynpc.data`. They ar
 build on, but they are not part of the `api` package - not every internal class is meant to be an
 extension point.
 
+## Saving Changed Data
+
+The `SavedNPCEntityEntry` results of `EasyNPCEntityHandler.getAll()` and its siblings come from a
+copy Easy NPC keeps of every NPC, which is what makes despawned NPCs findable at all.
+
+That copy is refreshed from a dirty flag, not on every unload. The flag is set automatically when
+you go through the normal setters, which covers everything the API and the data interfaces offer:
+
+```java
+npc.setSynchedEntityData(index, value);              // persistent entries only
+npc.setServerEntityData(accessor, value);
+```
+
+If you change NPC state some other way - writing fields directly, patching the entity NBT, or
+restoring data from your own storage - tell Easy NPC about it, otherwise the registry copy stays on
+the last known state while the NPC is unloaded:
+
+```java
+npc.getEasyNPCStatusData().markNPCDataUpdated();     // include it in the next save
+```
+
+`NPCEntityManager.saveNPC(npc)` writes the entry out right away, but like the data interfaces above
+it is not part of the `api` package.
+
+The live entity itself is never affected by this - it is saved with its chunk like any other entity.
+
 ## Related Pages
 
 - [API-Variant-System](API-Variant-System) - variant enums, textures, and sync
