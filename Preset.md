@@ -79,6 +79,35 @@ UUID. If that is not possible, it spawns a new NPC with the imported data.
 
 ![Default Import](images/preset/preset_import_default.png)
 
+## Batch Import 🔁
+
+Both import commands accept a pattern instead of a single preset:
+
+```mcfunction
+/easy_npc preset import <type> matching <pattern> [confirm]
+/easy_npc preset import_new <type> matching <pattern> [position] [confirm]
+```
+
+The pattern is matched against the preset name without its file extension. `*` stands for any number
+of characters and is the only wildcard; at least three fixed characters have to come before it, so
+`test_case_*` works while `*` and `a*` are rejected. A pattern containing `/` is matched against the
+full preset path instead of the name.
+
+Four guards run before the first NPC is created:
+
+- `npcPresetBatchLimit` (default 10) aborts the command if the pattern matches more presets, instead
+  of silently importing only part of them.
+- Without the trailing `confirm` the command only reports what it would do as soon as an existing
+  NPC would be overwritten or more presets match than `npcPresetBatchConfirmThreshold` (default 5).
+- `npcPresetBatchCooldown` (default 30 seconds) limits how often a player may start a batch import.
+- The regular spawn rate limit applies as well and may grant only part of a batch.
+
+`import matching` restores every match under its stored ID at its stored position and can therefore
+overwrite existing NPCs. `import_new matching` always creates copies with fresh IDs and spreads them
+around the given position. Commands run from the console or a command block skip the cooldown and
+the
+rate limit.
+
 ## Local Import 📁
 
 Local import is available through the Config UI. These presets are read from the local client config
@@ -137,15 +166,38 @@ The preset browser uses the same security rules to show a preview before import:
 
 ## Export Sanitizing 📦
 
-Preset export removes server-specific live data before saving. This includes:
+Preset export removes runtime state before saving, so an exported preset describes the NPC itself
+and
+not the moment it was exported. This includes:
 
-- entity UUID
-- owner data
-- live position
-- live rotation
-- stored action authority
+- momentary physics state such as motion, fall distance, air, fire and ground contact
+- momentary damage state such as health absorption, hurt timers and death time
+- the last update, last save and spawn action timestamps
+- the stored action authority
 
-This keeps exported presets portable and avoids leaking world-specific ownership information.
+The entity UUID, the position and the rotation are **kept**. They are what allows an export to be
+imported back as the same NPC later on.
+
+## Identity on Import 🆔
+
+Whether an import restores the original NPC or creates a copy depends on the way you import it.
+
+The stored identity is kept by:
+
+- `/easy_npc preset import` and `import matching`
+- the preset browser button "Restore"
+
+A new identity is assigned by:
+
+- `/easy_npc preset import_new` and `import_new matching`
+- `/easy_npc preset import_with_owner`
+- the preset browser button "Spawn New"
+- the preset item
+- the spawner block
+
+Restoring requires the `feature.POSITION` permission, because it places the NPC at its stored
+position. Without that permission the browser refuses the action instead of spawning a copy
+somewhere else.
 
 ## Storage Paths 📁
 
