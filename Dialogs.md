@@ -5,7 +5,7 @@ choices, or larger dialog trees with multiple entries, conditions, and button ac
 
 ## Placeholders 🧩
 
-These placeholders work in dialog text:
+These placeholders work in dialog text and in button names:
 
 | Placeholder  | Description |
 |--------------|-------------|
@@ -16,9 +16,15 @@ Example:
 
 `Hello @initiator, my name is @npc.`
 
+A button named `Nice to meet you, @initiator!` shows the player name as well. Buttons grow to the
+wider layout automatically when the resolved name needs the space.
+
+Button names also support the color and formatting tags below. The button preview in the dialog
+editor shows the colors, while placeholders stay visible as `@initiator` until the dialog is opened.
+
 ## Scoreboard Macro 🔢
 
-Dialog text also supports the `@score()` macro:
+Dialog text and button names also support the `@score()` macro:
 
 | Macro                     | Description                         | Example                         |
 |---------------------------|-------------------------------------|---------------------------------|
