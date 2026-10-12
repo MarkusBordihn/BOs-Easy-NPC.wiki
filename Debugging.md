@@ -9,14 +9,19 @@ Easy NPC currently exposes these debug commands:
 
 ```mcfunction
 /easy_npc debug core <true|false>
+/easy_npc debug core loglevel <OFF|ERROR|WARN|INFO|DEBUG|TRACE>
 /easy_npc debug npc <NPC>
 /easy_npc debug config <true|false>
+/easy_npc debug config loglevel <OFF|ERROR|WARN|INFO|DEBUG|TRACE>
 ```
 
 Use `debug core` for the main mod logic. Use `debug npc` when one specific NPC behaves differently
 from what the server claims. Use `debug config` for the Config UI module.
 
 Enable debug only while reproducing the problem, then disable it again.
+
+`loglevel` sets any log level directly, for example `TRACE` for more detail or `WARN` for a quieter
+server log. The level is not saved and resets on the next restart.
 
 ## NPC State Debugging 🔎
 

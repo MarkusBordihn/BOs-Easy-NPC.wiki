@@ -13,6 +13,7 @@ These commands are available when the Config UI module is installed:
 ```mcfunction
 /easy_npc configure <NPC>
 /easy_npc debug config <true|false>
+/easy_npc debug config loglevel <OFF|ERROR|WARN|INFO|DEBUG|TRACE>
 /easy_npc preset_browser
 ```
 
@@ -22,6 +23,7 @@ These commands are available when the Config UI module is installed:
 
 ```mcfunction
 /easy_npc debug core <true|false>
+/easy_npc debug core loglevel <OFF|ERROR|WARN|INFO|DEBUG|TRACE>
 /easy_npc debug npc <NPC>
 /easy_npc delete <NPC>
 /easy_npc despawn <NPC>
@@ -31,6 +33,9 @@ These commands are available when the Config UI module is installed:
 
 `debug npc` dumps the current server-side state for one NPC and is useful for troubleshooting name,
 skin, and scaling sync issues.
+`debug core loglevel` and `debug config loglevel` set how much Easy NPC writes to the log, for
+example
+`WARN` to keep the server log quiet. The level resets to the default on the next restart.
 `delete` removes the NPC permanently. `despawn` removes it from the world but keeps its saved data.
 `respawn` restores a saved NPC. `reload` refreshes the selected NPC from its current data.
 

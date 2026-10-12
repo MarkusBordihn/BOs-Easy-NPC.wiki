@@ -12,7 +12,7 @@ From floating and door opening to using a Nether portal, the possibilities are d
 
 - **Float:** Floats in water instead of sinking
 - **Underwater Breathing:** Does not drown under water
-- **Can be leashed:** Can be leashed with a lead
+- **Leashable:** Can be leashed with a lead
 - **Open door:** Opens closed (wooden) doors that are on its path and walks through them. The door
   stays open unless `Close door` is also enabled.
 - **Close door:** Closes wooden doors the NPC walks through or passes by once it has moved away —
@@ -25,6 +25,8 @@ From floating and door opening to using a Nether portal, the possibilities are d
 - **Use Nether Portal:** Can travel through Nether portals
 - **Silent:** Will not make any sounds
 - **Health Regeneration:** Slowly regenerates health
+- **Sit on Shoulder:** Flies or walks to its owner and sits on a free shoulder like a parrot. See
+  [Sitting on the shoulder](#sitting-on-the-shoulder-) below.
 
 Whether the NPC can be **damaged** is not set here — that is handled by the `Invulnerable` and
 `Attackable by ...` switches on the **Combat** tab.
@@ -56,6 +58,22 @@ Notes:
   that a player left open.
 - The classic **butler** setup is **Open door + Close door**: the NPC opens a closed door on its
   path, walks through, and the door closes again once it has passed.
+
+### Sitting on the shoulder 🦜
+
+With **Sit on Shoulder** enabled, the NPC sits down on a free shoulder of its owner, the same way a
+tamed parrot does.
+
+- The NPC needs an owner and must be able to move. It must be at most 0.8 blocks wide and 1.0 block
+  tall, so small models such as the allay or cat work, a humanoid does not.
+- The owner must stand on the ground and must not fly, swim, sleep or ride.
+- A freshly spawned or dropped NPC waits about five seconds before it sits down again.
+- Like a parrot, the NPC drops off when the owner takes damage, falls, enters water, starts flying
+  or goes to sleep. It stays on the shoulder across logout, respawn and dimension changes.
+- On the shoulder the NPC is not a real entity: its AI is paused, so it neither talks, attacks nor
+  assists its owner, and it cannot be configured until it drops off.
+- Easy Model NPCs are drawn by Easy Model Entities, which uses the model's `shoulder` animation if
+  it has one. All other NPCs keep their configured pose on the shoulder.
 
 ## Combat ⚔️
 
@@ -123,7 +141,7 @@ Display attributes:
 - **Visible at Night:** Is visible at night
 - **Visible at Day:** Is visible at day
 - **Visible to Owner:** Is visible to the owner of the NPC
-- **Allow interaction while invisible:** The NPC can still be right-clicked and talked to while
+- **Interact while invisible:** The NPC can still be right-clicked and talked to while
   invisible. Useful for hidden dialog triggers and invisible quest givers.
 
 ### How the Visibility Checks Combine 🔍

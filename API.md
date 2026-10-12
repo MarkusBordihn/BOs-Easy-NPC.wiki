@@ -13,6 +13,9 @@ stable; if a source file and this page disagree, the source code is the current 
 |-----------------------------------------|----------------------------------------------------------|
 | Create your own NPC entity type         | `api.npc` raw classes, see below                         |
 | Query, spawn, or despawn NPCs from code | `api.handler.EasyNPCEntityHandler`                       |
+| Add, remove, or list NPC objectives     | `api.handler.EasyNPCObjectiveHandler`                    |
+| Create a preset item from an NPC        | `api.handler.EasyNPCPresetHandler`                       |
+| Seat an NPC on a player's shoulder      | `api.handler.EasyNPCShoulderHandler`                     |
 | Let an NPC talk or act from code        | `api.action.EasyNPCActionHandler`                        |
 | Register your own action or condition   | `api.action.ActionRegistry`, `api.condition`             |
 | React to dialogs, actions, and states   | `api.event.EasyNPCEventRegistry`                         |
@@ -59,6 +62,58 @@ EasyNPCEntityHandler.despawn(uuid, serverLevel, NPCRemovalReason.DESPAWNED);
 ```
 
 Lookups are also available by entity type and by custom identifier.
+
+Remove a loaded NPC with `EasyNPCEntityHandler.despawn(easyNPC, reason)` instead of `discard()`. It
+saves the NPC first; a plain `discard()` loses its latest changes.
+
+`EasyNPCPauseHandler` pauses and resumes single NPCs or all of them. `isPaused` also works on the
+client for a single NPC; the global pause is only known on the server.
+
+## Objectives
+
+`EasyNPCObjectiveHandler` adds, removes, and lists the objectives of a loaded NPC on the server:
+
+```java
+EasyNPCObjectiveHandler.addObjective(easyNPC, ObjectiveType.FOLLOW_OWNER);
+EasyNPCObjectiveHandler.addObjective(easyNPC, new ObjectiveDataEntry(ObjectiveType.OWNER_HURT_TARGET));
+EasyNPCObjectiveHandler.hasObjective(easyNPC, ObjectiveType.FOLLOW_OWNER);
+EasyNPCObjectiveHandler.removeObjective(easyNPC, ObjectiveType.FOLLOW_OWNER);
+Set<ObjectiveDataEntry> objectives = EasyNPCObjectiveHandler.getObjectives(easyNPC);
+```
+
+`addObjective` returns `true` once the objective is stored, even if its goal is only created later,
+for example when the owner is not online yet. Removing an objective that does not exist returns
+`false`. All methods return `false` or an empty set for client-side NPC instances.
+
+Built-in objective types always use their default priority; a priority passed for them is ignored.
+Only `CUSTOM` objectives keep their own priority. `OWNER_HURT_TARGET` ("Assist Owner",
+`assist_owner` in commands) attacks whatever the owner attacks. Like `OWNER_HURT_BY_TARGET`, it
+skips team members, pets and NPCs of the same owner, and players the owner may not hurt.
+
+`EasyNPCPresetHandler.createPresetItem(easyNPC)` returns the same preset item the empty preset item
+creates, or `ItemStack.EMPTY` on the client. Like the item, it leaves out the inventory contents.
+
+## Shoulder
+
+`EasyNPCShoulderHandler` seats a loaded NPC on a player's shoulder and drops it off again on the
+server:
+
+```java
+EasyNPCShoulderHandler.sitOnShoulder(easyNPC, player);
+EasyNPCShoulderHandler.dismount(player);
+EasyNPCShoulderHandler.dismount(player, ShoulderSide.LEFT);
+Optional<UUID> seatedNPC = EasyNPCShoulderHandler.getShoulderNPCUUID(player, ShoulderSide.RIGHT);
+boolean seated = EasyNPCShoulderHandler.isOnShoulder(npcUUID);
+```
+
+The NPC is stored in the player data like a parrot, so `getShoulderNPCData` returns its saved data
+instead of an entity. `sitOnShoulder` returns `false` when both shoulders are taken or vanilla
+refuses the seat, for example while the player is in the air or in water. Unlike the "Sit on
+Shoulder" ability, it does not check owner or size. `dismount` only drops Easy NPC entities and
+leaves a parrot on the other shoulder in place.
+
+A seated NPC is marked with the removal reason `ON_SHOULDER`. `EasyNPCEntityHandler.spawn` refuses
+it, so the NPC cannot exist twice.
 
 ## Letting an NPC Act
 
@@ -112,6 +167,47 @@ EasyNPCEventRegistry.registerActionEventListener(
       }
     });
 ```
+
+## NPC Events
+
+Owner and objective changes have their own listeners:
+
+```java
+EasyNPCEventRegistry.registerOwnerEventListener(
+    (easyNPC, previousOwnerUUID, ownerUUID) -> MyMod.ownerChanged(easyNPC, ownerUUID));
+
+EasyNPCEventRegistry.registerObjectiveEventListener(
+    new ObjectiveEventListener() {
+      @Override
+      public void onObjectiveAdded(EasyNPC<?> easyNPC, ObjectiveDataEntry objectiveDataEntry) {}
+
+      @Override
+      public void onObjectiveRemoved(EasyNPC<?> easyNPC, ObjectiveDataEntry objectiveDataEntry) {}
+    });
+```
+
+Both fire only on the server and only for real changes. Loading an NPC from disk fires no owner
+event. An owner set before the first spawn of an NPC fires one owner event with a `null` previous
+owner when the NPC spawns, right after the spawn event. Objective events
+fire for every objective added or removed at runtime, including the standard objectives of a newly
+spawned NPC and objectives that follow attribute changes. Replacing the whole objective data, for
+example by a preset import, fires none.
+
+Shoulder listeners learn when an NPC sits down and when it is back in the world:
+
+```java
+EasyNPCEventRegistry.registerShoulderEventListener(
+    new ShoulderEventListener() {
+      @Override
+      public void onShoulderMounted(EasyNPC<?> easyNPC, Player player, ShoulderSide side) {}
+
+      @Override
+      public void onShoulderDismounted(EasyNPC<?> easyNPC) {}
+    });
+```
+
+`onShoulderDismounted` fires when the NPC joins the level again, no matter whether damage, a fall,
+sleep or `dismount` dropped it off.
 
 ## Custom Actions and Conditions
 

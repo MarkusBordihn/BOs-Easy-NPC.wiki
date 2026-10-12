@@ -25,6 +25,9 @@ All values are in ticks (20 ticks = 1 second) or blocks.
 
 Balanced settings for general use - villages, populated areas, ambient NPC groups.
 
+The nearby-entity limit counts loaded NPCs of the same preset within the **Player Range** around the
+spawner, so NPCs that walk away from the spawn area still count.
+
 ### Boss Spawner
 
 Long delays and a large detection range for a single powerful NPC. `Max Nearby: 1` makes sure only
@@ -102,7 +105,8 @@ command:
 - **MinSpawnDelay**: Minimum delay before next spawn
 - **MaxSpawnDelay**: Maximum delay before next spawn
 - **SpawnCount**: Number of NPCs to spawn per activation
-- **MaxNearbyEntities**: Maximum number of entities allowed nearby
+- **MaxNearbyEntities**: Maximum number of NPCs of the stored preset allowed at once (Default
+  Spawner: within RequiredPlayerRange, Group Spawner: per dimension, World Spawner: whole world)
 - **RequiredPlayerRange**: Distance a player must be within to activate
 - **SpawnRange**: Area around the spawner where NPCs can spawn
 
