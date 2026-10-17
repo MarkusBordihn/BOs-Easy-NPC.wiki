@@ -107,13 +107,24 @@ More details are documented on [Dialogs](Dialogs).
 ## Objectives and Interaction 🎯
 
 ```mcfunction
-/easy_npc objective list <NPC> ...
-/easy_npc objective set <NPC> ...
-/easy_npc objective remove <NPC> ...
+/easy_npc objective <NPC> list ...
+/easy_npc objective <NPC> set ...
+/easy_npc objective <NPC> set owner_shoulder [startDistance] [cooldownTicks] [onlyOutOfCombat]
+/easy_npc objective <NPC> remove ...
+/easy_npc objective <NPC> priority <objective> <priority>
 /easy_npc interact block <NPC> <block_pos>
+/easy_npc shoulder enable <NPC>
+/easy_npc shoulder disable <NPC>
+/easy_npc shoulder sit <NPC> <player>
+/easy_npc shoulder dismount <player> [left|right] [cooldownTicks]
+/easy_npc shoulder info <player>
 ```
 
 The exact subcommands for objectives depend on the objective type. See [Objectives](Objectives).
+`priority` accepts the objective id, for built-in types also in lowercase, e.g. `follow_owner`.
+`set owner_shoulder` fails while "Sit on Shoulder" is disabled; `shoulder enable` turns it on.
+`shoulder dismount` without a side frees both shoulders, `cooldownTicks` delays the next remount.
+Players without admin rights can only use `dismount` and `info` for themselves.
 
 ## Factions 🚩
 
@@ -195,8 +206,11 @@ and [Dialogs](Dialogs).
 ```mcfunction
 /easy_npc spawn <uuid>
 /easy_npc spawn <uuid> <position>
+/easy_npc revive <uuid> [position]
 /easy_npc spawner set <block_pos> <parameter> <value>
 ```
+
+`spawn` refuses killed NPCs, `revive` brings them back with full health.
 
 Supported spawner parameters are:
 

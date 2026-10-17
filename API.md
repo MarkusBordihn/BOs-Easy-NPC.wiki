@@ -59,9 +59,19 @@ Collection<SavedNPCEntityEntry> here = EasyNPCEntityHandler.getByDimension("mine
 EasyNPCEntityHandler.spawn(uuid, serverLevel);
 EasyNPCEntityHandler.spawn(uuid, serverLevel, position);
 EasyNPCEntityHandler.despawn(uuid, serverLevel, NPCRemovalReason.DESPAWNED);
+EasyNPCEntityHandler.revive(uuid, serverLevel);
+EasyNPCEntityHandler.revive(uuid, serverLevel, position);
+EasyNPCEntityHandler.respawn(easyNPC, serverLevel);
 ```
 
 Lookups are also available by entity type and by custom identifier.
+
+Since 7.15.0, `spawn` refuses an NPC that was removed with the reason `KILLED`. Pass `force = true`
+to spawn it with its saved state, or use `revive`: it brings the NPC back with full health and
+without its death, hurt, or fire state. `revive` refuses NPCs that were deleted, sit on a player's
+shoulder, or are already loaded. `getSpawnRejection(uuid, force)` and `getReviveRejection(uuid)`
+return the reason why a call would fail, or an empty `Optional`. `respawn` replaces a loaded NPC
+with a fresh entity built from its current data, for example to restart its goals.
 
 Remove a loaded NPC with `EasyNPCEntityHandler.despawn(easyNPC, reason)` instead of `discard()`. It
 saves the NPC first; a plain `discard()` loses its latest changes.
@@ -78,15 +88,24 @@ EasyNPCObjectiveHandler.addObjective(easyNPC, ObjectiveType.FOLLOW_OWNER);
 EasyNPCObjectiveHandler.addObjective(easyNPC, new ObjectiveDataEntry(ObjectiveType.OWNER_HURT_TARGET));
 EasyNPCObjectiveHandler.hasObjective(easyNPC, ObjectiveType.FOLLOW_OWNER);
 EasyNPCObjectiveHandler.removeObjective(easyNPC, ObjectiveType.FOLLOW_OWNER);
+EasyNPCObjectiveHandler.setPriority(easyNPC, ObjectiveType.FOLLOW_OWNER.name(), 4);
+ObjectiveDataEntry followOwner = EasyNPCObjectiveHandler.getObjective(easyNPC, "FOLLOW_OWNER");
 Set<ObjectiveDataEntry> objectives = EasyNPCObjectiveHandler.getObjectives(easyNPC);
 ```
 
 `addObjective` returns `true` once the objective is stored, even if its goal is only created later,
 for example when the owner is not online yet. Removing an objective that does not exist returns
-`false`. All methods return `false` or an empty set for client-side NPC instances.
+`false`. All methods return `false` or an empty set for client-side NPC instances. Adding an
+objective with the same id again replaces the stored one and its running goal.
 
-Built-in objective types always use their default priority; a priority passed for them is ignored.
-Only `CUSTOM` objectives keep their own priority. `OWNER_HURT_TARGET` ("Assist Owner",
+`setPriority` and `getObjective` take the objective id, which is the type name for built-in types.
+`setPriority` moves the running goal to the new priority and returns `false` for an unknown id.
+
+Built-in objective types use their default priority unless one is passed explicitly, for example
+with `new ObjectiveDataEntry(ObjectiveType.FOLLOW_OWNER, 4)`. An explicit priority is saved with the
+NPC and kept in presets. Editing the objective in the configuration screens resets it to the
+default. `CUSTOM` objectives without a stored priority use the default of their factory.
+`OWNER_HURT_TARGET` ("Assist Owner",
 `assist_owner` in commands) attacks whatever the owner attacks. Like `OWNER_HURT_BY_TARGET`, it
 skips team members, pets and NPCs of the same owner, and players the owner may not hurt.
 
@@ -102,6 +121,7 @@ server:
 EasyNPCShoulderHandler.sitOnShoulder(easyNPC, player);
 EasyNPCShoulderHandler.dismount(player);
 EasyNPCShoulderHandler.dismount(player, ShoulderSide.LEFT);
+EasyNPCShoulderHandler.dismount(player, ShoulderSide.LEFT, remountCooldownTicks);
 Optional<UUID> seatedNPC = EasyNPCShoulderHandler.getShoulderNPCUUID(player, ShoulderSide.RIGHT);
 boolean seated = EasyNPCShoulderHandler.isOnShoulder(npcUUID);
 ```
@@ -112,8 +132,44 @@ refuses the seat, for example while the player is in the air or in water. Unlike
 Shoulder" ability, it does not check owner or size. `dismount` only drops Easy NPC entities and
 leaves a parrot on the other shoulder in place.
 
-A seated NPC is marked with the removal reason `ON_SHOULDER`. `EasyNPCEntityHandler.spawn` refuses
-it, so the NPC cannot exist twice.
+`dismount` places the NPC above the player, or at the player's position when that space is blocked.
+If both are blocked or the NPC cannot be added to the level, it stays on the shoulder and `dismount`
+returns `false`. With `remountCooldownTicks`, the "Sit on Shoulder" ability waits that many ticks
+before the NPC jumps back on, for example after the owner dismounts it while sneaking. The cooldown
+is saved with the NPC and survives a chunk reload.
+
+A seated NPC is marked with the removal reason `ON_SHOULDER`. `EasyNPCEntityHandler.spawn` and
+`revive` refuse it, so the NPC cannot exist twice.
+
+The `SIT_ON_OWNER_SHOULDER` objective reads these settings from its `ObjectiveDataEntry`:
+
+| Setting                 | Default | Effect                                                         |
+|-------------------------|---------|----------------------------------------------------------------|
+| `setStartDistance`      | `0`     | Maximum distance to the owner, `0` uses 16 blocks              |
+| `setCooldownTicks`      | `100`   | Wait time after joining, dismounting, or giving up             |
+| `setOnlyOutOfCombat`    | `false` | Waits while the owner recently hurt something or was hurt      |
+
+The NPC gives up when the owner moves out of range or when it gets no closer for 100 ticks, and
+retries after the cooldown.
+
+## Default Data for Addon NPC Types
+
+Override `registerEasyNPCDefaultData()` in your NPC class to give new NPCs of that type their own
+objectives, attributes, or other defaults. Call the Easy NPC defaults first:
+
+```java
+@Override
+public void registerEasyNPCDefaultData() {
+  EasyNPC.super.registerEasyNPCDefaultData();
+  this.getEasyNPCObjectiveData().addOrUpdateCustomObjective(
+      new ObjectiveDataEntry(ObjectiveType.SIT_ON_OWNER_SHOULDER));
+}
+```
+
+It runs for every new NPC, whether it comes from a spawn egg, a spawner, a preset item, or a preset
+import. Chunk loading, `EasyNPCEntityHandler.spawn`, `revive`, and `dismount` restore the saved data
+of the NPC, so a default that was removed later does not come back. For logic on every join, use
+`EntityLifecycleListener.onNPCSpawned`.
 
 ## Letting an NPC Act
 
