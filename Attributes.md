@@ -131,7 +131,8 @@ visibility and more.
 
 Display attributes:
 
-- **Light Level (0-15):** The light level of the NPC. A value of 0 uses the surrounding light level.
+- **Light Level (0-15):** The light level of the NPC. The default 0 uses the surrounding light
+  level.
 - **Visible:** Is visible at all
 - **Visible in Standard Mode:** Is visible for players in survival or adventure mode
 - **Visible in Creative Mode:** Is visible for players in creative mode
