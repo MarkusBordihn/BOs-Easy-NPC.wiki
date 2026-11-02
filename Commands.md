@@ -110,6 +110,7 @@ More details are documented on [Dialogs](Dialogs).
 /easy_npc objective <NPC> list ...
 /easy_npc objective <NPC> set ...
 /easy_npc objective <NPC> set owner_shoulder [startDistance] [cooldownTicks] [onlyOutOfCombat]
+/easy_npc objective <NPC> set attack type <attack_type> [<attack_type> ...]
 /easy_npc objective <NPC> remove ...
 /easy_npc objective <NPC> priority <objective> <priority>
 /easy_npc interact block <NPC> <block_pos>
@@ -122,6 +123,9 @@ More details are documented on [Dialogs](Dialogs).
 
 The exact subcommands for objectives depend on the objective type. See [Objectives](Objectives).
 `priority` accepts the objective id, for built-in types also in lowercase, e.g. `follow_owner`.
+`set attack type` sets exactly the listed attack types, e.g. `melee bow`, and removes all others.
+`melee` and `zombie` cannot be combined. Bow, crossbow and gun attacks only shoot while the NPC
+holds the matching weapon; otherwise it fights in melee.
 `set owner_shoulder` fails while "Sit on Shoulder" is disabled; `shoulder enable` turns it on.
 `shoulder dismount` without a side frees both shoulders, `cooldownTicks` delays the next remount.
 Players without admin rights can only use `dismount` and `info` for themselves.
@@ -178,10 +182,18 @@ More details are documented on [Preset](Preset).
 /easy_npc skin layer <NPC>
 /easy_npc skin layer <NPC> enable
 /easy_npc skin layer <NPC> disable
+/easy_npc boss_bar <NPC> show|hide
+/easy_npc boss_bar <NPC> color <color>
+/easy_npc boss_bar <NPC> style <style>
+/easy_npc boss_bar <NPC> range <1-128>
+/easy_npc boss_bar <NPC> auto_hide <0-600>
+/easy_npc boss_bar <NPC> info
 ```
 
 `render set model` changes the rendered entity model and is only supported for Doppler NPCs.
 `render set species` is only supported for Cobblemon NPCs.
+`boss_bar auto_hide` hides the boss bar after the given seconds, `0` keeps it visible. It shows
+again when the NPC fights or the player comes back into range.
 
 More details are documented on [CustomModels](CustomModels) and [Skins](Skins).
 
