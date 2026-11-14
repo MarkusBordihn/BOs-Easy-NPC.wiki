@@ -18,7 +18,7 @@ eggs and support the regular feature set such as:
 
 The current lineup:
 
-- **Humanoid**: Humanoid, Humanoid (slim), Orc, Ork Warrior, Fairy, Villager, Wandering Trader,
+- **Humanoid**: Humanoid, Humanoid (slim), Orc, Orc Warrior, Fairy, Villager, Wandering Trader,
   Zombie Villager, Iron Golem
 - **Illager**: Evoker, Illusioner, Pillager, Vindicator, Witch
 - **Undead**: Zombie, Husk, Drowned, Zombified Piglin, Skeleton, Stray, Bogged, Wither Skeleton
