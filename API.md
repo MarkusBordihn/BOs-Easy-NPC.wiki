@@ -143,11 +143,11 @@ A seated NPC is marked with the removal reason `ON_SHOULDER`. `EasyNPCEntityHand
 
 The `SIT_ON_OWNER_SHOULDER` objective reads these settings from its `ObjectiveDataEntry`:
 
-| Setting                 | Default | Effect                                                         |
-|-------------------------|---------|----------------------------------------------------------------|
-| `setStartDistance`      | `0`     | Maximum distance to the owner, `0` uses 16 blocks              |
-| `setCooldownTicks`      | `100`   | Wait time after joining, dismounting, or giving up             |
-| `setOnlyOutOfCombat`    | `false` | Waits while the owner recently hurt something or was hurt      |
+| Setting              | Default | Effect                                                    |
+|----------------------|---------|-----------------------------------------------------------|
+| `setStartDistance`   | `0`     | Maximum distance to the owner, `0` uses 16 blocks         |
+| `setCooldownTicks`   | `100`   | Wait time after joining, dismounting, or giving up        |
+| `setOnlyOutOfCombat` | `false` | Waits while the owner recently hurt something or was hurt |
 
 The NPC gives up when the owner moves out of range or when it gets no closer for 100 ticks, and
 retries after the cooldown.
