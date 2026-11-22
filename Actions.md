@@ -27,11 +27,13 @@ The current action types are:
 - `Close Dialog`
 - `Interact Block`
 - `Open Trading`
+- `Open Inventory`
 - `Open Default Dialog`
 - `Open Dialog`
 - `Open Dialog (Conditional)`
 - `Scoreboard`
 - `Message`
+- `Set Skin`
 
 ### Command
 
@@ -69,6 +71,19 @@ Makes the NPC trigger a block interaction at a target position.
 Opens the NPC trading screen.
 
 ![Open Trading Screen screen](images/actions/action_open_trading_screen.png)
+
+### Open Inventory
+
+Opens the NPC inventory for the interacting player, for example as companion storage or as a reward
+chest.
+
+- Players see only the first slots of the NPC inventory. Set the number of shared slots with
+  `Player slots` on the inventory configuration screen, from 1 to 27 (default 9).
+- The remaining slots stay with the NPC and are marked in the configuration screen. Items picked up
+  by the NPC can land there when the shared slots are full.
+- The screen closes when the NPC dies or is removed, or when the player moves out of reach.
+- Spectators cannot open the inventory.
+- Requires the `OPEN_INVENTORY_ACTION` feature, see [Permissions](Permissions.md).
 
 ### Open Default Dialog
 
@@ -150,6 +165,16 @@ The speech bubble is drawn from `assets/easy_npc/textures/gui/speech_bubble.png`
 can replace that file to use its own style: the left part (0,0 to 32,32) is the body, stretched with
 an 8 pixel border, and the part next to it (32,0 to 48,8) is the tail below the body. The shipped
 texture has a light body, so keep the inside light — the text is drawn in a dark color.
+
+### Set Skin
+
+Changes the skin of the NPC to one of its variants or to a custom skin from the server, for example
+for facial expressions, damage or quest progress. The skin layer setting stays as it is.
+
+To switch back after some time, add a `Wait` action and a second `Set Skin` action behind it.
+
+Only custom skins the server has are offered, see [Skins](Skins#server-skins-). An unknown variant
+leaves the skin unchanged.
 
 ## Action Events 🧭
 

@@ -125,7 +125,8 @@ The exact subcommands for objectives depend on the objective type. See [Objectiv
 `priority` accepts the objective id, for built-in types also in lowercase, e.g. `follow_owner`.
 `set attack type` sets exactly the listed attack types, e.g. `melee bow`, and removes all others.
 `melee` and `zombie` cannot be combined. Bow, crossbow and gun attacks only shoot while the NPC
-holds the matching weapon; otherwise it fights in melee.
+holds the matching weapon; otherwise it fights in melee. `smart` lets the NPC pick one of the other
+listed attack types per target, e.g. `melee bow smart`, and cannot be set alone.
 `set owner_shoulder` fails while "Sit on Shoulder" is disabled; `shoulder enable` turns it on.
 `shoulder dismount` without a side frees both shoulders, `cooldownTicks` delays the next remount.
 Players without admin rights can only use `dismount` and `info` for themselves.
@@ -179,9 +180,11 @@ More details are documented on [Preset](Preset).
 /easy_npc render set model <NPC> <entity_type>
 /easy_npc render set species <NPC> <species_id>
 /easy_npc skin set variant <NPC> <variant>
+/easy_npc skin set custom <NPC> <name>
 /easy_npc skin layer <NPC>
 /easy_npc skin layer <NPC> enable
 /easy_npc skin layer <NPC> disable
+/easy_npc reload skins
 /easy_npc boss_bar <NPC> show|hide
 /easy_npc boss_bar <NPC> color <color>
 /easy_npc boss_bar <NPC> style <style>
@@ -192,6 +195,8 @@ More details are documented on [Preset](Preset).
 
 `render set model` changes the rendered entity model and is only supported for Doppler NPCs.
 `render set species` is only supported for Cobblemon NPCs.
+`skin set custom` takes the file name of a custom skin without `.png` or its UUID.
+`reload skins` reads the server skins again and needs permission level 2.
 `boss_bar auto_hide` hides the boss bar after the given seconds, `0` keeps it visible. It shows
 again when the NPC fights or the player comes back into range.
 

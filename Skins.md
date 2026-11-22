@@ -57,7 +57,7 @@ causing the skin to disappear for new players or after some time.
 
 URL skins are guarded, because the image is downloaded on every client:
 
-- The download is capped at **5 MB**; larger images are rejected.
+- The download is capped at **4 MB**; larger images are rejected.
 - At most **5 redirects** are followed, and every hop is validated again.
 - Adding a URL skin requires the `URL_RESOURCE` feature (default: creative player). See
   [Permissions](Permissions).
@@ -82,12 +82,59 @@ each NPC type.
 
 After adding your skins, click "Reload Custom Textures" to see them in-game.
 
-Remember, if you're playing multiplayer, all players need the same skins in the same folders.
-Otherwise, they’ll see the default skin instead.
-
 ![Custom Skin](images/skins/custom_skins.png)
 
 Custom skins are perfect for mod packs, making it easy to deploy unique NPC appearances. 🎮
+
+Custom skins can also be set with a command, by file name (without `.png`) or skin UUID:
+
+```mcfunction
+/easy_npc skin set custom <NPC> <name>
+```
+
+The command keeps the current skin layer setting. If the server has the skin, but for another NPC
+type, the command fails instead of setting an invisible skin.
+
+### Server Skins 🌍
+
+Players no longer need every custom skin locally. Put the skins on the server into the same folder
+structure, `config/easy_npc/skin/<npc type>/`, and run `/easy_npc reload skins` or restart the
+server. In single player and LAN games the host shares its own custom skins the same way.
+
+A player without the skin file loads it from the server when an NPC with this skin comes into view.
+The skin is kept in memory only and is never written to the player's disk. A local file with the
+same name always wins.
+
+The custom skin screen lists the server skins next to your local ones; server skins show their name
+in gray.
+
+Server skins are checked before they are shared:
+
+- Only PNG files up to **4 MB** and **2048 × 2048** pixels are read.
+- Poorly compressed files are compressed again in the server memory, without changing a single
+  pixel. The file on disk stays as it is.
+- After that a skin may have at most **768 KB** to be shared, at most **512** skins and **32 MB** in
+  total.
+- Files with data after the image end, broken checksums, unknown required parts or more image data
+  than the size allows (compression bombs) are rejected.
+- Text, color profiles, animation and other metadata are removed. The pixels stay unchanged, so skin
+  mods that store data in transparent pixels keep working.
+- Each player can request at most **30 skins** and **4 MB** per minute.
+
+Everything is set in `config/easy_npc/custom_skin.cfg`:
+
+```properties
+shareServerSkins=true
+downloadServerSkins=true
+serverSkinCompressionLevel=9
+```
+
+- `shareServerSkins` - the server shares its custom skins
+- `downloadServerSkins` - the client loads missing custom skins from the server
+- `serverSkinCompressionLevel` - from `1` (fastest) to `9` (smallest); `0` turns the extra
+  compression off. The compression runs once while the skins are loaded, not per player.
+
+The same checks (without the server limits) also apply to local custom skins and URL skins.
 
 ## Variants and Skin Layers 🧩
 

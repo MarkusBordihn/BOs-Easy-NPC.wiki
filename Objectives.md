@@ -86,6 +86,11 @@ Choose from a variety of attack styles:
 - **Crossbow Attack**: The NPC uses a crossbow.
 - **Bow Attack**: The NPC uses a bow.
 - **Gun Attack**: The NPC uses a gun.
+- **Projectile Attack**: The NPC casts projectiles without a weapon, like a wizard. The projectile
+  is set under Projectiles.
+- **Smart Attack** (checkbox "Auto" next to the attack types): The NPC switches between the
+  selected attack types depending on the target. Smart Attack is no attack type of its own and
+  needs at least one other one.
 
 #### Bow Attack with Modded Bows
 
@@ -145,6 +150,9 @@ The Gun Attack objective allows NPCs to use guns from mods, even if they don’t
 or crossbow. To use this objective, the gun must be added to the `gun` item tag in the
 `data/easy_npc/tags/items/ranged_weapon/gun.json` file.
 
+The tag already includes the guns from Just Enough Guns and Iron's Arms 'n Artifice, the Timeless
+and Classics Zero gun and the MrCrayfish's Gun Mod pistol.
+
 Example of a `gun.json` file:
 
 ```json
@@ -165,6 +173,34 @@ Example of a `gun.json` file:
 
 **Note:** The gun will not use the mod's ammo system and will rely on simple arrows as ammo. Not all
 guns will work with this objective, as it depends on how the gun is implemented.
+
+#### Smart Attack
+
+With Smart Attack, the NPC picks one of its selected attack types for each target:
+
+- Against creepers, phantoms, ghasts, blazes, vexes, other flying mobs and flying animals in the
+  air, it prefers ranged attacks: bow, crossbow or gun first, then Projectile Attack, then a melee
+  weapon, then its fists.
+- Against all other targets, it prefers a melee weapon, then bow, crossbow or gun, then Projectile
+  Attack, then its fists.
+
+The NPC takes the weapon from its main hand or from its own inventory slots, the slots after the
+ones shared by the Open Inventory action (orange in the inventory configuration). Players can
+therefore neither slip a weapon to the NPC nor take its weapons through the Open Inventory action.
+The weapon in the main hand is swapped with the inventory slot, nothing is copied, and the off hand,
+for example a shield, stays. An item that is no weapon, like a lantern, is only swapped out if a
+weapon is available. Five seconds after the fight, the NPC puts the original item back into its
+main hand.
+
+Example of a guard with spear and shield in its hands and a bow in its inventory:
+
+```text
+/easy_npc objective <npc> set attack type melee bow smart
+```
+
+The targets that are fought at range are set in the entity type tag
+`data/easy_npc/tags/entity_type/smart_attack/ranged_target.json` (folder `entity_types` up to
+Minecraft 1.20.1) and can be extended by a data pack.
 
 ### Attack Targets
 

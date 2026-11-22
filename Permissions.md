@@ -62,6 +62,7 @@ Current features and their default role:
 | `SCOREBOARD_ACTION`     | Scoreboard actions                     | `CREATIVE_PLAYER` |
 | `INTERACT_BLOCK_ACTION` | Block interaction actions              | `CREATIVE_PLAYER` |
 | `OPEN_TRADING_ACTION`   | Trading actions                        | `CREATIVE_PLAYER` |
+| `OPEN_INVENTORY_ACTION` | Inventory actions                      | `CREATIVE_PLAYER` |
 | `OBJECTIVE`             | Objectives                             | `CREATIVE_PLAYER` |
 | `FACTION_MANAGEMENT`    | Creating and editing factions          | `CREATIVE_PLAYER` |
 | `MOVEMENT`              | Movement settings                      | `CREATIVE_PLAYER` |
@@ -133,6 +134,7 @@ feature.COMMAND_ACTION=CREATIVE_PLAYER
 feature.SCOREBOARD_ACTION=CREATIVE_PLAYER
 feature.INTERACT_BLOCK_ACTION=CREATIVE_PLAYER
 feature.OPEN_TRADING_ACTION=CREATIVE_PLAYER
+feature.OPEN_INVENTORY_ACTION=CREATIVE_PLAYER
 feature.OBJECTIVE=CREATIVE_PLAYER
 feature.MOVEMENT=CREATIVE_PLAYER
 feature.POSITION=CREATIVE_PLAYER
