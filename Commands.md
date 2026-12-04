@@ -50,10 +50,12 @@ example
 /easy_npc list identifier <custom_identifier>
 /easy_npc list namespace <namespace>
 /easy_npc stats
+/easy_npc teleport <npc_uuid>
 ```
 
 `info` shows saved metadata for one NPC. `list` and `stats` work on the stored NPC index and are
-useful for administration.
+useful for administration. `teleport` moves you to the NPC, or to its last saved position if its
+chunk is not loaded. Owners can only teleport to their own NPCs, game masters to all NPCs.
 
 ## Dialog Commands 💬
 
@@ -113,6 +115,7 @@ More details are documented on [Dialogs](Dialogs).
 /easy_npc objective <NPC> set attack type <attack_type> [<attack_type> ...]
 /easy_npc objective <NPC> remove ...
 /easy_npc objective <NPC> priority <objective> <priority>
+/easy_npc objective <NPC> clear_target
 /easy_npc interact block <NPC> <block_pos>
 /easy_npc shoulder enable <NPC>
 /easy_npc shoulder disable <NPC>
@@ -128,6 +131,8 @@ The exact subcommands for objectives depend on the objective type. See [Objectiv
 holds the matching weapon; otherwise it fights in melee. `smart` lets the NPC pick one of the other
 listed attack types per target, e.g. `melee bow smart`, and cannot be set alone.
 `set owner_shoulder` fails while "Sit on Shoulder" is disabled; `shoulder enable` turns it on.
+`clear_target` drops the current target and last attacker, e.g. from a "COMMAND" action with
+`@npc-uuid`, so the NPC picks its next target again from its attack objectives.
 `shoulder dismount` without a side frees both shoulders, `cooldownTicks` delays the next remount.
 Players without admin rights can only use `dismount` and `info` for themselves.
 
