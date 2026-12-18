@@ -109,6 +109,23 @@ default. `CUSTOM` objectives without a stored priority use the default of their 
 `assist_owner` in commands) attacks whatever the owner attacks. Like `OWNER_HURT_BY_TARGET`, it
 skips team members, pets and NPCs of the same owner, and players the owner may not hurt.
 
+To let an addon attack, cast or aim at the same targets as the NPC's attack objectives, ask the NPC
+instead of copying its rules:
+
+```java
+boolean valid = EasyNPCObjectiveHandler.isValidAttackTarget(easyNPC, livingEntity);
+Predicate<LivingEntity> targetSelector = EasyNPCObjectiveHandler.getAttackTargetSelector(easyNPC);
+```
+
+Both cover the objectives that pick the nearest target, such as `ATTACK_MONSTER`,
+`ATTACK_HOSTILE_FACTIONS`, `ATTACK_PLAYER_BY_NAME` or `ATTACK_ENTITY_BY_TAG`, together with the
+vanilla combat rules: the target is alive, attackable, not allied with the NPC and not a creative or
+spectator player. Range and line of sight are left to the caller. Objectives that react to an
+attack, such as `HURT_BY_TARGET` or `OWNER_HURT_TARGET`, are not included. An NPC without attack
+objectives has no valid targets. The selector keeps the objectives it was created with, so cache it
+for a scan and fetch it again when the objectives change. `CUSTOM` objectives join in by overriding
+`ObjectiveGoalFactory.createTargetSelector`.
+
 `EasyNPCPresetHandler.createPresetItem(easyNPC)` returns the same preset item the empty preset item
 creates, or `ItemStack.EMPTY` on the client. Like the item, it leaves out the inventory contents.
 
@@ -315,6 +332,43 @@ ProgressionDataCapable<?> progression = npc.getEasyNPCProgressionData();
 These interfaces live in `de.markusbordihn.easynpc.entity.easynpc.data`. They are stable enough to
 build on, but they are not part of the `api` package - not every internal class is meant to be an
 extension point.
+
+## Addon Data
+
+Addons store their own per-NPC settings and items with `EasyNPCAddonDataHandler` instead of
+NeoForge or Forge persistent data. Easy NPC saves them with the NPC, in its data file and in
+presets, and keeps them away from clients:
+
+```java
+ResourceLocation addonId = new ResourceLocation("my_addon", "spells");
+
+CompoundTag settings = EasyNPCAddonDataHandler.getAddonData(npc, addonId);
+settings.putInt("Range", 16);
+EasyNPCAddonDataHandler.setAddonData(npc, addonId, settings);
+
+SimpleContainer spells = EasyNPCAddonDataHandler.getAddonInventory(npc, addonId, 5);
+```
+
+`getAddonData` returns a copy; changes only count once they are passed to `setAddonData`. An empty
+tag removes the entry. `getAddonInventory` returns the same container for every caller, so build
+menus directly on it: two players with the same menu open then see and move the same items instead
+of copies. Changes to the container are saved automatically. The size is a minimum; a container
+loaded with more slots keeps them, so no stored item is lost when the size shrinks.
+
+Addon items are handled like the NPC inventory: they are part of an exported preset, but they are
+removed wherever Easy NPC spawns NPCs from a stored copy, such as the preset item.
+Store items only in the addon inventory, never in the settings tag, otherwise these copies duplicate
+them. All methods return an empty tag, `false` or `null` for client-side NPC instances.
+
+Before an addon opens its own menu for an NPC or accepts a change from a player, check that the
+player may edit that NPC. This applies the same owner and permission rules as the configuration
+screens:
+
+```java
+if (!EasyNPCPlayerHandler.canEditNPC(serverPlayer, npc)) {
+  return;
+}
+```
 
 ## Saving Changed Data
 

@@ -16,7 +16,9 @@ Movement and general behavior.
 - **Random Stroll**: The NPC wanders aimlessly.
 - **Water Avoiding Random Stroll**: The NPC wanders but stays away from water.
 - **Random Stroll around Home**: The NPC strolls, but stays near its home position.
-- **Move back to Home**: The NPC returns to its home position.
+- **Move back to Home**: The NPC returns to its home position after it has been idle for 10
+  seconds. While a follow objective has its target in range, the NPC stays with the target instead.
+  With a hover height or swim depth set, only the horizontal distance to home counts.
 - **Move through Village**: The NPC moves through the village.
 - **Move back to Village**: The NPC returns to the village.
 - **Random Stroll in Village**: The NPC strolls inside the village bounds.
@@ -35,6 +37,10 @@ Swimming and floating in water is **not** an objective - it is the `Float` abili
 ## Follow Objectives 🚶‍♂️➡️🚶
 
 Direct your NPC to follow specific targets with these objectives.
+
+A following NPC stops at the stop distance and only walks again once its target is 2 blocks further
+away, so it does not trip after every small step of its target. If it cannot get any closer, for
+example a swimming NPC whose owner stands on land, it waits until the target moves on.
 
 ![Follow Objectives screen](images/objectives/follow_objectives.png)
 
