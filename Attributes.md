@@ -179,6 +179,7 @@ Available modes:
 | `NEAR`       | Show the name when the player is close     |
 | `MID`        | Show the name at medium distance           |
 | `MOUSE_OVER` | Show the name only when looking at the NPC |
+| `LOOK_AT`    | Like `MOUSE_OVER`, but up to 8 blocks away |
 
 `MOUSE_OVER` is the cleanest option for busy areas with many NPCs.
 
